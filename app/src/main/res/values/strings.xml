@@ -59,6 +59,9 @@
     <!-- Inventaire -->
     <string name="inventaire_absent_titre">Inventaire introuvable</string>
     <string name="inventaire_absent_texte">Il a été supprimé de ce téléphone.</string>
+    <string name="exporter_json">Exporter en JSON</string>
+    <string name="export_reussi">Inventaire exporté</string>
+    <string name="export_impossible">Impossible d’écrire à cet endroit. Choisissez un autre dossier.</string>
     <string name="toujours_sans_reseau">Toujours pas de réponse. Vérifiez votre connexion.</string>
     <plurals name="sans_reponse">
         <item quantity="one">%d bibliothèque sans réponse du registre.</item>

@@ -1,7 +1,9 @@
 package dz.estin.almany.licentaire.viewmodel
 
+import android.net.Uri
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import dz.estin.almany.licentaire.coeur.export.ExportJson
 import dz.estin.almany.licentaire.coeur.inventaire.EtatRecherche
 import dz.estin.almany.licentaire.coeur.inventaire.Inventaire
 import dz.estin.almany.licentaire.coeur.inventaire.Ligne
@@ -9,6 +11,8 @@ import dz.estin.almany.licentaire.coeur.inventaire.PointAVerifier
 import dz.estin.almany.licentaire.coeur.inventaire.Politique
 import dz.estin.almany.licentaire.coeur.inventaire.pointsAVerifier
 import dz.estin.almany.licentaire.coeur.modele.FamilleLicence
+import dz.estin.almany.licentaire.data.fichiers.DocumentInaccessible
+import dz.estin.almany.licentaire.data.fichiers.Documents
 import dz.estin.almany.licentaire.data.reglages.ReglagesRepository
 import dz.estin.almany.licentaire.repository.InventaireRepository
 import kotlinx.coroutines.channels.Channel
@@ -17,6 +21,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
@@ -50,12 +55,13 @@ sealed interface InventaireEtat {
 }
 
 /** Messages brefs, affichés une seule fois. */
-enum class MessageInventaire { TOUJOURS_SANS_RESEAU }
+enum class MessageInventaire { EXPORT_REUSSI, EXPORT_IMPOSSIBLE, TOUJOURS_SANS_RESEAU }
 
 class InventaireViewModel(
     private val id: Long,
     private val inventaires: InventaireRepository,
-    reglages: ReglagesRepository,
+    private val reglages: ReglagesRepository,
+    private val documents: Documents,
 ) : ViewModel() {
 
     private val filtre = MutableStateFlow(Filtre())
@@ -112,6 +118,20 @@ class InventaireViewModel(
             } finally {
                 rechercheEnCours.value = false
             }
+        }
+    }
+
+    fun exporter(uri: Uri) {
+        viewModelScope.launch {
+            val inventaire = inventaires.observer(id).first() ?: return@launch
+            val politique = reglages.reglages.first().politique
+            val message = try {
+                documents.ecrire(uri, ExportJson.ecrire(inventaire, politique))
+                MessageInventaire.EXPORT_REUSSI
+            } catch (_: DocumentInaccessible) {
+                MessageInventaire.EXPORT_IMPOSSIBLE
+            }
+            _messages.send(message)
         }
     }
 

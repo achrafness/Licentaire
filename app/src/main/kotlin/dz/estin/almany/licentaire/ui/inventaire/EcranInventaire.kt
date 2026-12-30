@@ -43,6 +43,7 @@ import dz.estin.almany.licentaire.coeur.modele.FamilleLicence
 import dz.estin.almany.licentaire.ui.accueil.texteAVerifier
 import dz.estin.almany.licentaire.ui.composants.AnneauRepartition
 import dz.estin.almany.licentaire.ui.composants.BarreDuHaut
+import dz.estin.almany.licentaire.ui.composants.BoutonIcone
 import dz.estin.almany.licentaire.ui.composants.Chargement
 import dz.estin.almany.licentaire.ui.composants.EtiquetteFamille
 import dz.estin.almany.licentaire.ui.composants.MessageCentre
@@ -56,6 +57,7 @@ import dz.estin.almany.licentaire.viewmodel.LigneAffichee
 /** Actions possibles sur un inventaire. */
 class ActionsInventaire(
     val retour: () -> Unit,
+    val exporter: () -> Unit,
     val completer: () -> Unit,
     val ouvrirLigne: (String) -> Unit,
     val chercher: (String) -> Unit,
@@ -66,12 +68,16 @@ class ActionsInventaire(
 
 @Composable
 fun EcranInventaire(etat: InventaireEtat, actions: ActionsInventaire, messages: SnackbarHostState) {
+    val pret = etat as? InventaireEtat.Pret
     Scaffold(
         topBar = {
-            BarreDuHaut(
-                (etat as? InventaireEtat.Pret)?.inventaire?.nomProjet.orEmpty(),
-                surRetour = actions.retour,
-            )
+            BarreDuHaut(pret?.inventaire?.nomProjet.orEmpty(), surRetour = actions.retour) {
+                BoutonIcone(
+                    R.drawable.ic_exporter, stringResource(R.string.exporter_json), actions.exporter,
+                    actif =
+                        pret != null,
+                )
+            }
         },
         snackbarHost = { SnackbarHost(messages) },
     ) { marges ->

@@ -20,6 +20,7 @@ import androidx.navigation.compose.composable
 import androidx.navigation.toRoute
 import dz.estin.almany.licentaire.BuildConfig
 import dz.estin.almany.licentaire.R
+import dz.estin.almany.licentaire.coeur.export.ExportJson
 import dz.estin.almany.licentaire.ui.accueil.ActionsAccueil
 import dz.estin.almany.licentaire.ui.accueil.EcranAccueil
 import dz.estin.almany.licentaire.ui.comparaison.EcranComparaison
@@ -37,6 +38,7 @@ import dz.estin.almany.licentaire.viewmodel.DetailViewModel
 import dz.estin.almany.licentaire.viewmodel.Fabriques
 import dz.estin.almany.licentaire.viewmodel.ImportEtat
 import dz.estin.almany.licentaire.viewmodel.ImportViewModel
+import dz.estin.almany.licentaire.viewmodel.InventaireEtat
 import dz.estin.almany.licentaire.viewmodel.InventaireViewModel
 import dz.estin.almany.licentaire.viewmodel.MessageInventaire
 import dz.estin.almany.licentaire.viewmodel.ReglagesViewModel
@@ -136,16 +138,26 @@ private fun NavGraphBuilder.inventaire(navigateur: NavHostController, fabriques:
         LaunchedEffect(modele) {
             modele.messages.collect { message ->
                 val texte = when (message) {
+                    MessageInventaire.EXPORT_REUSSI -> R.string.export_reussi
+                    MessageInventaire.EXPORT_IMPOSSIBLE -> R.string.export_impossible
                     MessageInventaire.TOUJOURS_SANS_RESEAU -> R.string.toujours_sans_reseau
                 }
                 barreMessages.showSnackbar(ressources.getString(texte))
             }
         }
+        val creationFichier = rememberLauncherForActivityResult(
+            ActivityResultContracts.CreateDocument("application/json"),
+        ) { uri -> uri?.let(modele::exporter) }
 
         EcranInventaire(
             etat,
             ActionsInventaire(
                 retour = { navigateur.popBackStack() },
+                exporter = {
+                    (etat as? InventaireEtat.Pret)?.let {
+                        creationFichier.launch(ExportJson.nomDeFichier(it.inventaire))
+                    }
+                },
                 completer = modele::completer,
                 ouvrirLigne = { cle -> navigateur.navigate(Destination.Detail(id, cle)) },
                 chercher = modele::chercher,

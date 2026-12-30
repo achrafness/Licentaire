@@ -1,5 +1,6 @@
 package dz.estin.almany.licentaire.viewmodel
 
+import android.net.Uri
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import dz.estin.almany.licentaire.ConteneurDeTest
@@ -11,6 +12,7 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.test.runTest
 import org.junit.After
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
@@ -35,7 +37,7 @@ class InventaireViewModelTest {
     private suspend fun ouvrir(): InventaireViewModel {
         val analyse = AnalyseurPackageJson().analyser(ConteneurDeTest.PACKAGE)
         val id = conteneur.inventaires.creer("Boutique", "package.json", analyse)
-        return InventaireViewModel(id, conteneur.inventaires, conteneur.reglages)
+        return InventaireViewModel(id, conteneur.inventaires, conteneur.reglages, conteneur.documents)
     }
 
     private suspend fun InventaireViewModel.attendre(condition: (InventaireEtat.Pret) -> Boolean = { true }) =
@@ -71,6 +73,19 @@ class InventaireViewModelTest {
         val modele = ouvrir()
         conteneur.reglages.decider(FamilleLicence.COPYLEFT_FORT, Decision.ACCEPTEE)
         assertEquals(1, modele.attendre { it.nombreAVerifier != 2 }.nombreAVerifier)
+    }
+
+    @Test
+    fun l_export_ecrit_un_fichier_JSON_ou_explique_l_echec() = runTest {
+        val modele = ouvrir()
+        val adresse = Uri.parse("content://essai/export.json")
+        modele.exporter(adresse)
+        assertEquals(MessageInventaire.EXPORT_REUSSI, modele.messages.first())
+        assertTrue("\"LICENCE_NON_RENSEIGNEE\"" in conteneur.documents.ecrits.getValue(adresse))
+
+        conteneur.documents.refuserEcriture = true
+        modele.exporter(adresse)
+        assertEquals(MessageInventaire.EXPORT_IMPOSSIBLE, modele.messages.first())
     }
 
     @Test
