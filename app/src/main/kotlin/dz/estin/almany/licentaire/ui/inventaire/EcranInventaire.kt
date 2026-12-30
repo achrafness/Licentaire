@@ -41,7 +41,6 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import dz.estin.almany.licentaire.R
 import dz.estin.almany.licentaire.coeur.modele.FamilleLicence
-import dz.estin.almany.licentaire.ui.accueil.texteAVerifier
 import dz.estin.almany.licentaire.ui.composants.AnneauRepartition
 import dz.estin.almany.licentaire.ui.composants.BarreDuHaut
 import dz.estin.almany.licentaire.ui.composants.BoutonIcone
@@ -50,6 +49,7 @@ import dz.estin.almany.licentaire.ui.composants.EtiquetteFamille
 import dz.estin.almany.licentaire.ui.composants.MessageCentre
 import dz.estin.almany.licentaire.ui.composants.Pastille
 import dz.estin.almany.licentaire.ui.composants.enTexte
+import dz.estin.almany.licentaire.ui.composants.texteAVerifier
 import dz.estin.almany.licentaire.ui.theme.couleur
 import dz.estin.almany.licentaire.viewmodel.Filtre
 import dz.estin.almany.licentaire.viewmodel.InventaireEtat

@@ -5,6 +5,8 @@ import androidx.lifecycle.viewModelScope
 import dz.estin.almany.licentaire.coeur.inventaire.Inventaire
 import dz.estin.almany.licentaire.coeur.inventaire.Politique
 import dz.estin.almany.licentaire.coeur.inventaire.pointsAVerifier
+import dz.estin.almany.licentaire.coeur.inventaire.repartition
+import dz.estin.almany.licentaire.coeur.modele.FamilleLicence
 import dz.estin.almany.licentaire.data.reglages.ReglagesRepository
 import dz.estin.almany.licentaire.repository.InventaireRepository
 import kotlinx.coroutines.flow.SharingStarted
@@ -16,9 +18,30 @@ import kotlinx.coroutines.launch
 /** Une ligne de l'écran d'accueil. */
 data class ResumeInventaire(val inventaire: Inventaire, val nombreAVerifier: Int)
 
+/** Total affiché en haut de l'accueil. */
+data class Bilan(
+    val projets: Int,
+    val bibliotheques: Int,
+    val aVerifier: Int,
+    val repartition: Map<FamilleLicence, Int>,
+)
+
 sealed interface AccueilEtat {
     data object Chargement : AccueilEtat
-    data class Pret(val inventaires: List<ResumeInventaire>) : AccueilEtat
+
+    /** @property inventaires du plus récent au plus ancien. */
+    data class Pret(val inventaires: List<ResumeInventaire>) : AccueilEtat {
+        /** Un projet importé plusieurs fois ne compte qu'une fois, avec son dernier inventaire. */
+        val bilan: Bilan = inventaires.distinctBy { it.inventaire.nomProjet }.let { derniers ->
+            val lignes = derniers.flatMap { it.inventaire.lignes }
+            Bilan(
+                projets = derniers.size,
+                bibliotheques = lignes.size,
+                aVerifier = derniers.sumOf(ResumeInventaire::nombreAVerifier),
+                repartition = lignes.repartition(),
+            )
+        }
+    }
 }
 
 class AccueilViewModel(

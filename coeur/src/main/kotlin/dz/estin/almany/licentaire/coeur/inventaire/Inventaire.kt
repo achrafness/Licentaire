@@ -66,6 +66,10 @@ data class Ligne(
     val resumeLicence: String get() = licence?.expression?.ecriture ?: recherche.etat.libelle
 }
 
+/** Nombre de bibliothèques par famille, dans l'ordre des niveaux et sans les familles vides. */
+fun List<Ligne>.repartition(): Map<FamilleLicence, Int> =
+    groupingBy(Ligne::famille).eachCount().toSortedMap(compareBy(FamilleLicence::niveau))
+
 /** Photo des dépendances d'un projet à une date donnée. */
 data class Inventaire(
     val id: Long,
@@ -75,9 +79,7 @@ data class Inventaire(
     val lignes: List<Ligne>,
     val remarques: List<String> = emptyList(),
 ) {
-    /** Nombre de bibliothèques par famille, dans l'ordre des niveaux et sans les familles vides. */
-    val repartition: Map<FamilleLicence, Int>
-        get() = lignes.groupingBy(Ligne::famille).eachCount().toSortedMap(compareBy(FamilleLicence::niveau))
+    val repartition: Map<FamilleLicence, Int> get() = lignes.repartition()
 
     val nombreNonRenseignees: Int
         get() = lignes.count { it.licence == null && it.recherche.etat == EtatRecherche.NON_RENSEIGNEE }

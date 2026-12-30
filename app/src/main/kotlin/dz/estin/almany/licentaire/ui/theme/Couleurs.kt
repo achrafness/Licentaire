@@ -71,7 +71,7 @@ internal class CouleursLogo(val projet: Color, val milieu: Color, val haut: Colo
 }
 
 /**
- * Couleur d'une famille. Chaque ton garde un contraste d'au moins 4,5 avec le fond de son thème,
+ * Couleur d'une famille pour les textes. Chaque ton garde un contraste d'au moins 4,5 avec le fond de son thème,
  * et la couleur n'est jamais seule : le nom de la famille est toujours écrit à côté.
  */
 internal fun FamilleLicence.couleur(sombre: Boolean): Color = when (this) {
@@ -81,6 +81,23 @@ internal fun FamilleLicence.couleur(sombre: Boolean): Color = when (this) {
     FamilleLicence.COPYLEFT_RESEAU -> if (sombre) Color(0xFFFDA77A) else Color(0xFFA83E07)
     FamilleLicence.NON_LIBRE -> if (sombre) Color(0xFFF29AA5) else Color(0xFFA8183A)
     FamilleLicence.INCONNUE -> if (sombre) Color(0xFFB4BEC6) else Color(0xFF55626A)
+}
+
+/**
+ * Couleur plus vive de la famille, pour les graphiques et les pastilles. Une forme demande moins de contraste
+ * qu'un texte : au moins 3. Sur un fond sombre, la couleur des textes est déjà assez vive.
+ */
+internal fun FamilleLicence.couleurVive(sombre: Boolean): Color = if (sombre) {
+    couleur(sombre = true)
+} else {
+    when (this) {
+        FamilleLicence.PERMISSIVE -> Color(0xFF1C9A68)
+        FamilleLicence.COPYLEFT_FAIBLE -> Color(0xFF2F7DD1)
+        FamilleLicence.COPYLEFT_FORT -> Color(0xFFBD7F06)
+        FamilleLicence.COPYLEFT_RESEAU -> Color(0xFFDD5F1E)
+        FamilleLicence.NON_LIBRE -> Color(0xFFD23457)
+        FamilleLicence.INCONNUE -> Color(0xFF75858D)
+    }
 }
 
 /** Teinte légère de la famille, pour le fond d'une étiquette posée sur une carte. */

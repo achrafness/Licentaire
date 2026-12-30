@@ -10,7 +10,9 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.ReadOnlyComposable
 import androidx.compose.runtime.staticCompositionLocalOf
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
@@ -85,7 +87,26 @@ fun ThemeLicentaire(sombre: Boolean = isSystemInDarkTheme(), contenu: @Composabl
     }
 }
 
-/** Couleur de la famille dans le thème en cours. */
+/**
+ * Panneau bleu pétrole, presque le même dans les deux thèmes. Son contenu prend les couleurs claires du thème sombre :
+ * les familles et les textes restent lisibles sur ce fond.
+ */
+@Composable
+fun Panneau(modifier: Modifier = Modifier, forme: Shape = MaterialTheme.shapes.large, contenu: @Composable () -> Unit) {
+    val fond = if (LocalThemeSombre.current) CouleursSombres.primaryContainer else CouleursClaires.primary
+    CompositionLocalProvider(LocalThemeSombre provides true) {
+        MaterialTheme(colorScheme = CouleursSombres.copy(onSurfaceVariant = CouleursSombres.onPrimaryContainer)) {
+            Surface(modifier, shape = forme, color = fond, contentColor = Color.White, content = contenu)
+        }
+    }
+}
+
+/** Couleur de la famille pour un graphique ou une pastille. */
+val FamilleLicence.couleurVive: Color
+    @Composable @ReadOnlyComposable
+    get() = couleurVive(LocalThemeSombre.current)
+
+/** Couleur de la famille pour un texte, dans le thème en cours. */
 val FamilleLicence.couleur: Color
     @Composable @ReadOnlyComposable
     get() = couleur(LocalThemeSombre.current)

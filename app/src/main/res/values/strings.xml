@@ -22,6 +22,23 @@
     <!-- Accueil -->
     <string name="accueil_vide_titre">Quelles licences utilise votre projet ?</string>
     <string name="accueil_vide_texte">Choisissez un fichier package.json ou pubspec.yaml. Licentaire cherche la licence de chaque bibliothèque et signale celles qui manquent.</string>
+    <!-- Écrit dans un dessin de 236 dp de large. -->
+    <string name="accueil_votre_projet">votre projet</string>
+    <string name="accueil_inventaires">Vos inventaires</string>
+    <!-- Le nombre est écrit devant, en plus grand. -->
+    <string name="bilan_a_verifier">à vérifier</string>
+    <!-- « 3 projets, 74 bibliothèques » -->
+    <string name="bilan_total">%1$s, %2$s</string>
+    <plurals name="projets">
+        <item quantity="one">%d projet</item>
+        <item quantity="many">%d projets</item>
+        <item quantity="other">%d projets</item>
+    </plurals>
+    <plurals name="bibliotheques">
+        <item quantity="one">%d bibliothèque</item>
+        <item quantity="many">%d bibliothèques</item>
+        <item quantity="other">%d bibliothèques</item>
+    </plurals>
     <string name="rien_a_verifier">Rien à vérifier</string>
     <plurals name="a_verifier">
         <item quantity="one">%d à vérifier</item>
@@ -76,6 +93,7 @@
     </plurals>
     <string name="relancer">Relancer</string>
     <string name="chercher">Chercher un nom ou une licence</string>
+    <string name="effacer_recherche">Effacer la recherche</string>
     <string name="filtrer_famille">Filtrer par famille</string>
     <string name="aucun_resultat">Aucune dépendance ne correspond.</string>
     <string name="effacer_filtres">Effacer les filtres</string>
@@ -105,6 +123,9 @@
     <!-- Comparaison -->
     <string name="comparaison_avant">Avant</string>
     <string name="comparaison_apres">Après</string>
+    <string name="comparaison_choisir">Choisir un autre inventaire</string>
+    <!-- Lu par TalkBack entre l’ancienne et la nouvelle valeur. -->
+    <string name="comparaison_devient">devient</string>
     <string name="comparaison_licences">Licences changées</string>
     <string name="comparaison_ajoutees">Bibliothèques ajoutées</string>
     <string name="comparaison_retirees">Bibliothèques retirées</string>

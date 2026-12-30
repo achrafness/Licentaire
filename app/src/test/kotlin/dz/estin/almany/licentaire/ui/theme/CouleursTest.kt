@@ -7,7 +7,7 @@ import dz.estin.almany.licentaire.coeur.modele.FamilleLicence
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
-/** Un texte se lit bien quand son contraste avec le fond vaut au moins 4,5 (règle WCAG, niveau AA). */
+/** Règles WCAG, niveau AA : un contraste d'au moins 4,5 pour un texte, et d'au moins 3 pour une forme. */
 class CouleursTest {
 
     private fun contraste(texte: Color, fond: Color): Float {
@@ -15,9 +15,9 @@ class CouleursTest {
         return (clair + 0.05f) / (fonce + 0.05f)
     }
 
-    private fun verifier(nom: String, texte: Color, fond: Color) {
+    private fun verifier(nom: String, texte: Color, fond: Color, minimum: Float = 4.5f) {
         val valeur = contraste(texte, fond)
-        assertTrue("$nom : contraste $valeur", valeur >= 4.5f)
+        assertTrue("$nom : contraste $valeur", valeur >= minimum)
     }
 
     @Test
@@ -30,6 +30,7 @@ class CouleursTest {
                 verifier("$nom, fond de l'écran", texte, couleurs.background)
                 verifier("$nom, carte", texte, couleurs.surfaceContainerLow)
                 verifier("$nom, étiquette", texte, famille.teinte(sombre))
+                verifier("$nom, graphique", famille.couleurVive(sombre), couleurs.surfaceContainerLow, minimum = 3f)
             }
         }
     }

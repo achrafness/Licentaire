@@ -1,18 +1,23 @@
 package dz.estin.almany.licentaire.ui.accueil
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ExtendedFloatingActionButton
@@ -28,20 +33,31 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import dz.estin.almany.licentaire.R
 import dz.estin.almany.licentaire.coeur.inventaire.Inventaire
-import dz.estin.almany.licentaire.ui.composants.AnneauRepartition
 import dz.estin.almany.licentaire.ui.composants.BarreDuHaut
+import dz.estin.almany.licentaire.ui.composants.BarreRepartition
 import dz.estin.almany.licentaire.ui.composants.BoutonIcone
+import dz.estin.almany.licentaire.ui.composants.BoutonPrincipal
 import dz.estin.almany.licentaire.ui.composants.Chargement
-import dz.estin.almany.licentaire.ui.composants.MessageCentre
+import dz.estin.almany.licentaire.ui.composants.EtatVerification
+import dz.estin.almany.licentaire.ui.composants.LegendeRepartition
+import dz.estin.almany.licentaire.ui.composants.NomEtLogo
+import dz.estin.almany.licentaire.ui.composants.TitreDeSection
 import dz.estin.almany.licentaire.ui.composants.enTexte
+import dz.estin.almany.licentaire.ui.theme.CouleursLogo
+import dz.estin.almany.licentaire.ui.theme.Panneau
+import dz.estin.almany.licentaire.ui.theme.couleursLogo
 import dz.estin.almany.licentaire.viewmodel.AccueilEtat
+import dz.estin.almany.licentaire.viewmodel.Bilan
 import dz.estin.almany.licentaire.viewmodel.ResumeInventaire
 
 /** Actions possibles depuis l'accueil. */
@@ -56,10 +72,11 @@ class ActionsAccueil(
 
 @Composable
 fun EcranAccueil(etat: AccueilEtat, actions: ActionsAccueil) {
-    val inventaires = (etat as? AccueilEtat.Pret)?.inventaires.orEmpty()
+    val pret = etat as? AccueilEtat.Pret
+    val inventaires = pret?.inventaires.orEmpty()
     Scaffold(
         topBar = {
-            BarreDuHaut(stringResource(R.string.app_nom)) {
+            BarreDuHaut(titre = { NomEtLogo() }) {
                 if (inventaires.size > 1) {
                     BoutonIcone(R.drawable.ic_comparer, stringResource(R.string.comparer), actions.comparer)
                 }
@@ -69,7 +86,10 @@ fun EcranAccueil(etat: AccueilEtat, actions: ActionsAccueil) {
         floatingActionButton = {
             if (inventaires.isNotEmpty()) {
                 // Avec les paramètres `icon` et `text`, Material 3 cache le texte à TalkBack : on passe le contenu.
-                ExtendedFloatingActionButton(onClick = actions.nouvelInventaire) {
+                ExtendedFloatingActionButton(
+                    onClick = actions.nouvelInventaire,
+                    containerColor = MaterialTheme.colorScheme.primary,
+                ) {
                     Icon(painterResource(R.drawable.ic_ajouter), contentDescription = null)
                     Spacer(Modifier.width(12.dp))
                     Text(stringResource(R.string.nouvel_inventaire))
@@ -78,37 +98,76 @@ fun EcranAccueil(etat: AccueilEtat, actions: ActionsAccueil) {
         },
     ) { marges ->
         when {
-            etat is AccueilEtat.Chargement -> Chargement(Modifier.padding(marges))
+            pret == null -> Chargement(Modifier.padding(marges))
             inventaires.isEmpty() -> AccueilVide(actions, Modifier.padding(marges))
-            else -> ListeInventaires(inventaires, actions, marges)
+            else -> ListeInventaires(pret, actions, marges)
         }
     }
 }
 
+/** Premier lancement : le logo agrandi montre l'idée, un projet posé sur des bibliothèques qui ont chacune leur licence. */
 @Composable
 private fun AccueilVide(actions: ActionsAccueil, modifier: Modifier) {
-    MessageCentre(
-        icone = R.drawable.ic_inventaire,
-        titre = stringResource(R.string.accueil_vide_titre),
-        texte = stringResource(R.string.accueil_vide_texte),
-        modifier = modifier,
+    Column(
+        modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(24.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.Center,
     ) {
-        Column(horizontalAlignment = Alignment.CenterHorizontally) {
-            Button(onClick = actions.nouvelInventaire) { Text(stringResource(R.string.nouvel_inventaire)) }
-            TextButton(onClick = actions.essayerExemple) { Text(stringResource(R.string.essayer_exemple)) }
+        ProjetEtLicences()
+        Text(
+            stringResource(R.string.accueil_vide_titre),
+            Modifier.padding(top = 36.dp),
+            style = MaterialTheme.typography.headlineMedium,
+            textAlign = TextAlign.Center,
+        )
+        Text(
+            stringResource(R.string.accueil_vide_texte),
+            Modifier.padding(top = 12.dp, bottom = 28.dp),
+            style = MaterialTheme.typography.bodyLarge,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            textAlign = TextAlign.Center,
+        )
+        BoutonPrincipal(stringResource(R.string.nouvel_inventaire), actions.nouvelInventaire)
+        TextButton(onClick = actions.essayerExemple, Modifier.padding(top = 4.dp)) {
+            Text(stringResource(R.string.essayer_exemple))
         }
     }
 }
 
+/** Dessin seulement : TalkBack lit le titre et le texte qui suivent. */
 @Composable
-private fun ListeInventaires(inventaires: List<ResumeInventaire>, actions: ActionsAccueil, marges: PaddingValues) {
+private fun ProjetEtLicences() {
+    val vives = CouleursLogo.SurSombre
+    Column(Modifier.clearAndSetSemantics {}, verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        Bloc("MIT", vives.haut, Modifier.width(84.dp))
+        Bloc("GPL", vives.milieu, Modifier.width(84.dp))
+        Bloc(
+            stringResource(R.string.accueil_votre_projet),
+            couleursLogo.projet,
+            Modifier.width(236.dp),
+            encre = MaterialTheme.colorScheme.background,
+        )
+    }
+}
+
+@Composable
+private fun Bloc(texte: String, fond: Color, modifier: Modifier, encre: Color = CouleursLogo.SurClair.projet) {
+    Box(modifier.height(60.dp).background(fond, RoundedCornerShape(18.dp)), contentAlignment = Alignment.Center) {
+        Text(texte, style = MaterialTheme.typography.titleLarge, color = encre)
+    }
+}
+
+@Composable
+private fun ListeInventaires(etat: AccueilEtat.Pret, actions: ActionsAccueil, marges: PaddingValues) {
     var aSupprimer by remember { mutableStateOf<Inventaire?>(null) }
     LazyColumn(
         modifier = Modifier.padding(marges),
         contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 8.dp, bottom = 96.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        items(inventaires, key = { it.inventaire.id }) { resume ->
+        item(key = "bilan") { PanneauBilan(etat.bilan) }
+        item(key = "titre") { TitreDeSection(stringResource(R.string.accueil_inventaires)) }
+        items(etat.inventaires, key = { it.inventaire.id }) { resume ->
             CarteInventaire(
                 resume,
                 surClic = { actions.ouvrir(resume.inventaire.id) },
@@ -128,48 +187,70 @@ private fun ListeInventaires(inventaires: List<ResumeInventaire>, actions: Actio
     }
 }
 
+/** Où en sont tous les projets : ce qui reste à vérifier d'abord, puis la répartition des licences. */
+@Composable
+private fun PanneauBilan(bilan: Bilan) {
+    Panneau(Modifier.fillMaxWidth()) {
+        Column(Modifier.padding(20.dp)) {
+            if (bilan.aVerifier == 0) {
+                Text(stringResource(R.string.rien_a_verifier), style = MaterialTheme.typography.headlineMedium)
+            } else {
+                Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                    Text(
+                        "${bilan.aVerifier}",
+                        Modifier.alignByBaseline(),
+                        style = MaterialTheme.typography.displayMedium,
+                    )
+                    Text(
+                        stringResource(R.string.bilan_a_verifier),
+                        Modifier.alignByBaseline(),
+                        style = MaterialTheme.typography.headlineSmall,
+                    )
+                }
+            }
+            Text(
+                stringResource(
+                    R.string.bilan_total,
+                    pluralStringResource(R.plurals.projets, bilan.projets, bilan.projets),
+                    pluralStringResource(R.plurals.bibliotheques, bilan.bibliotheques, bilan.bibliotheques),
+                ),
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+            BarreRepartition(bilan.repartition, Modifier.padding(top = 18.dp, bottom = 12.dp))
+            LegendeRepartition(bilan.repartition, Modifier.clearAndSetSemantics {})
+        }
+    }
+}
+
 @Composable
 private fun CarteInventaire(resume: ResumeInventaire, surClic: () -> Unit, surSupprimer: () -> Unit) {
     val inventaire = resume.inventaire
+    val nombre = inventaire.lignes.size
     Card(
         onClick = surClic,
         modifier = Modifier.fillMaxWidth(),
+        shape = MaterialTheme.shapes.large,
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow),
     ) {
-        Row(
-            Modifier.padding(start = 16.dp, top = 16.dp, bottom = 16.dp, end = 4.dp),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(16.dp),
-        ) {
-            AnneauRepartition(inventaire.repartition, Modifier.size(84.dp), avecMot = false)
-            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+        Row(Modifier.padding(start = 20.dp, top = 12.dp, end = 8.dp)) {
+            Column(Modifier.weight(1f).padding(top = 6.dp)) {
                 Text(
                     inventaire.nomProjet,
-                    style = MaterialTheme.typography.titleMedium,
+                    style = MaterialTheme.typography.titleLarge,
                     maxLines = 2,
                     overflow = TextOverflow.Ellipsis,
                 )
-                val nombre = inventaire.lignes.size
                 listOf(
                     pluralStringResource(R.plurals.dependances_du_fichier, nombre, nombre, inventaire.nomFichier),
                     inventaire.date.enTexte(),
                 ).forEach {
                     Text(
                         it,
-                        style = MaterialTheme.typography.bodySmall,
+                        style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                 }
-                Text(
-                    texteAVerifier(resume.nombreAVerifier),
-                    modifier = Modifier.padding(top = 6.dp),
-                    style = MaterialTheme.typography.labelLarge,
-                    color = if (resume.nombreAVerifier == 0) {
-                        MaterialTheme.colorScheme.onSurfaceVariant
-                    } else {
-                        MaterialTheme.colorScheme.error
-                    },
-                )
             }
             BoutonIcone(
                 R.drawable.ic_supprimer,
@@ -177,14 +258,11 @@ private fun CarteInventaire(resume: ResumeInventaire, surClic: () -> Unit, surSu
                 surSupprimer,
             )
         }
+        Column(Modifier.padding(start = 20.dp, end = 20.dp, top = 14.dp, bottom = 18.dp)) {
+            BarreRepartition(inventaire.repartition)
+            EtatVerification(resume.nombreAVerifier, Modifier.padding(top = 14.dp))
+        }
     }
-}
-
-@Composable
-fun texteAVerifier(nombre: Int): String = if (nombre == 0) {
-    stringResource(R.string.rien_a_verifier)
-} else {
-    pluralStringResource(R.plurals.a_verifier, nombre, nombre)
 }
 
 @Composable
