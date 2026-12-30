@@ -5,11 +5,23 @@
     <uses-permission android:name="android.permission.INTERNET" />
 
     <application
+        android:name=".LicentaireApplication"
         android:allowBackup="false"
         android:icon="@mipmap/ic_lanceur"
         android:label="@string/app_nom"
         android:supportsRtl="true"
         android:theme="@style/Theme.Licentaire"
         android:usesCleartextTraffic="false">
+
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:launchMode="singleTop"
+            android:windowSoftInputMode="adjustResize">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
     </application>
 </manifest>
