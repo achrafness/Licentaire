@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="fond_ouverture">#0F1619</color>
+
+    <style name="Theme.Licentaire" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/fond_ouverture</item>
+    </style>
+</resources>
