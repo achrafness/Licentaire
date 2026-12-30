@@ -237,10 +237,7 @@ private fun Apercu(etat: ImportEtat.Apercu, actions: ActionsImport, modifier: Mo
                 )
             }
         }
-        Column(
-            Modifier.background(MaterialTheme.colorScheme.surfaceContainerLow)
-                .padding(start = 16.dp, end = 16.dp, top = 14.dp, bottom = 4.dp),
-        ) {
+        Column(Modifier.padding(start = 16.dp, end = 16.dp, top = 12.dp, bottom = 4.dp)) {
             BoutonPrincipal(stringResource(R.string.chercher_licences), actions.lancer)
             TextButton(onClick = actions.recommencer, Modifier.fillMaxWidth()) {
                 Text(stringResource(R.string.changer_fichier))

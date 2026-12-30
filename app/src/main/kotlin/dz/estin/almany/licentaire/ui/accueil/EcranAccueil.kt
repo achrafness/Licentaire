@@ -166,7 +166,7 @@ private fun ListeInventaires(etat: AccueilEtat.Pret, actions: ActionsAccueil, ma
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         item(key = "bilan") { PanneauBilan(etat.bilan) }
-        item(key = "titre") { TitreDeSection(stringResource(R.string.accueil_inventaires)) }
+        item(key = "titre") { TitreDeSection(stringResource(R.string.accueil_inventaires), espace = 12.dp) }
         items(etat.inventaires, key = { it.inventaire.id }) { resume ->
             CarteInventaire(
                 resume,

@@ -19,6 +19,7 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.em
+import androidx.compose.ui.unit.sp
 import dz.estin.almany.licentaire.R
 import dz.estin.almany.licentaire.coeur.modele.FamilleLicence
 import dz.estin.almany.licentaire.data.reglages.ChoixTheme
@@ -44,7 +45,7 @@ private val Typographie = Typography().run {
         displaySmall = displaySmall.titre(),
         headlineMedium = headlineMedium.titre(),
         headlineSmall = headlineSmall.titre(),
-        titleLarge = titleLarge.titre(),
+        titleLarge = titleLarge.titre().copy(fontSize = 20.sp),
         titleMedium = titleMedium.fort(),
         titleSmall = titleSmall.fort(),
         bodyLarge = bodyLarge.simple(),

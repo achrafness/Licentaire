@@ -23,6 +23,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringArrayResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
@@ -63,7 +64,7 @@ fun EcranReglages(reglages: Reglages, version: String, actions: ActionsReglages)
 
 @Composable
 private fun SectionPolitique(politique: Politique, decider: (FamilleLicence, Decision) -> Unit) {
-    TitreDeSection(stringResource(R.string.politique_titre))
+    TitreDeSection(stringResource(R.string.politique_titre), espace = 8.dp)
     Text(
         stringResource(R.string.politique_aide),
         style = MaterialTheme.typography.bodyMedium,
@@ -101,6 +102,12 @@ private fun <T> ChoixUnique(options: List<T>, choisie: T, libelle: (T) -> String
                 selected = option == choisie,
                 onClick = { surChoix(option) },
                 shape = SegmentedButtonDefaults.itemShape(rang, options.size),
+                colors = SegmentedButtonDefaults.colors(
+                    activeContainerColor = MaterialTheme.colorScheme.primary,
+                    activeContentColor = MaterialTheme.colorScheme.onPrimary,
+                    inactiveContainerColor = Color.Transparent,
+                    inactiveBorderColor = MaterialTheme.colorScheme.outline,
+                ),
                 label = { Text(libelle(option), maxLines = 1) },
                 icon = {},
             )

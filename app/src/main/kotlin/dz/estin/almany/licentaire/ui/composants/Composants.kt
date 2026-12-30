@@ -39,6 +39,7 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import dz.estin.almany.licentaire.R
 import dz.estin.almany.licentaire.coeur.inventaire.Ligne
@@ -235,10 +236,10 @@ fun texteAVerifier(nombre: Int): String = if (nombre == 0) {
 }
 
 @Composable
-fun TitreDeSection(texte: String, modifier: Modifier = Modifier) {
+fun TitreDeSection(texte: String, espace: Dp = 28.dp) {
     Text(
         texte,
-        modifier = modifier.padding(top = 28.dp, bottom = 10.dp).semantics { heading() },
+        modifier = Modifier.padding(top = espace, bottom = 10.dp).semantics { heading() },
         style = MaterialTheme.typography.titleLarge,
         color = MaterialTheme.colorScheme.primary,
     )
