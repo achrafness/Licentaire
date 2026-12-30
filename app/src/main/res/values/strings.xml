@@ -106,4 +106,21 @@
     </plurals>
     <string name="comparaison_pas_assez_titre">Il faut deux inventaires</string>
     <string name="comparaison_pas_assez_texte">Importez le même projet une seconde fois, après une mise à jour, pour voir ce qui a changé.</string>
+
+    <!-- Réglages -->
+    <string name="politique_titre">Politique du projet</string>
+    <string name="politique_aide">Décidez ce que votre équipe accepte. Les bibliothèques refusées ou à discuter apparaissent dans « À vérifier ».</string>
+    <string name="theme_titre">Thème</string>
+    <string name="theme_systeme">Système</string>
+    <string name="theme_clair">Clair</string>
+    <string name="theme_sombre">Sombre</string>
+    <string name="a_propos">À propos</string>
+    <string name="a_propos_texte">Licentaire %s, mini-projet de l’équipe Al-many, ESTIN 2026–2027. Les licences viennent des registres publics npm et pub.dev. L’application informe et ne remplace pas un conseil juridique.</string>
+    <string name="a_propos_bibliotheques">Bibliothèques utilisées par Licentaire</string>
+    <string-array name="bibliotheques">
+        <item>Kotlin, kotlinx.coroutines et kotlinx.serialization (JetBrains) : Apache-2.0</item>
+        <item>AndroidX, Jetpack Compose, Material 3, Room, DataStore, WorkManager (Google) : Apache-2.0</item>
+        <item>Retrofit et OkHttp (Square) : Apache-2.0</item>
+        <item>SnakeYAML Engine : Apache-2.0</item>
+    </string-array>
 </resources>
