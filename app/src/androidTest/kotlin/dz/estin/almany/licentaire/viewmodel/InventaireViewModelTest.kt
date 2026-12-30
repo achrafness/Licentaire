@@ -1,6 +1,7 @@
 package dz.estin.almany.licentaire.viewmodel
 
 import android.net.Uri
+import androidx.lifecycle.ViewModelStore
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import dz.estin.almany.licentaire.ConteneurDeTest
@@ -9,21 +10,19 @@ import dz.estin.almany.licentaire.coeur.inventaire.Decision
 import dz.estin.almany.licentaire.coeur.inventaire.PointAVerifier
 import dz.estin.almany.licentaire.coeur.modele.FamilleLicence
 import kotlinx.coroutines.flow.first
-import kotlinx.coroutines.test.runTest
+import kotlinx.coroutines.runBlocking
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Before
-import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 
 @RunWith(AndroidJUnit4::class)
 class InventaireViewModelTest {
 
-    @get:Rule
-    val principal = RegleMain()
-
+    /** Le vrai fil principal du téléphone, comme dans l'application : la base répond depuis un autre fil. */
+    private val ecran = ViewModelStore()
     private lateinit var conteneur: ConteneurDeTest
 
     @Before
@@ -32,12 +31,16 @@ class InventaireViewModelTest {
     }
 
     @After
-    fun fermer() = conteneur.close()
+    fun fermer() {
+        ecran.clear()
+        conteneur.close()
+    }
 
     private suspend fun ouvrir(): InventaireViewModel {
         val analyse = AnalyseurPackageJson().analyser(ConteneurDeTest.PACKAGE)
         val id = conteneur.inventaires.creer("Boutique", "package.json", analyse)
         return InventaireViewModel(id, conteneur.inventaires, conteneur.reglages, conteneur.documents)
+            .also { ecran.put("inventaire", it) }
     }
 
     private suspend fun InventaireViewModel.attendre(condition: (InventaireEtat.Pret) -> Boolean = { true }) =
@@ -46,7 +49,7 @@ class InventaireViewModelTest {
     private val InventaireEtat.Pret.noms get() = lignes.map { it.ligne.dependance.nom }
 
     @Test
-    fun les_lignes_a_verifier_sont_en_tete_la_licence_non_renseignee_d_abord() = runTest {
+    fun les_lignes_a_verifier_sont_en_tete_la_licence_non_renseignee_d_abord() = runBlocking {
         val etat = ouvrir().attendre()
         assertEquals(listOf("qs", "ffmpeg-static", "react", "vite"), etat.noms)
         assertEquals(PointAVerifier.LICENCE_NON_RENSEIGNEE, etat.lignes.first().points.first())
@@ -54,7 +57,7 @@ class InventaireViewModelTest {
     }
 
     @Test
-    fun les_filtres_se_combinent_et_s_effacent() = runTest {
+    fun les_filtres_se_combinent_et_s_effacent() = runBlocking {
         val modele = ouvrir()
         modele.chercher("MIT")
         assertEquals(listOf("react", "vite"), modele.attendre { it.filtre.texte == "MIT" }.noms)
@@ -69,14 +72,14 @@ class InventaireViewModelTest {
     }
 
     @Test
-    fun changer_la_politique_change_les_points_a_verifier() = runTest {
+    fun changer_la_politique_change_les_points_a_verifier() = runBlocking {
         val modele = ouvrir()
         conteneur.reglages.decider(FamilleLicence.COPYLEFT_FORT, Decision.ACCEPTEE)
         assertEquals(1, modele.attendre { it.nombreAVerifier != 2 }.nombreAVerifier)
     }
 
     @Test
-    fun l_export_ecrit_un_fichier_JSON_ou_explique_l_echec() = runTest {
+    fun l_export_ecrit_un_fichier_JSON_ou_explique_l_echec() = runBlocking {
         val modele = ouvrir()
         val adresse = Uri.parse("content://essai/export.json")
         modele.exporter(adresse)
@@ -89,7 +92,7 @@ class InventaireViewModelTest {
     }
 
     @Test
-    fun sans_reseau_relancer_le_dit_au_lieu_de_se_taire() = runTest {
+    fun sans_reseau_relancer_le_dit_au_lieu_de_se_taire() = runBlocking {
         conteneur.source.reseauCoupe = true
         val modele = ouvrir()
         assertEquals(4, modele.attendre().nombreSansReponse)
