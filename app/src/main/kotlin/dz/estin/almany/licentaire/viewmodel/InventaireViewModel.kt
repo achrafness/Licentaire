@@ -113,11 +113,13 @@ class InventaireViewModel(
         if (rechercheEnCours.value) return
         rechercheEnCours.value = true
         viewModelScope.launch {
-            try {
-                if (inventaires.completer(id).isEmpty()) _messages.send(MessageInventaire.TOUJOURS_SANS_RESEAU)
+            val completees = try {
+                inventaires.completer(id)
             } finally {
                 rechercheEnCours.value = false
             }
+            // Le message part quand la recherche est vraiment finie : l'utilisateur peut relancer aussitôt.
+            if (completees.isEmpty()) _messages.send(MessageInventaire.TOUJOURS_SANS_RESEAU)
         }
     }
 
