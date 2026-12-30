@@ -1,4 +1,5 @@
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
+import java.util.Properties
 
 plugins {
     alias(libs.plugins.android.application)
@@ -6,6 +7,12 @@ plugins {
     alias(libs.plugins.kotlin.serialization)
     alias(libs.plugins.ksp)
     alias(libs.plugins.room)
+}
+
+// La clé et son mot de passe restent hors du dépôt. Sans ce fichier, la version finale prend la clé de test du poste.
+val signature = Properties().apply {
+    val fichier = rootProject.file("signature.properties")
+    if (fichier.exists()) fichier.inputStream().use(::load)
 }
 
 android {
@@ -23,8 +30,20 @@ android {
         testInstrumentationRunner = "dz.estin.almany.licentaire.LanceurDeTests"
     }
 
+    signingConfigs {
+        if (!signature.isEmpty) {
+            create("equipe") {
+                storeFile = file(signature.getProperty("fichier"))
+                storePassword = signature.getProperty("motDePasse")
+                keyAlias = signature.getProperty("alias")
+                keyPassword = signature.getProperty("motDePasse")
+            }
+        }
+    }
+
     buildTypes {
         release {
+            signingConfig = signingConfigs.findByName("equipe") ?: signingConfigs.getByName("debug")
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
