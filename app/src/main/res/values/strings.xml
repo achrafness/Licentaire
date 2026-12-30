@@ -92,6 +92,7 @@
     <string name="version_derniere">la dernière publiée</string>
     <string name="champ_texte_declare">Texte déclaré</string>
     <string name="champ_certitude">Fiabilité</string>
+    <string name="certitude_correction">Licence saisie par vous</string>
     <string name="ouvrir_page">Ouvrir sur %s</string>
     <string name="titre_correction">Corriger à la main</string>
     <string name="correction_aide">Vous avez trouvé la licence ailleurs ? Écrivez-la ici, avec l’endroit où vous l’avez lue.</string>

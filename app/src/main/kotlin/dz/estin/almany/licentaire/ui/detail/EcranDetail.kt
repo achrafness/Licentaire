@@ -138,7 +138,12 @@ private fun Provenance(ligne: Ligne, ouvrirPage: (String) -> Unit) {
                 }
             if (consultee != null) Champ(R.string.champ_version_consultee, consultee)
             Champ(R.string.champ_texte_declare, ligne.recherche.texteDeclare ?: ligne.recherche.etat.libelle)
-            ligne.licence?.let { Champ(R.string.champ_certitude, it.certitude.libelle) }
+            val fiabilite = if (ligne.correction == null) {
+                ligne.licence?.certitude?.libelle
+            } else {
+                stringResource(R.string.certitude_correction)
+            }
+            if (fiabilite != null) Champ(R.string.champ_certitude, fiabilite)
         }
     }
     if (dependance.publiee) {
