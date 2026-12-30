@@ -3,7 +3,6 @@ package dz.estin.almany.licentaire.coeur.licence
 import dz.estin.almany.licentaire.coeur.modele.FamilleLicence
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertThrows
-import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class LecteurExpressionTest {
@@ -78,18 +77,21 @@ class LecteurExpressionTest {
     @Test
     fun `le calcul est juste pour toutes les combinaisons de trois licences`() {
         val licences = listOf("MIT", "MPL-2.0", "GPL-3.0-only", "AGPL-3.0-only", "SSPL-1.0", "LicenseRef-X")
-        var essais = 0
-        for (a in licences) for (b in licences) for (c in licences) {
-            for (premier in listOf("AND", "OR")) for (second in listOf("AND", "OR")) {
-                for (texte in listOf("$a $premier $b $second $c", "($a $premier $b) $second $c", "$a $premier ($b $second $c)")) {
-                    val expression = LecteurExpression.lire(texte)
-                    assertEquals(texte, plusFaibleChoix(expression), expression.famille.niveau)
-                    essais++
-                }
-            }
+        val operateurs = listOf("AND", "OR")
+        val expressions = licences.flatMap { a ->
+            licences.flatMap { b -> licences.flatMap { c -> toutesLesEcritures(a, b, c, operateurs) } }
         }
-        assertTrue(essais == 2_592)
+        assertEquals(2_592, expressions.size)
+        expressions.forEach { texte ->
+            val expression = LecteurExpression.lire(texte)
+            assertEquals(texte, plusFaibleChoix(expression), expression.famille.niveau)
+        }
     }
+
+    private fun toutesLesEcritures(a: String, b: String, c: String, operateurs: List<String>): List<String> =
+        operateurs.flatMap { x ->
+            operateurs.flatMap { y -> listOf("$a $x $b $y $c", "($a $x $b) $y $c", "$a $x ($b $y $c)") }
+        }
 
     /** Énumère les ensembles de licences possibles, puis prend le moins contraignant. */
     private fun plusFaibleChoix(expression: ExpressionLicence): Int =

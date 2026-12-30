@@ -1,6 +1,7 @@
 package dz.estin.almany.licentaire.coeur.licence
 
 import dz.estin.almany.licentaire.coeur.modele.FamilleLicence
+import java.text.Normalizer
 
 /**
  * Règles qui reconnaissent une licence dans un texte libre.
@@ -49,8 +50,9 @@ internal object ReglesTexte {
         }
     }
 
-    /** Minuscules, un seul espace, ponctuation retirée : les règles ont moins de cas à prévoir. */
-    private fun nettoyer(texte: String): String = texte.lowercase()
+    /** Minuscules, sans accents ni ponctuation, un seul espace : les règles ont moins de cas à prévoir. */
+    private fun nettoyer(texte: String): String = Normalizer.normalize(texte.lowercase(), Normalizer.Form.NFD)
+        .replace(Regex("""\p{M}+"""), "")
         .replace("licence", "license")
         .replace(Regex("""[^a-z0-9.+>=]+"""), " ")
         .replace(Regex("""\.(?=\s|$)"""), "")
@@ -96,7 +98,10 @@ internal object ReglesTexte {
 
     private val REGLES = listOf(
         nonLibre("""commons clause""", "Commons Clause"),
-        nonLibre("""^unlicensed$|proprietary|propriétaire|commercial license|all rights reserved""", "Licence propriétaire"),
+        nonLibre(
+            """^unlicensed$|proprietary|proprietaire|commercial license|all rights reserved""",
+            "Licence propriétaire",
+        ),
         nonLibre("""non ?commercial""", "Usage non commercial"),
         simple("""business source|\bbusl\b""", "BUSL-1.1"),
         simple("""server side public|\bsspl\b""", "SSPL-1.0"),
@@ -108,7 +113,10 @@ internal object ReglesTexte {
 
         versionnee("""mozilla|\bmpl""", "MPL", FamilleLicence.COPYLEFT_FAIBLE, "1.1" to "MPL-1.1", "2.0" to "MPL-2.0"),
         simple("""eclipse distribution|\bedl\b""", "BSD-3-Clause"),
-        versionnee("""eclipse public|\bepl""", "EPL", FamilleLicence.COPYLEFT_FAIBLE, "1.0" to "EPL-1.0", "2.0" to "EPL-2.0"),
+        versionnee(
+            """eclipse public|\bepl""", "EPL", FamilleLicence.COPYLEFT_FAIBLE, "1.0" to "EPL-1.0",
+            "2.0" to "EPL-2.0",
+        ),
         versionnee(
             """common development and distribution|\bcddl""", "CDDL", FamilleLicence.COPYLEFT_FAIBLE,
             "1.0" to "CDDL-1.0", "1.1" to "CDDL-1.1",
@@ -119,8 +127,10 @@ internal object ReglesTexte {
         ),
 
         simple("""\b0bsd\b|zero clause bsd|bsd zero""", "0BSD"),
-        simple("""bsd.*\b(3|three)\b|\b(3|three) clause|(new|revised|modified) bsd|bsd (new|revised)|bsd3""", "BSD-3-Clause"),
-        simple("""bsd.*\b(2|two)\b|\b(2|two) clause|(simplified|freebsd) (bsd|license)|bsd simplified|bsd2""", "BSD-2-Clause"),
+        simple("""bsd.*\b(3|three)\b|\b(3|three) clause|bsd3""", "BSD-3-Clause"),
+        simple("""(new|revised|modified) bsd|bsd (new|revised)""", "BSD-3-Clause"),
+        simple("""bsd.*\b(2|two)\b|\b(2|two) clause|bsd2""", "BSD-2-Clause"),
+        simple("""(simplified|freebsd) (bsd|license)|bsd simplified""", "BSD-2-Clause"),
         Regle(Regex("""\bbsd\b""")) { partielle("BSD (variante non précisée)", FamilleLicence.PERMISSIVE) },
 
         simple("""\bmit 0\b|mit no attribution""", "MIT-0"),

@@ -36,7 +36,9 @@ class VersionsTest {
 
     @Test
     fun `le nom du fichier choisit l'analyseur`() {
-        listOf("package.json", "pubspec.yaml", "package (1).json", "Pubspec.yaml").forEach { assertNotNull(it, Analyseurs.pour(it)) }
+        listOf("package.json", "pubspec.yaml", "package (1).json", "Pubspec.yaml").forEach {
+            assertNotNull(it, Analyseurs.pour(it))
+        }
         listOf("package-lock.json", "pubspec.lock", "autre.json", "").forEach { assertNull(it, Analyseurs.pour(it)) }
     }
 }

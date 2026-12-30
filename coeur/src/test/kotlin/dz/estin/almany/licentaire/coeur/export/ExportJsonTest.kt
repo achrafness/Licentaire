@@ -1,6 +1,7 @@
 package dz.estin.almany.licentaire.coeur.export
 
 import dz.estin.almany.licentaire.coeur.inventaire.Correction
+import dz.estin.almany.licentaire.coeur.inventaire.Ligne
 import dz.estin.almany.licentaire.coeur.inventaire.Politique
 import dz.estin.almany.licentaire.coeur.inventaire.inventaire
 import dz.estin.almany.licentaire.coeur.inventaire.ligne
@@ -17,7 +18,7 @@ import org.junit.Test
 
 class ExportJsonTest {
 
-    private fun exporter(vararg lignes: dz.estin.almany.licentaire.coeur.inventaire.Ligne): JsonObject =
+    private fun exporter(vararg lignes: Ligne): JsonObject =
         Json.parseToJsonElement(ExportJson.ecrire(inventaire(*lignes), Politique())).jsonObject
 
     private fun JsonObject.texte(cle: String) = getValue(cle).jsonPrimitive.content
@@ -45,7 +46,8 @@ class ExportJsonTest {
     @Test
     fun `une correction reste reconnaissable`() {
         val corrigee = ligne("qs", null).copy(correction = Correction("MIT", "Lu dans \"LICENSE\"\nle 30/12"))
-        val licence = exporter(corrigee).getValue("dependances").jsonArray.single().jsonObject.getValue("licence").jsonObject
+        val ligne = exporter(corrigee).getValue("dependances").jsonArray.single().jsonObject
+        val licence = ligne.getValue("licence").jsonObject
         assertEquals(true, licence.getValue("corrigeeParUtilisateur").jsonPrimitive.boolean)
         assertEquals("Lu dans \"LICENSE\"\nle 30/12", licence.texte("note"))
         assertEquals("NON_RENSEIGNEE", licence.texte("etat"))

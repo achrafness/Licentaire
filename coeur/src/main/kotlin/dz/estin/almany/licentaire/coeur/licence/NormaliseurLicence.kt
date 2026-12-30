@@ -87,5 +87,5 @@ object NormaliseurLicence {
     private const val LONGUEUR_AFFICHEE = 80
     private val SEPARATEUR_CHOIX = Regex("""\s+(?:or|ou)\s+|\s*/\s*|\s*;\s*""", RegexOption.IGNORE_CASE)
     internal val OU_PLUS_RECENTE =
-        Regex("""or[ -](?:any[ -])?(?:later|newer)|ou ultérieure|\d\+|>=""", RegexOption.IGNORE_CASE)
+        Regex("""or[ -](?:any[ -])?(?:later|newer)|ou ult[ée]rieure|\d\+|>=""", RegexOption.IGNORE_CASE)
 }

@@ -34,6 +34,7 @@ class NormaliseurLicenceTest {
             "MPL 2.0" to "MPL-2.0",
             "GNU Lesser General Public License, version 2.1" to "LGPL-2.1-only",
             "LGPLv3+" to "LGPL-3.0-or-later",
+            "GNU GPL version 3 ou ultérieure" to "GPL-3.0-or-later",
             "GNU General Public License v3 or later (GPLv3+)" to "GPL-3.0-or-later",
             "GNU General Public License, version 2 with the GNU Classpath Exception" to
                 "GPL-2.0-only WITH Classpath-exception-2.0",
@@ -61,7 +62,10 @@ class NormaliseurLicenceTest {
 
     @Test
     fun `les licences non libres sont repérées`() {
-        listOf("UNLICENSED", "Proprietary", "Commercial License", "SSPL-1.0", "Business Source License 1.1").forEach {
+        listOf(
+            "UNLICENSED", "Proprietary", "Licence propriétaire", "Commercial License", "SSPL-1.0",
+            "Business Source License 1.1",
+        ).forEach {
             assertEquals(it, FamilleLicence.NON_LIBRE, NormaliseurLicence.normaliser(TexteLicence(it))?.famille)
         }
         // Un seul « d » de différence avec UNLICENSED, mais un sens opposé.
@@ -130,7 +134,8 @@ class NormaliseurLicenceTest {
         assertEquals(FamilleLicence.INCONNUE, NormaliseurLicence.normaliser(TexteLicence(texte))?.famille)
         assertEquals(FamilleLicence.INCONNUE, NormaliseurLicence.normaliser(TexteLicence("$texte $texte"))?.famille)
         assertEquals("MIT", ecriture("MIT (https://opensource.org/licenses/MIT)"))
-        assertEquals(FamilleLicence.NON_LIBRE, NormaliseurLicence.normaliser(TexteLicence("Free for non-commercial use"))?.famille)
+        val limitee = NormaliseurLicence.normaliser(TexteLicence("Free for non-commercial use"))
+        assertEquals(FamilleLicence.NON_LIBRE, limitee?.famille)
     }
 
     @Test
