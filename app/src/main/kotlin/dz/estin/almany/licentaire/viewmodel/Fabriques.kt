@@ -21,7 +21,7 @@ class Fabriques(private val conteneur: Conteneur) {
     }
 
     val reglages: ViewModelProvider.Factory = viewModelFactory {
-        initializer { ReglagesViewModel(conteneur.reglages) }
+        initializer { ReglagesViewModel(conteneur.reglages, conteneur.planificateur) }
     }
 
     fun inventaire(id: Long): ViewModelProvider.Factory = viewModelFactory {

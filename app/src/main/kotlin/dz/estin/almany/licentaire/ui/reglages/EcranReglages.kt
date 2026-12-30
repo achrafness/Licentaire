@@ -2,12 +2,14 @@ package dz.estin.almany.licentaire.ui.reglages
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
@@ -15,11 +17,14 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SegmentedButton
 import androidx.compose.material3.SegmentedButtonDefaults
 import androidx.compose.material3.SingleChoiceSegmentedButtonRow
+import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringArrayResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 import dz.estin.almany.licentaire.R
 import dz.estin.almany.licentaire.coeur.inventaire.Decision
@@ -36,6 +41,7 @@ class ActionsReglages(
     val retour: () -> Unit,
     val choisirTheme: (ChoixTheme) -> Unit,
     val decider: (FamilleLicence, Decision) -> Unit,
+    val activerVeille: (Boolean) -> Unit,
 )
 
 @Composable
@@ -46,6 +52,7 @@ fun EcranReglages(reglages: Reglages, version: String, actions: ActionsReglages)
         ) {
             SectionPolitique(reglages.politique, actions.decider)
             SectionTheme(reglages.theme, actions.choisirTheme)
+            SectionVeille(reglages.veilleActive, actions.activerVeille)
             SectionAPropos(version)
         }
     }
@@ -95,6 +102,19 @@ private fun <T> ChoixUnique(options: List<T>, choisie: T, libelle: (T) -> String
                 icon = {},
             )
         }
+    }
+}
+
+@Composable
+private fun SectionVeille(active: Boolean, activer: (Boolean) -> Unit) {
+    TitreDeSection(stringResource(R.string.veille_section))
+    Row(
+        Modifier.fillMaxWidth().toggleable(value = active, role = Role.Switch, onValueChange = activer),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(16.dp),
+    ) {
+        Text(stringResource(R.string.veille_aide), Modifier.weight(1f), style = MaterialTheme.typography.bodyMedium)
+        Switch(checked = active, onCheckedChange = null)
     }
 }
 

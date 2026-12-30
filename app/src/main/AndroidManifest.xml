@@ -3,6 +3,8 @@
 
     <!-- Interroger npm et pub.dev. Les fichiers passent par le sélecteur du système, sans permission. -->
     <uses-permission android:name="android.permission.INTERNET" />
+    <!-- Prévenir d'un changement de licence, seulement si l'utilisateur active la veille. -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
 
     <application
         android:name=".LicentaireApplication"

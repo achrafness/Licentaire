@@ -1,6 +1,8 @@
 package dz.estin.almany.licentaire.ui
 
+import android.Manifest
 import android.content.ActivityNotFoundException
+import android.os.Build
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.material3.SnackbarHostState
@@ -208,6 +210,8 @@ private fun NavGraphBuilder.reglages(navigateur: NavHostController, fabriques: F
     composable<Destination.Reglages> {
         val modele: ReglagesViewModel = viewModel(factory = fabriques.reglages)
         val reglages by modele.reglages.collectAsStateWithLifecycle()
+        // La veille fonctionne même si l'utilisateur refuse : seules les notifications manquent alors.
+        val demandeNotification = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) {}
         EcranReglages(
             reglages,
             BuildConfig.VERSION_NAME,
@@ -215,6 +219,12 @@ private fun NavGraphBuilder.reglages(navigateur: NavHostController, fabriques: F
                 retour = { navigateur.popBackStack() },
                 choisirTheme = modele::choisirTheme,
                 decider = modele::decider,
+                activerVeille = { active ->
+                    modele.activerVeille(active)
+                    if (active && Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                        demandeNotification.launch(Manifest.permission.POST_NOTIFICATIONS)
+                    }
+                },
             ),
         )
     }

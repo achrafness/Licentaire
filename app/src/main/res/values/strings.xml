@@ -117,6 +117,15 @@
     <string name="theme_systeme">Système</string>
     <string name="theme_clair">Clair</string>
     <string name="theme_sombre">Sombre</string>
+    <string name="veille_section">Veille hebdomadaire</string>
+    <string name="veille_aide">Une fois par semaine, redemander les licences du dernier inventaire et prévenir si l’une d’elles a changé. Votre projet n’est jamais modifié.</string>
+    <string name="veille_canal">Changements de licence</string>
+    <string name="veille_changement">%1$s : %2$s → %3$s</string>
+    <plurals name="veille_titre">
+        <item quantity="one">%d licence a changé</item>
+        <item quantity="many">%d licences ont changé</item>
+        <item quantity="other">%d licences ont changé</item>
+    </plurals>
     <string name="a_propos">À propos</string>
     <string name="a_propos_texte">Licentaire %s, mini-projet de l’équipe Al-many, ESTIN 2026–2027. Les licences viennent des registres publics npm et pub.dev. L’application informe et ne remplace pas un conseil juridique.</string>
     <string name="a_propos_bibliotheques">Bibliothèques utilisées par Licentaire</string>

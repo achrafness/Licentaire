@@ -7,6 +7,7 @@ import dz.estin.almany.licentaire.data.local.BaseLicentaire
 import dz.estin.almany.licentaire.data.reglages.ReglagesRepository
 import dz.estin.almany.licentaire.repository.InventaireRepository
 import dz.estin.almany.licentaire.repository.LicenceRepository
+import dz.estin.almany.licentaire.veille.PlanificateurVeille
 import java.io.File
 
 /** Les vraies classes de l'application, autour d'un faux registre et d'un faux sélecteur de fichiers. */
@@ -22,6 +23,7 @@ class ConteneurDeTest(contexte: Context) : Conteneur, AutoCloseable {
         LicenceRepository(source, base.licencesConnues()),
     )
     override val reglages = ReglagesRepository(PreferenceDataStoreFactory.create { fichierReglages })
+    override val planificateur = FauxPlanificateur()
 
     override fun close() {
         base.close()
@@ -31,5 +33,17 @@ class ConteneurDeTest(contexte: Context) : Conteneur, AutoCloseable {
     companion object {
         const val PACKAGE = """{"name":"boutique","dependencies":{"react":"19.0.0","qs":"0.6.6",
             "ffmpeg-static":"5.2.0"},"devDependencies":{"vite":"6.0.1"}}"""
+    }
+}
+
+class FauxPlanificateur : PlanificateurVeille {
+    var actif = false
+
+    override fun programmer() {
+        actif = true
+    }
+
+    override fun arreter() {
+        actif = false
     }
 }

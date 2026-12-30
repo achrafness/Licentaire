@@ -2,7 +2,9 @@ package dz.estin.almany.licentaire.ui
 
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.assertIsOn
 import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.isToggleable
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
@@ -16,6 +18,7 @@ import dz.estin.almany.licentaire.MainActivity
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
@@ -76,6 +79,18 @@ class ParcoursTest {
         ecran.onNodeWithContentDescription("Supprimer l’inventaire boutique-exemple").performClick()
         toucher("Supprimer")
         attendre("Quelles licences utilise votre projet ?")
+    }
+
+    @Test
+    fun la_veille_est_arretee_tant_que_l_utilisateur_ne_l_active_pas() {
+        ecran.onNodeWithContentDescription("Réglages").performClick()
+        attendre("Veille hebdomadaire")
+        assertEquals(false, conteneur.planificateur.actif)
+
+        ecran.onNode(isToggleable()).performScrollTo().performClick()
+        ecran.waitUntil(ATTENTE) { conteneur.planificateur.actif }
+        assertTrue(runBlocking { conteneur.reglages.reglages.first() }.veilleActive)
+        ecran.onNode(isToggleable()).assertIsOn()
     }
 
     private companion object {
