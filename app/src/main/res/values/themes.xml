@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="fond_ouverture">#F5F7F6</color>
+    <color name="fond_ouverture">#F2F6F5</color>
 
     <!-- Compose dessine les écrans ; ce thème ne sert qu'à la fenêtre pendant l'ouverture. -->
     <style name="Theme.Licentaire" parent="android:Theme.Material.Light.NoActionBar">

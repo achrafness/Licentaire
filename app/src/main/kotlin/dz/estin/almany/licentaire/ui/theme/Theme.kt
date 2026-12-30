@@ -1,7 +1,9 @@
 package dz.estin.almany.licentaire.ui.theme
 
 import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Shapes
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Typography
 import androidx.compose.runtime.Composable
@@ -9,21 +11,56 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.ReadOnlyComposable
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.font.Font
+import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.em
+import dz.estin.almany.licentaire.R
 import dz.estin.almany.licentaire.coeur.modele.FamilleLicence
 import dz.estin.almany.licentaire.data.reglages.ChoixTheme
 
 private val LocalThemeSombre = staticCompositionLocalOf { false }
 
-/** Titres plus serrés et plus gras que la valeur par défaut, pour bien séparer titres et contenu. */
+/** Titres : une police de caractère, serrée. */
+private val Titres = FontFamily(Font(R.font.bricolage_grotesque_gras, FontWeight.Bold))
+
+/** Tout le reste : une police simple, lisible en petit. */
+private val Texte = FontFamily(
+    Font(R.font.figtree_normal, FontWeight.Normal),
+    Font(R.font.figtree_demi_gras, FontWeight.SemiBold),
+    Font(R.font.figtree_gras, FontWeight.Bold),
+)
+
 private val Typographie = Typography().run {
+    fun TextStyle.titre() = copy(fontFamily = Titres, fontWeight = FontWeight.Bold, letterSpacing = (-0.02).em)
+    fun TextStyle.fort() = copy(fontFamily = Texte, fontWeight = FontWeight.SemiBold, letterSpacing = 0.em)
+    fun TextStyle.simple() = copy(fontFamily = Texte, letterSpacing = 0.em)
     copy(
-        headlineMedium = headlineMedium.copy(fontWeight = FontWeight.Bold, letterSpacing = (-0.02).em),
-        titleLarge = titleLarge.copy(fontWeight = FontWeight.SemiBold, letterSpacing = (-0.01).em),
-        titleMedium = titleMedium.copy(fontWeight = FontWeight.SemiBold),
+        displayMedium = displayMedium.titre(),
+        displaySmall = displaySmall.titre(),
+        headlineMedium = headlineMedium.titre(),
+        headlineSmall = headlineSmall.titre(),
+        titleLarge = titleLarge.titre(),
+        titleMedium = titleMedium.fort(),
+        titleSmall = titleSmall.fort(),
+        bodyLarge = bodyLarge.simple(),
+        bodyMedium = bodyMedium.simple(),
+        bodySmall = bodySmall.simple(),
+        labelLarge = labelLarge.fort(),
+        labelMedium = labelMedium.fort(),
+        labelSmall = labelSmall.fort(),
     )
 }
+
+private val Formes = Shapes(
+    extraSmall = RoundedCornerShape(6.dp),
+    small = RoundedCornerShape(10.dp),
+    medium = RoundedCornerShape(16.dp),
+    large = RoundedCornerShape(24.dp),
+    extraLarge = RoundedCornerShape(32.dp),
+)
 
 /** Vrai si ce choix donne un thème sombre en ce moment. */
 @Composable
@@ -40,6 +77,7 @@ fun ThemeLicentaire(sombre: Boolean = isSystemInDarkTheme(), contenu: @Composabl
         MaterialTheme(
             colorScheme = if (sombre) CouleursSombres else CouleursClaires,
             typography = Typographie,
+            shapes = Formes,
         ) {
             // Ce fond reste visible entre deux écrans.
             Surface(color = MaterialTheme.colorScheme.background, content = contenu)
@@ -51,3 +89,13 @@ fun ThemeLicentaire(sombre: Boolean = isSystemInDarkTheme(), contenu: @Composabl
 val FamilleLicence.couleur: Color
     @Composable @ReadOnlyComposable
     get() = couleur(LocalThemeSombre.current)
+
+/** Fond d'étiquette de la famille dans le thème en cours. */
+val FamilleLicence.teinte: Color
+    @Composable @ReadOnlyComposable
+    get() = teinte(LocalThemeSombre.current)
+
+/** Couleurs du logo sur le fond de l'écran. */
+internal val couleursLogo: CouleursLogo
+    @Composable @ReadOnlyComposable
+    get() = if (LocalThemeSombre.current) CouleursLogo.SurSombre else CouleursLogo.SurClair

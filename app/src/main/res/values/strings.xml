@@ -142,5 +142,6 @@
         <item>AndroidX, Jetpack Compose, Material 3, Room, DataStore, WorkManager (Google) : Apache-2.0</item>
         <item>Retrofit et OkHttp (Square) : Apache-2.0</item>
         <item>SnakeYAML Engine : Apache-2.0</item>
+        <item>Polices Bricolage Grotesque et Figtree : OFL-1.1</item>
     </string-array>
 </resources>
