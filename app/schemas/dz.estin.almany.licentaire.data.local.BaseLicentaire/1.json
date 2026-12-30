@@ -1,0 +1,207 @@
+{
+  "formatVersion": 1,
+  "database": {
+    "version": 1,
+    "identityHash": "1cdaf415cb48bd0672720343ac7aa2f1",
+    "entities": [
+      {
+        "tableName": "inventaire",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `nomProjet` TEXT NOT NULL, `nomFichier` TEXT NOT NULL, `dateMs` INTEGER NOT NULL, `remarques` TEXT NOT NULL)",
+        "fields": [
+          {
+            "fieldPath": "id",
+            "columnName": "id",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "nomProjet",
+            "columnName": "nomProjet",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "nomFichier",
+            "columnName": "nomFichier",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "dateMs",
+            "columnName": "dateMs",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "remarques",
+            "columnName": "remarques",
+            "affinity": "TEXT",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": true,
+          "columnNames": [
+            "id"
+          ]
+        }
+      },
+      {
+        "tableName": "ligne",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`inventaireId` INTEGER NOT NULL, `cle` TEXT NOT NULL, `rang` INTEGER NOT NULL, `nom` TEXT NOT NULL, `registre` TEXT NOT NULL, `usage` TEXT NOT NULL, `versionTexte` TEXT, `versionReference` TEXT, `versionFixee` INTEGER NOT NULL, `publiee` INTEGER NOT NULL, `correctionLicence` TEXT, `correctionNote` TEXT, `etat` TEXT NOT NULL, `textes` TEXT NOT NULL, `versionConsultee` TEXT, PRIMARY KEY(`inventaireId`, `cle`), FOREIGN KEY(`inventaireId`) REFERENCES `inventaire`(`id`) ON UPDATE NO ACTION ON DELETE CASCADE )",
+        "fields": [
+          {
+            "fieldPath": "inventaireId",
+            "columnName": "inventaireId",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "cle",
+            "columnName": "cle",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "rang",
+            "columnName": "rang",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "nom",
+            "columnName": "nom",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "registre",
+            "columnName": "registre",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "usage",
+            "columnName": "usage",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "versionTexte",
+            "columnName": "versionTexte",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "versionReference",
+            "columnName": "versionReference",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "versionFixee",
+            "columnName": "versionFixee",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "publiee",
+            "columnName": "publiee",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "correctionLicence",
+            "columnName": "correctionLicence",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "correctionNote",
+            "columnName": "correctionNote",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "reponse.etat",
+            "columnName": "etat",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "reponse.textes",
+            "columnName": "textes",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "reponse.versionConsultee",
+            "columnName": "versionConsultee",
+            "affinity": "TEXT"
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "inventaireId",
+            "cle"
+          ]
+        },
+        "foreignKeys": [
+          {
+            "table": "inventaire",
+            "onDelete": "CASCADE",
+            "onUpdate": "NO ACTION",
+            "columns": [
+              "inventaireId"
+            ],
+            "referencedColumns": [
+              "id"
+            ]
+          }
+        ]
+      },
+      {
+        "tableName": "licence_connue",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`cle` TEXT NOT NULL, `dateMs` INTEGER NOT NULL, `etat` TEXT NOT NULL, `textes` TEXT NOT NULL, `versionConsultee` TEXT, PRIMARY KEY(`cle`))",
+        "fields": [
+          {
+            "fieldPath": "cle",
+            "columnName": "cle",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "dateMs",
+            "columnName": "dateMs",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "reponse.etat",
+            "columnName": "etat",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "reponse.textes",
+            "columnName": "textes",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "reponse.versionConsultee",
+            "columnName": "versionConsultee",
+            "affinity": "TEXT"
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "cle"
+          ]
+        }
+      }
+    ],
+    "setupQueries": [
+      "CREATE TABLE IF NOT EXISTS room_master_table (id INTEGER PRIMARY KEY,identity_hash TEXT)",
+      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, '1cdaf415cb48bd0672720343ac7aa2f1')"
+    ]
+  }
+}
