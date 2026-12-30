@@ -1,6 +1,5 @@
 package dz.estin.almany.licentaire.coeur.inventaire
 
-import dz.estin.almany.licentaire.coeur.licence.NormaliseurLicence
 import dz.estin.almany.licentaire.coeur.licence.TexteLicence
 import dz.estin.almany.licentaire.coeur.modele.Dependance
 import dz.estin.almany.licentaire.coeur.modele.Registre
@@ -20,7 +19,7 @@ internal fun ligne(nom: String, licence: String?, version: String? = "1.0.0", pu
             nom, VersionDeclaree(version, version, fixee = version != null), Registre.NPM, Usage.EXECUTION, publiee,
         ),
         recherche = LicenceTrouvee(
-            etat, licence, licence?.let { NormaliseurLicence.normaliser(TexteLicence(it)) }, version,
+            etat, listOfNotNull(licence?.let { TexteLicence(it) }), version,
         ),
     )
 }

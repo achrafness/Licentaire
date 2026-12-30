@@ -19,15 +19,32 @@ enum class EtatRecherche(val libelle: String) {
 /**
  * Ce que le registre a répondu pour une bibliothèque.
  *
- * @property texteDeclare texte exact du registre, montré tel quel à l'utilisateur.
- * @property versionConsultee version dont les métadonnées ont été lues.
+ * On garde les textes tels qu'ils ont été déclarés ; la licence normalisée est recalculée à la lecture.
+ * Ainsi, un ancien inventaire profite des règles ajoutées depuis.
+ *
+ * @property textes textes du registre. S'il y en a plusieurs, ils sont au choix.
+ * @property versionConsultee version dont les métadonnées ont été lues, si le registre la donne.
  */
 data class LicenceTrouvee(
     val etat: EtatRecherche,
-    val texteDeclare: String? = null,
-    val normalisee: LicenceNormalisee? = null,
+    val textes: List<TexteLicence> = emptyList(),
     val versionConsultee: String? = null,
-)
+) {
+    val normalisee: LicenceNormalisee? by lazy { NormaliseurLicence.normaliserAuChoix(textes) }
+
+    /** Texte montré à l'utilisateur, sans aucune interprétation. */
+    val texteDeclare: String?
+        get() = textes.mapNotNull { it.nom ?: it.adresse }.joinToString(" OR ").ifEmpty { null }
+
+    companion object {
+        /** `DECLAREE` ou `NON_RENSEIGNEE`, selon que le registre donne au moins un texte. */
+        fun depuis(textes: List<TexteLicence>, versionConsultee: String? = null) = LicenceTrouvee(
+            etat = if (textes.isEmpty()) EtatRecherche.NON_RENSEIGNEE else EtatRecherche.DECLAREE,
+            textes = textes,
+            versionConsultee = versionConsultee,
+        )
+    }
+}
 
 /** Licence saisie par l'utilisateur quand le registre ne suffit pas. */
 data class Correction(val licence: String, val note: String) {
