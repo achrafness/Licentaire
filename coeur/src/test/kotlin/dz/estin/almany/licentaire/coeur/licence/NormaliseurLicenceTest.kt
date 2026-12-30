@@ -122,6 +122,17 @@ class NormaliseurLicenceTest {
         assertEquals(FamilleLicence.INCONNUE, resultat?.famille)
     }
 
+    /** Texte réel d'un paquet npm : il cite la licence MIT pour dire qu'il ne l'utilise pas. */
+    @Test
+    fun `citer une licence n'est pas la déclarer`() {
+        val texte = "Standard 'no charge' license: https://exemple.org/standard. " +
+            "Why we don't employ an MIT license: https://exemple.org/why"
+        assertEquals(FamilleLicence.INCONNUE, NormaliseurLicence.normaliser(TexteLicence(texte))?.famille)
+        assertEquals(FamilleLicence.INCONNUE, NormaliseurLicence.normaliser(TexteLicence("$texte $texte"))?.famille)
+        assertEquals("MIT", ecriture("MIT (https://opensource.org/licenses/MIT)"))
+        assertEquals(FamilleLicence.NON_LIBRE, NormaliseurLicence.normaliser(TexteLicence("Free for non-commercial use"))?.famille)
+    }
+
     @Test
     fun `chaque licence du catalogue se retrouve par son identifiant et par son nom`() {
         CatalogueSpdx.toutes.forEach {

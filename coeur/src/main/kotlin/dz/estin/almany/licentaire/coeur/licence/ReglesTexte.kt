@@ -16,12 +16,16 @@ internal object ReglesTexte {
     fun appliquer(texte: String): LicenceNormalisee? {
         if (texte.isBlank()) return null
         if (texte.length > LONGUEUR_TEXTE_COMPLET) return texteComplet(texte)
+        // Une phrase peut citer une licence sans la donner : « Why we don't use an MIT license: https://… ».
+        // Au-delà d'un simple nom, il vaut mieux répondre « non reconnue » que se tromper.
+        if (texte.length > LONGUEUR_NOM || "://" in texte) return null
         val propre = nettoyer(texte)
         return REGLES.firstOrNull { it.motif.containsMatchIn(propre) }?.choisir?.invoke(propre)
     }
 
     fun appliquerAdresse(adresse: String): LicenceNormalisee? {
-        val propre = adresse.lowercase().substringAfter("://").removePrefix("www.")
+        if (adresse.length > LONGUEUR_NOM) return null
+        val propre = adresse.lowercase().substringAfter("://").removePrefix("www.").trimEnd('/', ')', '.')
         return ADRESSES.firstOrNull { (debut, _) -> propre.startsWith(debut) }?.let { (_, id) -> deduite(id) }
             ?: appliquer(propre.substringAfter('/', "").replace(Regex("""\.(html?|txt|php|md)$"""), ""))
                 .takeIf { "licen" in propre || "legal" in propre }
@@ -93,6 +97,7 @@ internal object ReglesTexte {
     private val REGLES = listOf(
         nonLibre("""commons clause""", "Commons Clause"),
         nonLibre("""^unlicensed$|proprietary|propriétaire|commercial license|all rights reserved""", "Licence propriétaire"),
+        nonLibre("""non ?commercial""", "Usage non commercial"),
         simple("""business source|\bbusl\b""", "BUSL-1.1"),
         simple("""server side public|\bsspl\b""", "SSPL-1.0"),
         simple("""elastic license""", "Elastic-2.0"),
@@ -155,6 +160,7 @@ internal object ReglesTexte {
 
     private val NUMERO = Regex("""(?:\bv|[a-z]|\b)(\d(?:\.\d)?)(?![\d])""")
     private val EXCEPTION_CLASSPATH = Regex("""classpath|\bcpe\b""")
+    private const val LONGUEUR_NOM = 120
     private const val LONGUEUR_TEXTE_COMPLET = 250
     private const val LONGUEUR_TITRE = 400
 }
