@@ -17,4 +17,17 @@
         <item quantity="many">dépendances</item>
         <item quantity="other">dépendances</item>
     </plurals>
+
+    <!-- Accueil -->
+    <string name="accueil_vide_titre">Quelles licences utilise votre projet ?</string>
+    <string name="accueil_vide_texte">Choisissez un fichier package.json ou pubspec.yaml. Licentaire cherche la licence de chaque bibliothèque et signale celles qui manquent.</string>
+    <string name="rien_a_verifier">Rien à vérifier</string>
+    <plurals name="a_verifier">
+        <item quantity="one">%d à vérifier</item>
+        <item quantity="many">%d à vérifier</item>
+        <item quantity="other">%d à vérifier</item>
+    </plurals>
+    <string name="supprimer_inventaire">Supprimer l’inventaire %s</string>
+    <string name="supprimer_titre">Supprimer cet inventaire ?</string>
+    <string name="supprimer_texte">« %s » et ses corrections seront effacés du téléphone. Le fichier de votre projet ne change pas.</string>
 </resources>
