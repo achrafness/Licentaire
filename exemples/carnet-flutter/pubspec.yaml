@@ -1,0 +1,31 @@
+name: carnet_flutter
+description: Projet d'essai pour Licentaire.
+version: 1.0.0
+
+environment:
+  sdk: ^3.6.0
+
+dependencies:
+  flutter:
+    sdk: flutter
+  audioplayers: ^6.1.0
+  cached_network_image: ^3.4.1
+  dio: ^5.7.0
+  fl_chart: ^0.69.2
+  get: ^4.6.6
+  hive: ^2.2.3
+  http: ^1.2.2
+  intl: any
+  outil_local:
+    path: ../outil_local
+  pdf: ^3.11.1
+  provider: ^6.1.2
+  sqflite: ^2.4.1
+  syncfusion_flutter_charts: ^28.1.33
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  build_runner: ^2.4.13
+  flutter_lints: ^5.0.0
+  mocktail: ^1.0.4
