@@ -4,9 +4,11 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.AlertDialog
@@ -66,11 +68,12 @@ fun EcranAccueil(etat: AccueilEtat, actions: ActionsAccueil) {
         },
         floatingActionButton = {
             if (inventaires.isNotEmpty()) {
-                ExtendedFloatingActionButton(
-                    onClick = actions.nouvelInventaire,
-                    icon = { Icon(painterResource(R.drawable.ic_ajouter), contentDescription = null) },
-                    text = { Text(stringResource(R.string.nouvel_inventaire)) },
-                )
+                // Avec les paramètres `icon` et `text`, Material 3 cache le texte à TalkBack : on passe le contenu.
+                ExtendedFloatingActionButton(onClick = actions.nouvelInventaire) {
+                    Icon(painterResource(R.drawable.ic_ajouter), contentDescription = null)
+                    Spacer(Modifier.width(12.dp))
+                    Text(stringResource(R.string.nouvel_inventaire))
+                }
             }
         },
     ) { marges ->

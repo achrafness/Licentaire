@@ -3,6 +3,7 @@ package dz.estin.almany.licentaire.ui
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsOn
+import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.isToggleable
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
@@ -49,14 +50,15 @@ class ParcoursTest {
     private fun importerExemple() {
         toucher("Essayer avec un exemple")
         toucher("Chercher les licences")
-        attendre("boutique-exemple")
+        attendre("Chercher un nom ou une licence")
     }
 
     @Test
     fun de_l_exemple_a_la_correction_d_une_licence_manquante() {
         importerExemple()
         ecran.onNodeWithText("Chercher un nom ou une licence").performTextInput("qs")
-        toucher("qs")
+        // Le champ de recherche contient aussi « qs » : on touche la ligne de la liste.
+        ecran.onNode(hasText("qs") and hasSetTextAction().not()).performClick()
         attendre("À vérifier")
 
         ecran.onNodeWithText("Licence").performScrollTo().performTextInput("BSD-3-Clause")
