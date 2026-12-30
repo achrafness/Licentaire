@@ -1,8 +1,10 @@
 package dz.estin.almany.licentaire
 
 import android.content.Intent
+import android.graphics.Color
 import android.os.Bundle
 import androidx.activity.ComponentActivity
+import androidx.activity.SystemBarStyle
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.runtime.LaunchedEffect
@@ -16,6 +18,7 @@ import dz.estin.almany.licentaire.data.reglages.Reglages
 import dz.estin.almany.licentaire.ui.Destination
 import dz.estin.almany.licentaire.ui.NavigationLicentaire
 import dz.estin.almany.licentaire.ui.theme.ThemeLicentaire
+import dz.estin.almany.licentaire.ui.theme.estSombre
 import dz.estin.almany.licentaire.viewmodel.Fabriques
 
 /** Seule activité de l'application : les écrans sont des fonctions Compose. */
@@ -34,7 +37,9 @@ class MainActivity : ComponentActivity() {
         setContent {
             val reglages by conteneur.reglages.reglages.collectAsStateWithLifecycle(Reglages())
             val fabriques = remember { Fabriques(conteneur) }
-            ThemeLicentaire(reglages.theme) {
+            val sombre = reglages.theme.estSombre()
+            LaunchedEffect(sombre) { accorderBarresSysteme(sombre) }
+            ThemeLicentaire(sombre) {
                 val navigateur = rememberNavController()
                 NavigationLicentaire(navigateur, fabriques)
                 LaunchedEffect(inventaireDemande) {
@@ -45,6 +50,16 @@ class MainActivity : ComponentActivity() {
                 }
             }
         }
+    }
+
+    /** Icônes claires sur un thème sombre, foncées sur un thème clair, même si le téléphone a l'autre réglage. */
+    private fun accorderBarresSysteme(sombre: Boolean) {
+        val style = if (sombre) {
+            SystemBarStyle.dark(Color.TRANSPARENT)
+        } else {
+            SystemBarStyle.light(Color.TRANSPARENT, Color.TRANSPARENT)
+        }
+        enableEdgeToEdge(statusBarStyle = style, navigationBarStyle = style)
     }
 
     override fun onNewIntent(intent: Intent) {

@@ -33,6 +33,7 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
@@ -259,6 +260,7 @@ private fun LigneDependance(affichee: LigneAffichee, surClic: () -> Unit) {
                 Text(
                     ligne.resumeLicence,
                     style = MaterialTheme.typography.bodyMedium,
+                    color = if (ligne.licence == null) MaterialTheme.colorScheme.error else Color.Unspecified,
                     maxLines = 2,
                     overflow = TextOverflow.Ellipsis,
                 )

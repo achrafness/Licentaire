@@ -47,9 +47,17 @@ internal fun calculerArcs(repartition: Map<FamilleLicence, Int>): List<Arc> {
     }
 }
 
-/** Anneau de répartition des familles, avec le nombre total au centre. */
+/**
+ * Anneau de répartition des familles, avec le nombre total au centre.
+ *
+ * @param avecMot faux pour un petit anneau, où le mot « dépendances » toucherait le bord.
+ */
 @Composable
-fun AnneauRepartition(repartition: Map<FamilleLicence, Int>, modifier: Modifier = Modifier) {
+fun AnneauRepartition(
+    repartition: Map<FamilleLicence, Int>,
+    modifier: Modifier = Modifier,
+    avecMot: Boolean = true,
+) {
     val total = repartition.values.sum()
     val arcs = calculerArcs(repartition).map { it to it.famille.couleur }
     val description = repartition.entries.joinToString { (famille, nombre) -> "${famille.libelle} : $nombre" }
@@ -71,11 +79,13 @@ fun AnneauRepartition(repartition: Map<FamilleLicence, Int>, modifier: Modifier 
         }
         Column(horizontalAlignment = Alignment.CenterHorizontally) {
             Text("$total", style = MaterialTheme.typography.headlineMedium)
-            Text(
-                pluralStringResource(R.plurals.anneau_dependances, total),
-                style = MaterialTheme.typography.labelMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
+            if (avecMot) {
+                Text(
+                    pluralStringResource(R.plurals.anneau_dependances, total),
+                    style = MaterialTheme.typography.labelMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
         }
     }
 }

@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
@@ -32,6 +33,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import dz.estin.almany.licentaire.R
 import dz.estin.almany.licentaire.coeur.modele.Dependance
@@ -190,12 +192,13 @@ private fun Apercu(etat: ImportEtat.Apercu, actions: ActionsImport, modifier: Mo
                 )
             }
         }
-        Row(
-            Modifier.fillMaxWidth().padding(16.dp),
-            horizontalArrangement = Arrangement.spacedBy(12.dp, Alignment.End),
-        ) {
-            TextButton(onClick = actions.recommencer) { Text(stringResource(R.string.changer_fichier)) }
-            Button(onClick = actions.lancer) { Text(stringResource(R.string.chercher_licences)) }
+        Column(Modifier.padding(start = 16.dp, end = 16.dp, top = 12.dp, bottom = 4.dp)) {
+            Button(onClick = actions.lancer, Modifier.fillMaxWidth()) {
+                Text(stringResource(R.string.chercher_licences))
+            }
+            TextButton(onClick = actions.recommencer, Modifier.fillMaxWidth()) {
+                Text(stringResource(R.string.changer_fichier))
+            }
         }
     }
 }
@@ -209,9 +212,10 @@ private fun LigneApercu(dependance: Dependance) {
         Text(dependance.nom, Modifier.weight(1f), style = MaterialTheme.typography.bodyLarge)
         Text(
             dependance.version.texte ?: stringResource(R.string.version_absente),
-            Modifier.weight(1f, fill = false),
+            Modifier.widthIn(max = 160.dp),
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
+            textAlign = TextAlign.End,
         )
     }
     HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)

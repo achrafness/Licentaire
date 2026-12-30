@@ -2,6 +2,7 @@ package dz.estin.almany.licentaire.ui.theme
 
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Typography
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
@@ -24,19 +25,25 @@ private val Typographie = Typography().run {
     )
 }
 
+/** Vrai si ce choix donne un thème sombre en ce moment. */
 @Composable
-fun ThemeLicentaire(choix: ChoixTheme = ChoixTheme.SYSTEME, contenu: @Composable () -> Unit) {
-    val sombre = when (choix) {
-        ChoixTheme.SYSTEME -> isSystemInDarkTheme()
-        ChoixTheme.CLAIR -> false
-        ChoixTheme.SOMBRE -> true
-    }
+@ReadOnlyComposable
+fun ChoixTheme.estSombre(): Boolean = when (this) {
+    ChoixTheme.SYSTEME -> isSystemInDarkTheme()
+    ChoixTheme.CLAIR -> false
+    ChoixTheme.SOMBRE -> true
+}
+
+@Composable
+fun ThemeLicentaire(sombre: Boolean = isSystemInDarkTheme(), contenu: @Composable () -> Unit) {
     CompositionLocalProvider(LocalThemeSombre provides sombre) {
         MaterialTheme(
             colorScheme = if (sombre) CouleursSombres else CouleursClaires,
             typography = Typographie,
-            content = contenu,
-        )
+        ) {
+            // Ce fond reste visible entre deux écrans.
+            Surface(color = MaterialTheme.colorScheme.background, content = contenu)
+        }
     }
 }
 

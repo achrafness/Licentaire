@@ -27,6 +27,11 @@
         <item quantity="many">%d à vérifier</item>
         <item quantity="other">%d à vérifier</item>
     </plurals>
+    <plurals name="dependances_du_fichier">
+        <item quantity="one">%1$d dépendance dans %2$s</item>
+        <item quantity="many">%1$d dépendances dans %2$s</item>
+        <item quantity="other">%1$d dépendances dans %2$s</item>
+    </plurals>
     <string name="supprimer_inventaire">Supprimer l’inventaire %s</string>
     <string name="supprimer_titre">Supprimer cet inventaire ?</string>
     <string name="supprimer_texte">« %s » et ses corrections seront effacés du téléphone. Le fichier de votre projet ne change pas.</string>

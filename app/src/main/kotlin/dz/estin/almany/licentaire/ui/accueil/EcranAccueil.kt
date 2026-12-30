@@ -138,7 +138,7 @@ private fun CarteInventaire(resume: ResumeInventaire, surClic: () -> Unit, surSu
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(16.dp),
         ) {
-            AnneauRepartition(inventaire.repartition, Modifier.size(92.dp))
+            AnneauRepartition(inventaire.repartition, Modifier.size(84.dp), avecMot = false)
             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
                 Text(
                     inventaire.nomProjet,
@@ -146,11 +146,17 @@ private fun CarteInventaire(resume: ResumeInventaire, surClic: () -> Unit, surSu
                     maxLines = 2,
                     overflow = TextOverflow.Ellipsis,
                 )
-                Text(
-                    "${inventaire.nomFichier}, ${inventaire.date.enTexte()}",
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
+                val nombre = inventaire.lignes.size
+                listOf(
+                    pluralStringResource(R.plurals.dependances_du_fichier, nombre, nombre, inventaire.nomFichier),
+                    inventaire.date.enTexte(),
+                ).forEach {
+                    Text(
+                        it,
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
                 Text(
                     texteAVerifier(resume.nombreAVerifier),
                     modifier = Modifier.padding(top = 6.dp),
