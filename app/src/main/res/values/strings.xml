@@ -1,4 +1,20 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_nom">Licentaire</string>
+
+    <!-- Commun -->
+    <string name="retour">Retour</string>
+    <string name="annuler">Annuler</string>
+    <string name="supprimer">Supprimer</string>
+    <string name="enregistrer">Enregistrer</string>
+    <string name="reglages">Réglages</string>
+    <string name="comparer">Comparer deux inventaires</string>
+    <string name="nouvel_inventaire">Nouvel inventaire</string>
+    <string name="essayer_exemple">Essayer avec un exemple</string>
+    <string name="version_absente">non indiquée</string>
+    <plurals name="anneau_dependances">
+        <item quantity="one">dépendance</item>
+        <item quantity="many">dépendances</item>
+        <item quantity="other">dépendances</item>
+    </plurals>
 </resources>
