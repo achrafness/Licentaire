@@ -73,9 +73,10 @@ fun EcranInventaire(etat: InventaireEtat, actions: ActionsInventaire, messages: 
         topBar = {
             BarreDuHaut(pret?.inventaire?.nomProjet.orEmpty(), surRetour = actions.retour) {
                 BoutonIcone(
-                    R.drawable.ic_exporter, stringResource(R.string.exporter_json), actions.exporter,
-                    actif =
-                        pret != null,
+                    R.drawable.ic_exporter,
+                    stringResource(R.string.exporter_json),
+                    actions.exporter,
+                    actif = pret != null,
                 )
             }
         },

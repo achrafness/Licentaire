@@ -55,8 +55,7 @@ class InventaireRepository(
 
     /** Relance la recherche pour les lignes restées sans réponse à cause du réseau. */
     suspend fun completer(id: Long) = remplacer(id, redemander = false) {
-        it.recherche.etat ==
-            EtatRecherche.INDISPONIBLE
+        it.recherche.etat == EtatRecherche.INDISPONIBLE
     }
 
     /**

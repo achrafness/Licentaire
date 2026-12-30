@@ -84,7 +84,7 @@ Les versions exactes sont dans `gradle/libs.versions.toml`.
 - Registre npm : https://github.com/npm/registry/blob/main/docs/REGISTRY-API.md
 - Interface de pub.dev : https://pub.dev/help/api
 - Identifiants et noms de licences : https://spdx.org/licenses/
-- Expressions de licence : https://spdx.github.io/spdx-spec/v3.0.1/annexes/spdx-license-expressions/
+- Expressions de licence : https://spdx.github.io/spdx-spec/v2.3.1/SPDX-license-expressions/
 - Documentation Android : https://developer.android.com
 
 Le rangement des licences en familles est un choix de l'application : SPDX ne classe pas les licences. Les icônes et le logo ont été dessinés pour ce projet. Aucun code n'a été repris d'un tutoriel ou d'un autre projet.
