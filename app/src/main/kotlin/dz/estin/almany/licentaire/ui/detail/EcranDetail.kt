@@ -137,7 +137,7 @@ private fun Provenance(ligne: Ligne, ouvrirPage: (String) -> Unit) {
                         dependance.publiee
                 }
             if (consultee != null) Champ(R.string.champ_version_consultee, consultee)
-            Champ(R.string.champ_texte_declare, ligne.recherche.texteDeclare ?: ligne.recherche.etat.libelle)
+            Champ(R.string.champ_texte_declare, ligne.recherche.texteDeclare ?: stringResource(R.string.texte_absent))
             val fiabilite = if (ligne.correction == null) {
                 ligne.licence?.certitude?.libelle
             } else {
