@@ -1,5 +1,6 @@
 package dz.estin.almany.licentaire.ui.reglages
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -11,7 +12,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SegmentedButton
@@ -22,6 +22,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.res.stringArrayResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
@@ -33,7 +34,9 @@ import dz.estin.almany.licentaire.coeur.modele.FamilleLicence
 import dz.estin.almany.licentaire.data.reglages.ChoixTheme
 import dz.estin.almany.licentaire.data.reglages.Reglages
 import dz.estin.almany.licentaire.ui.composants.BarreDuHaut
+import dz.estin.almany.licentaire.ui.composants.Carte
 import dz.estin.almany.licentaire.ui.composants.EtiquetteFamille
+import dz.estin.almany.licentaire.ui.composants.NomEtLogo
 import dz.estin.almany.licentaire.ui.composants.TitreDeSection
 
 /** Actions possibles dans les réglages. */
@@ -66,9 +69,9 @@ private fun SectionPolitique(politique: Politique, decider: (FamilleLicence, Dec
         style = MaterialTheme.typography.bodyMedium,
         color = MaterialTheme.colorScheme.onSurfaceVariant,
     )
-    Politique.FAMILLES_REGLABLES.forEach { famille ->
-        Column(Modifier.padding(top = 16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-            EtiquetteFamille(famille)
+    Carte(Modifier.padding(top = 12.dp)) {
+        Politique.FAMILLES_REGLABLES.forEachIndexed { rang, famille ->
+            EtiquetteFamille(famille, Modifier.padding(top = if (rang == 0) 0.dp else 18.dp, bottom = 6.dp))
             ChoixUnique(
                 options = Decision.entries,
                 choisie = politique[famille],
@@ -87,7 +90,7 @@ private fun SectionTheme(theme: ChoixTheme, choisir: (ChoixTheme) -> Unit) {
         ChoixTheme.SOMBRE to stringResource(R.string.theme_sombre),
     )
     TitreDeSection(stringResource(R.string.theme_titre))
-    ChoixUnique(ChoixTheme.entries, theme, libelles::getValue, choisir)
+    Carte { ChoixUnique(ChoixTheme.entries, theme, libelles::getValue, choisir) }
 }
 
 @Composable
@@ -109,7 +112,11 @@ private fun <T> ChoixUnique(options: List<T>, choisie: T, libelle: (T) -> String
 private fun SectionVeille(active: Boolean, activer: (Boolean) -> Unit) {
     TitreDeSection(stringResource(R.string.veille_section))
     Row(
-        Modifier.fillMaxWidth().toggleable(value = active, role = Role.Switch, onValueChange = activer),
+        Modifier.fillMaxWidth()
+            .clip(MaterialTheme.shapes.large)
+            .background(MaterialTheme.colorScheme.surfaceContainerLow)
+            .toggleable(value = active, role = Role.Switch, onValueChange = activer)
+            .padding(20.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(16.dp),
     ) {
@@ -121,15 +128,26 @@ private fun SectionVeille(active: Boolean, activer: (Boolean) -> Unit) {
 @Composable
 private fun SectionAPropos(version: String) {
     TitreDeSection(stringResource(R.string.a_propos))
-    Text(stringResource(R.string.a_propos_texte, version), style = MaterialTheme.typography.bodyMedium)
-    Text(
-        stringResource(R.string.a_propos_bibliotheques),
-        Modifier.padding(top = 16.dp, bottom = 4.dp),
-        style = MaterialTheme.typography.titleSmall,
-    )
-    stringArrayResource(R.array.bibliotheques).forEach { ligne ->
-        Text(ligne, Modifier.padding(vertical = 6.dp), style = MaterialTheme.typography.bodyMedium)
-        HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+    Carte {
+        NomEtLogo()
+        Text(
+            stringResource(R.string.a_propos_texte, version),
+            Modifier.padding(top = 14.dp),
+            style = MaterialTheme.typography.bodyMedium,
+        )
+        Text(
+            stringResource(R.string.a_propos_bibliotheques),
+            Modifier.padding(top = 20.dp, bottom = 4.dp),
+            style = MaterialTheme.typography.titleMedium,
+        )
+        stringArrayResource(R.array.bibliotheques).forEach { ligne ->
+            Text(
+                ligne,
+                Modifier.padding(top = 8.dp),
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        }
     }
     Spacer(Modifier.height(24.dp))
 }
