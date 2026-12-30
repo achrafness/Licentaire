@@ -24,7 +24,13 @@ class NotificationVeille(private val contexte: Context) {
                 .setName(contexte.getString(R.string.veille_canal))
                 .build(),
         )
-        if (!autorisee()) return
+        // Depuis Android 13, l'utilisateur doit accepter les notifications.
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
+            ContextCompat.checkSelfPermission(contexte, Manifest.permission.POST_NOTIFICATIONS) !=
+            PackageManager.PERMISSION_GRANTED
+        ) {
+            return
+        }
 
         val details = changements.joinToString("\n") {
             contexte.getString(R.string.veille_changement, it.nom, it.avant.resumeLicence, it.apres.resumeLicence)
@@ -40,11 +46,6 @@ class NotificationVeille(private val contexte: Context) {
             .build()
         gestionnaire.notify(IDENTIFIANT, notification)
     }
-
-    /** Depuis Android 13, l'utilisateur doit accepter les notifications. */
-    private fun autorisee(): Boolean = Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU ||
-        ContextCompat.checkSelfPermission(contexte, Manifest.permission.POST_NOTIFICATIONS) ==
-        PackageManager.PERMISSION_GRANTED
 
     private fun ouvrirInventaire(id: Long): PendingIntent {
         val intention = Intent(contexte, MainActivity::class.java)

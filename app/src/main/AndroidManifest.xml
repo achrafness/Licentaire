@@ -9,6 +9,8 @@
     <application
         android:name=".LicentaireApplication"
         android:allowBackup="false"
+        android:dataExtractionRules="@xml/extraction_donnees"
+        android:fullBackupContent="false"
         android:icon="@mipmap/ic_lanceur"
         android:label="@string/app_nom"
         android:supportsRtl="true"
