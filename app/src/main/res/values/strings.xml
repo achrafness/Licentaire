@@ -30,4 +30,29 @@
     <string name="supprimer_inventaire">Supprimer l’inventaire %s</string>
     <string name="supprimer_titre">Supprimer cet inventaire ?</string>
     <string name="supprimer_texte">« %s » et ses corrections seront effacés du téléphone. Le fichier de votre projet ne change pas.</string>
+
+    <!-- Import -->
+    <string name="import_consigne">Licentaire lit les dépendances directes d’un projet JavaScript (package.json) ou Dart et Flutter (pubspec.yaml).</string>
+    <string name="import_fichier">Choisir un fichier</string>
+    <string name="import_fichier_aide">package.json ou pubspec.yaml</string>
+    <string name="import_dossier">Choisir le dossier du projet</string>
+    <string name="import_dossier_aide">Licentaire y cherche le bon fichier</string>
+    <string name="import_exemple_aide">Un petit projet JavaScript fourni avec l’application</string>
+    <string name="import_plusieurs">Ce dossier contient plusieurs projets. Lequel voulez-vous lire ?</string>
+    <string name="nom_projet">Nom du projet</string>
+    <plurals name="dependances_lues">
+        <item quantity="one">%1$d dépendance directe dans %2$s</item>
+        <item quantity="many">%1$d dépendances directes dans %2$s</item>
+        <item quantity="other">%1$d dépendances directes dans %2$s</item>
+    </plurals>
+    <string name="changer_fichier">Changer de fichier</string>
+    <string name="chercher_licences">Chercher les licences</string>
+    <string name="recherche_titre">Recherche des licences</string>
+    <string name="recherche_progression">%1$d sur %2$d</string>
+    <string name="erreur_format">Ce fichier n’est pas pris en charge. Choisissez un fichier nommé package.json ou pubspec.yaml.</string>
+    <string name="erreur_taille">Ce fichier dépasse 1 Mo. Un fichier de dépendances est beaucoup plus petit : vérifiez votre choix.</string>
+    <string name="erreur_lecture">Impossible d’ouvrir ce fichier. Copiez-le dans la mémoire du téléphone, puis réessayez.</string>
+    <string name="erreur_vide">Ce projet ne déclare aucune dépendance publiée dans un registre.</string>
+    <string name="erreur_dossier">Aucun fichier package.json ou pubspec.yaml dans ce dossier.</string>
+    <string name="erreur_contenu">%s Corrigez le fichier, puis choisissez-le de nouveau.</string>
 </resources>
