@@ -40,8 +40,9 @@ interface InventaireDao {
         return id
     }
 
-    @Update
-    suspend fun modifierLignes(lignes: List<LigneEntite>)
+    /** Change seulement la réponse du registre : une correction saisie pendant la recherche n'est pas perdue. */
+    @Update(entity = LigneEntite::class)
+    suspend fun modifierReponses(reponses: List<ReponseDeLigne>)
 
     @Query(
         "UPDATE ligne SET correctionLicence = :licence, correctionNote = :note " +

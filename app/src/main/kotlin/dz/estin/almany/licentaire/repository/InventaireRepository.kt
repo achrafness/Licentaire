@@ -9,6 +9,7 @@ import dz.estin.almany.licentaire.coeur.inventaire.Ligne
 import dz.estin.almany.licentaire.coeur.modele.Dependance
 import dz.estin.almany.licentaire.data.local.InventaireDao
 import dz.estin.almany.licentaire.data.local.InventaireEntite
+import dz.estin.almany.licentaire.data.local.ReponseDeLigne
 import dz.estin.almany.licentaire.data.local.versEntite
 import dz.estin.almany.licentaire.data.local.versModele
 import java.time.Clock
@@ -74,7 +75,9 @@ class InventaireRepository(
         val changements = entites.entries.zip(nouvelles) { (entite, avant), nouvelle ->
             entite to Changement(avant, avant.copy(recherche = nouvelle.recherche))
         }.filter { (_, changement) -> changement.apres.recherche.etat != EtatRecherche.INDISPONIBLE }
-        dao.modifierLignes(changements.map { (entite, c) -> entite.copy(reponse = c.apres.recherche.versEntite()) })
+        dao.modifierReponses(
+            changements.map { (entite, c) -> ReponseDeLigne(id, entite.cle, c.apres.recherche.versEntite()) },
+        )
         return changements.map { (_, changement) -> changement }
     }
 

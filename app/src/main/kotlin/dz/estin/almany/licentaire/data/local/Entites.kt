@@ -52,6 +52,13 @@ data class ReponseEntite(
     val versionConsultee: String?,
 )
 
+/** Nouvelle réponse d'un registre pour une ligne déjà enregistrée. */
+data class ReponseDeLigne(
+    val inventaireId: Long,
+    val cle: String,
+    @Embedded val reponse: ReponseEntite,
+)
+
 /** Licence déjà trouvée : elle évite de redemander la même information au registre. */
 @Entity(tableName = "licence_connue")
 data class LicenceConnueEntite(
