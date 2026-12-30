@@ -55,4 +55,19 @@
     <string name="erreur_vide">Ce projet ne déclare aucune dépendance publiée dans un registre.</string>
     <string name="erreur_dossier">Aucun fichier package.json ou pubspec.yaml dans ce dossier.</string>
     <string name="erreur_contenu">%s Corrigez le fichier, puis choisissez-le de nouveau.</string>
+
+    <!-- Inventaire -->
+    <string name="inventaire_absent_titre">Inventaire introuvable</string>
+    <string name="inventaire_absent_texte">Il a été supprimé de ce téléphone.</string>
+    <string name="toujours_sans_reseau">Toujours pas de réponse. Vérifiez votre connexion.</string>
+    <plurals name="sans_reponse">
+        <item quantity="one">%d bibliothèque sans réponse du registre.</item>
+        <item quantity="many">%d bibliothèques sans réponse du registre.</item>
+        <item quantity="other">%d bibliothèques sans réponse du registre.</item>
+    </plurals>
+    <string name="relancer">Relancer</string>
+    <string name="chercher">Chercher un nom ou une licence</string>
+    <string name="filtrer_famille">Filtrer par famille</string>
+    <string name="aucun_resultat">Aucune dépendance ne correspond.</string>
+    <string name="effacer_filtres">Effacer les filtres</string>
 </resources>
