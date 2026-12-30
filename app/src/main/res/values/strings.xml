@@ -90,4 +90,20 @@
     <string name="correction_licence">Licence</string>
     <string name="correction_note">Où l’avez-vous lue ?</string>
     <string name="correction_retirer">Retirer la correction</string>
+
+    <!-- Comparaison -->
+    <string name="comparaison_avant">Avant</string>
+    <string name="comparaison_apres">Après</string>
+    <string name="comparaison_licences">Licences changées</string>
+    <string name="comparaison_ajoutees">Bibliothèques ajoutées</string>
+    <string name="comparaison_retirees">Bibliothèques retirées</string>
+    <string name="comparaison_versions">Versions changées</string>
+    <string name="comparaison_identique">Aucune différence entre ces deux inventaires.</string>
+    <plurals name="comparaison_sans_changement">
+        <item quantity="one">%d bibliothèque sans changement</item>
+        <item quantity="many">%d bibliothèques sans changement</item>
+        <item quantity="other">%d bibliothèques sans changement</item>
+    </plurals>
+    <string name="comparaison_pas_assez_titre">Il faut deux inventaires</string>
+    <string name="comparaison_pas_assez_texte">Importez le même projet une seconde fois, après une mise à jour, pour voir ce qui a changé.</string>
 </resources>
