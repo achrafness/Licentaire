@@ -26,9 +26,17 @@ class AccueilViewModel(
     reglages: ReglagesRepository,
 ) : ViewModel() {
 
+    /**
+     * L'ancienne liste est oubliée quand l'accueil n'est plus affiché : sinon, après un premier import, elle
+     * serait encore vide au retour et l'écran montrerait un instant « Quelles licences utilise votre projet ? ».
+     */
     val etat: StateFlow<AccueilEtat> = combine(inventaires.inventaires, reglages.reglages) { liste, choix ->
         AccueilEtat.Pret(liste.map { ResumeInventaire(it, it.nombreAVerifier(choix.politique)) })
-    }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(DELAI_ARRET_MS), AccueilEtat.Chargement)
+    }.stateIn(
+        viewModelScope,
+        SharingStarted.WhileSubscribed(DELAI_ARRET_MS, replayExpirationMillis = 0),
+        AccueilEtat.Chargement,
+    )
 
     fun supprimer(id: Long) {
         viewModelScope.launch { inventaires.supprimer(id) }
