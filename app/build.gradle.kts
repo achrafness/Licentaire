@@ -20,7 +20,7 @@ android {
         targetSdk = 37
         versionCode = 1
         versionName = "1.0.0"
-        testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+        testInstrumentationRunner = "dz.estin.almany.licentaire.LanceurDeTests"
     }
 
     buildTypes {

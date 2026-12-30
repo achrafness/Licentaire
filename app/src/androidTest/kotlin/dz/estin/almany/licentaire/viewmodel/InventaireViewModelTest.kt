@@ -1,0 +1,88 @@
+package dz.estin.almany.licentaire.viewmodel
+
+import androidx.test.core.app.ApplicationProvider
+import androidx.test.ext.junit.runners.AndroidJUnit4
+import dz.estin.almany.licentaire.ConteneurDeTest
+import dz.estin.almany.licentaire.coeur.analyse.AnalyseurPackageJson
+import dz.estin.almany.licentaire.coeur.inventaire.Decision
+import dz.estin.almany.licentaire.coeur.inventaire.PointAVerifier
+import dz.estin.almany.licentaire.coeur.modele.FamilleLicence
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.test.runTest
+import org.junit.After
+import org.junit.Assert.assertEquals
+import org.junit.Before
+import org.junit.Rule
+import org.junit.Test
+import org.junit.runner.RunWith
+
+@RunWith(AndroidJUnit4::class)
+class InventaireViewModelTest {
+
+    @get:Rule
+    val principal = RegleMain()
+
+    private lateinit var conteneur: ConteneurDeTest
+
+    @Before
+    fun preparer() {
+        conteneur = ConteneurDeTest(ApplicationProvider.getApplicationContext())
+    }
+
+    @After
+    fun fermer() = conteneur.close()
+
+    private suspend fun ouvrir(): InventaireViewModel {
+        val analyse = AnalyseurPackageJson().analyser(ConteneurDeTest.PACKAGE)
+        val id = conteneur.inventaires.creer("Boutique", "package.json", analyse)
+        return InventaireViewModel(id, conteneur.inventaires, conteneur.reglages)
+    }
+
+    private suspend fun InventaireViewModel.attendre(condition: (InventaireEtat.Pret) -> Boolean = { true }) =
+        etat.first { it is InventaireEtat.Pret && condition(it) } as InventaireEtat.Pret
+
+    private val InventaireEtat.Pret.noms get() = lignes.map { it.ligne.dependance.nom }
+
+    @Test
+    fun les_lignes_a_verifier_sont_en_tete_la_licence_non_renseignee_d_abord() = runTest {
+        val etat = ouvrir().attendre()
+        assertEquals(listOf("qs", "ffmpeg-static", "react", "vite"), etat.noms)
+        assertEquals(PointAVerifier.LICENCE_NON_RENSEIGNEE, etat.lignes.first().points.first())
+        assertEquals(2, etat.nombreAVerifier)
+    }
+
+    @Test
+    fun les_filtres_se_combinent_et_s_effacent() = runTest {
+        val modele = ouvrir()
+        modele.chercher("MIT")
+        assertEquals(listOf("react", "vite"), modele.attendre { it.filtre.texte == "MIT" }.noms)
+        modele.effacerFiltre()
+        modele.choisirFamille(FamilleLicence.COPYLEFT_FORT)
+        assertEquals(listOf("ffmpeg-static"), modele.attendre { it.filtre.famille != null }.noms)
+        modele.choisirFamille(FamilleLicence.COPYLEFT_FORT)
+        modele.basculerAVerifier()
+        assertEquals(listOf("qs", "ffmpeg-static"), modele.attendre { it.filtre.seulementAVerifier }.noms)
+        modele.effacerFiltre()
+        assertEquals(4, modele.attendre { !it.filtre.actif }.noms.size)
+    }
+
+    @Test
+    fun changer_la_politique_change_les_points_a_verifier() = runTest {
+        val modele = ouvrir()
+        conteneur.reglages.decider(FamilleLicence.COPYLEFT_FORT, Decision.ACCEPTEE)
+        assertEquals(1, modele.attendre { it.nombreAVerifier != 2 }.nombreAVerifier)
+    }
+
+    @Test
+    fun sans_reseau_relancer_le_dit_au_lieu_de_se_taire() = runTest {
+        conteneur.source.reseauCoupe = true
+        val modele = ouvrir()
+        assertEquals(4, modele.attendre().nombreSansReponse)
+        modele.completer()
+        assertEquals(MessageInventaire.TOUJOURS_SANS_RESEAU, modele.messages.first())
+
+        conteneur.source.reseauCoupe = false
+        modele.completer()
+        assertEquals(0, modele.attendre { it.nombreSansReponse == 0 }.nombreSansReponse)
+    }
+}
