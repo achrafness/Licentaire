@@ -3,28 +3,22 @@ package dz.estin.almany.licentaire.ui.inventaire
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.IntrinsicSize
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.LazyRow
-import androidx.compose.foundation.lazy.items
-import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
+import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.FilterChip
-import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
@@ -33,6 +27,7 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.pluralStringResource
@@ -44,13 +39,19 @@ import dz.estin.almany.licentaire.coeur.modele.FamilleLicence
 import dz.estin.almany.licentaire.ui.composants.AnneauRepartition
 import dz.estin.almany.licentaire.ui.composants.BarreDuHaut
 import dz.estin.almany.licentaire.ui.composants.BoutonIcone
+import dz.estin.almany.licentaire.ui.composants.Carte
 import dz.estin.almany.licentaire.ui.composants.Chargement
-import dz.estin.almany.licentaire.ui.composants.EtiquetteFamille
+import dz.estin.almany.licentaire.ui.composants.EcartLignes
+import dz.estin.almany.licentaire.ui.composants.EtiquetteLicence
+import dz.estin.almany.licentaire.ui.composants.LigneAlerte
+import dz.estin.almany.licentaire.ui.composants.LigneDeListe
 import dz.estin.almany.licentaire.ui.composants.MessageCentre
 import dz.estin.almany.licentaire.ui.composants.Pastille
+import dz.estin.almany.licentaire.ui.composants.Suite
 import dz.estin.almany.licentaire.ui.composants.enTexte
 import dz.estin.almany.licentaire.ui.composants.texteAVerifier
 import dz.estin.almany.licentaire.ui.theme.couleur
+import dz.estin.almany.licentaire.ui.theme.teinte
 import dz.estin.almany.licentaire.viewmodel.Filtre
 import dz.estin.almany.licentaire.viewmodel.InventaireEtat
 import dz.estin.almany.licentaire.viewmodel.LigneAffichee
@@ -99,7 +100,11 @@ fun EcranInventaire(etat: InventaireEtat, actions: ActionsInventaire, messages: 
 
 @Composable
 private fun Contenu(etat: InventaireEtat.Pret, actions: ActionsInventaire, modifier: Modifier) {
-    LazyColumn(modifier, contentPadding = PaddingValues(bottom = 24.dp)) {
+    LazyColumn(
+        modifier,
+        contentPadding = PaddingValues(start = 16.dp, end = 16.dp, bottom = 24.dp),
+        verticalArrangement = Arrangement.spacedBy(EcartLignes),
+    ) {
         item(key = "resume") { Resume(etat, actions.choisirFamille) }
         if (etat.nombreSansReponse > 0) {
             item(key = "completer") { CarteCompleter(etat, actions.completer) }
@@ -108,8 +113,11 @@ private fun Contenu(etat: InventaireEtat.Pret, actions: ActionsInventaire, modif
         if (etat.lignes.isEmpty()) {
             item(key = "vide") { AucunResultat(actions.effacerFiltre) }
         }
-        items(etat.lignes, key = { it.ligne.dependance.cle }) { ligne ->
-            LigneDependance(ligne, surClic = { actions.ouvrirLigne(ligne.ligne.dependance.cle) })
+        itemsIndexed(etat.lignes, key = { _, affichee -> affichee.ligne.dependance.cle }) { rang, affichee ->
+            LigneDeListe(rang, etat.lignes.size, surClic = { actions.ouvrirLigne(affichee.ligne.dependance.cle) }) {
+                Dependance(affichee, Modifier.weight(1f))
+                Suite()
+            }
         }
     }
 }
@@ -118,18 +126,18 @@ private fun Contenu(etat: InventaireEtat.Pret, actions: ActionsInventaire, modif
 @Composable
 private fun Resume(etat: InventaireEtat.Pret, choisirFamille: (FamilleLicence) -> Unit) {
     val inventaire = etat.inventaire
-    Column(Modifier.padding(horizontal = 16.dp)) {
+    Carte {
         Text(
             "${inventaire.nomFichier}, ${inventaire.date.enTexte()}",
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
         Row(
-            Modifier.padding(vertical = 16.dp),
+            Modifier.padding(top = 16.dp),
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(16.dp),
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
         ) {
-            AnneauRepartition(inventaire.repartition, Modifier.size(140.dp))
+            AnneauRepartition(inventaire.repartition, Modifier.size(126.dp))
             Column(Modifier.weight(1f)) {
                 inventaire.repartition.forEach { (famille, nombre) ->
                     LigneLegende(famille, nombre, choisie = etat.filtre.famille == famille) { choisirFamille(famille) }
@@ -141,12 +149,13 @@ private fun Resume(etat: InventaireEtat.Pret, choisirFamille: (FamilleLicence) -
 
 @Composable
 private fun LigneLegende(famille: FamilleLicence, nombre: Int, choisie: Boolean, surClic: () -> Unit) {
-    val fond = if (choisie) MaterialTheme.colorScheme.secondaryContainer else MaterialTheme.colorScheme.background
+    val fond = if (choisie) famille.teinte else Color.Transparent
     Row(
         Modifier.fillMaxWidth()
-            .background(fond, MaterialTheme.shapes.small)
+            .clip(MaterialTheme.shapes.small)
+            .background(fond)
             .clickable(onClickLabel = stringResource(R.string.filtrer_famille), onClick = surClic)
-            .padding(horizontal = 8.dp, vertical = 9.dp),
+            .padding(horizontal = 8.dp, vertical = 10.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(8.dp),
     ) {
@@ -158,24 +167,22 @@ private fun LigneLegende(famille: FamilleLicence, nombre: Int, choisie: Boolean,
 
 @Composable
 private fun CarteCompleter(etat: InventaireEtat.Pret, completer: () -> Unit) {
-    Card(
-        Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 4.dp),
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.secondaryContainer),
+    Row(
+        Modifier.fillMaxWidth().padding(top = 8.dp)
+            .background(MaterialTheme.colorScheme.secondaryContainer, MaterialTheme.shapes.medium)
+            .padding(start = 16.dp, end = 8.dp, top = 8.dp, bottom = 8.dp),
+        verticalAlignment = Alignment.CenterVertically,
     ) {
-        Row(
-            Modifier.padding(start = 16.dp, end = 8.dp, top = 8.dp, bottom = 8.dp),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            Text(
-                pluralStringResource(R.plurals.sans_reponse, etat.nombreSansReponse, etat.nombreSansReponse),
-                Modifier.weight(1f),
-                style = MaterialTheme.typography.bodyMedium,
-            )
-            if (etat.rechercheEnCours) {
-                CircularProgressIndicator(Modifier.padding(12.dp).size(24.dp))
-            } else {
-                TextButton(onClick = completer) { Text(stringResource(R.string.relancer)) }
-            }
+        Text(
+            pluralStringResource(R.plurals.sans_reponse, etat.nombreSansReponse, etat.nombreSansReponse),
+            Modifier.weight(1f),
+            style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.onSecondaryContainer,
+        )
+        if (etat.rechercheEnCours) {
+            CircularProgressIndicator(Modifier.padding(12.dp).size(24.dp))
+        } else {
+            TextButton(onClick = completer) { Text(stringResource(R.string.relancer)) }
         }
     }
 }
@@ -183,35 +190,50 @@ private fun CarteCompleter(etat: InventaireEtat.Pret, completer: () -> Unit) {
 @Composable
 private fun Filtres(etat: InventaireEtat.Pret, actions: ActionsInventaire) {
     val filtre: Filtre = etat.filtre
-    Column {
+    Column(Modifier.padding(top = 12.dp)) {
         OutlinedTextField(
             value = filtre.texte,
             onValueChange = actions.chercher,
-            modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp),
-            placeholder = { Text(stringResource(R.string.chercher)) },
+            modifier = Modifier.fillMaxWidth(),
+            placeholder = { Text(stringResource(R.string.chercher), style = MaterialTheme.typography.bodyMedium) },
             leadingIcon = { Icon(painterResource(R.drawable.ic_chercher), contentDescription = null) },
-            singleLine = true,
-        )
-        LazyRow(
-            contentPadding = PaddingValues(horizontal = 16.dp, vertical = 4.dp),
-            horizontalArrangement = Arrangement.spacedBy(8.dp),
-        ) {
-            item {
-                FilterChip(
-                    selected = filtre.seulementAVerifier,
-                    onClick = actions.basculerAVerifier,
-                    label = { Text(texteAVerifier(etat.nombreAVerifier)) },
-                )
-            }
-            filtre.famille?.let { famille ->
-                item {
-                    FilterChip(
-                        selected = true,
-                        onClick = { actions.choisirFamille(famille) },
-                        label = { Text(famille.libelle) },
-                        leadingIcon = { Pastille(famille) },
+            trailingIcon = {
+                if (filtre.texte.isNotEmpty()) {
+                    BoutonIcone(
+                        R.drawable.ic_fermer,
+                        stringResource(R.string.effacer_recherche),
+                        surClic = { actions.chercher("") },
                     )
                 }
+            },
+            singleLine = true,
+            shape = CircleShape,
+            colors = OutlinedTextFieldDefaults.colors(
+                unfocusedContainerColor = MaterialTheme.colorScheme.surfaceContainerLow,
+                focusedContainerColor = MaterialTheme.colorScheme.surfaceContainerLow,
+                unfocusedBorderColor = MaterialTheme.colorScheme.outlineVariant,
+            ),
+        )
+        FlowRow(Modifier.padding(vertical = 4.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            FilterChip(
+                selected = filtre.seulementAVerifier,
+                onClick = actions.basculerAVerifier,
+                label = { Text(texteAVerifier(etat.nombreAVerifier)) },
+                leadingIcon = {
+                    Icon(
+                        painterResource(if (etat.nombreAVerifier == 0) R.drawable.ic_valide else R.drawable.ic_alerte),
+                        contentDescription = null,
+                        modifier = Modifier.size(18.dp),
+                    )
+                },
+            )
+            filtre.famille?.let { famille ->
+                FilterChip(
+                    selected = true,
+                    onClick = { actions.choisirFamille(famille) },
+                    label = { Text(famille.libelle) },
+                    leadingIcon = { Pastille(famille) },
+                )
             }
         }
     }
@@ -228,54 +250,40 @@ private fun AucunResultat(effacer: () -> Unit) {
     }
 }
 
-/** Une dépendance : la barre de couleur donne la famille, le texte de droite donne la licence. */
+/** Une dépendance : son nom, sa licence à la couleur de sa famille, et ce qu'il faut vérifier. */
 @Composable
-private fun LigneDependance(affichee: LigneAffichee, surClic: () -> Unit) {
+private fun Dependance(affichee: LigneAffichee, modifier: Modifier) {
     val ligne = affichee.ligne
-    Column(Modifier.clickable(onClick = surClic)) {
-        Row(Modifier.fillMaxWidth().height(IntrinsicSize.Min).padding(horizontal = 16.dp)) {
-            Box(
-                Modifier.padding(vertical = 10.dp).width(4.dp).fillMaxHeight()
-                    .background(ligne.famille.couleur, MaterialTheme.shapes.extraSmall),
+    Column(modifier, verticalArrangement = Arrangement.spacedBy(6.dp)) {
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            Text(
+                ligne.dependance.nom,
+                Modifier.weight(1f, fill = false).alignByBaseline(),
+                style = MaterialTheme.typography.titleMedium,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
             )
-            Column(
-                Modifier.weight(1f).padding(start = 12.dp, top = 12.dp, bottom = 12.dp),
-                verticalArrangement = Arrangement.spacedBy(2.dp),
-            ) {
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.Bottom) {
-                    Text(
-                        ligne.dependance.nom,
-                        Modifier.weight(1f, fill = false),
-                        style = MaterialTheme.typography.titleMedium,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
-                    )
-                    Text(
-                        ligne.recherche.versionConsultee ?: ligne.dependance.version.reference.orEmpty(),
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        maxLines = 1,
-                    )
-                }
-                Text(
-                    ligne.resumeLicence,
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = if (ligne.licence == null) MaterialTheme.colorScheme.error else Color.Unspecified,
-                    maxLines = 2,
-                    overflow = TextOverflow.Ellipsis,
-                )
-                // Sans licence, le point à vérifier dirait la même chose que la ligne du dessus.
-                val point = affichee.points.firstOrNull { it.libelle != ligne.resumeLicence }
-                if (point != null) {
-                    Text(
-                        point.libelle,
-                        style = MaterialTheme.typography.labelMedium,
-                        color = MaterialTheme.colorScheme.error,
-                    )
-                }
-            }
-            EtiquetteFamille(ligne.famille, Modifier.align(Alignment.CenterVertically).padding(start = 8.dp))
+            Text(
+                ligne.recherche.versionConsultee ?: ligne.dependance.version.reference.orEmpty(),
+                Modifier.alignByBaseline(),
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                maxLines = 1,
+            )
         }
-        HorizontalDivider(Modifier.padding(horizontal = 16.dp), color = MaterialTheme.colorScheme.outlineVariant)
+        FlowRow(
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            verticalArrangement = Arrangement.spacedBy(4.dp),
+            itemVerticalAlignment = Alignment.CenterVertically,
+        ) {
+            EtiquetteLicence(ligne)
+            Text(
+                ligne.famille.libelle,
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        }
+        // Sans licence, le point à vérifier dirait la même chose que la ligne du dessus.
+        affichee.points.firstOrNull { it.libelle != ligne.resumeLicence }?.let { LigneAlerte(it.libelle) }
     }
 }
