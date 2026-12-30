@@ -25,6 +25,9 @@ class ConteneurDeTest(contexte: Context) : Conteneur, AutoCloseable {
     override val reglages = ReglagesRepository(PreferenceDataStoreFactory.create { fichierReglages })
     override val planificateur = FauxPlanificateur()
 
+    /** Le registre sera interrogé de nouveau, même pour une version déjà connue. */
+    suspend fun oublierLicences() = base.licencesConnues().vider()
+
     override fun close() {
         base.close()
         fichierReglages.delete()
