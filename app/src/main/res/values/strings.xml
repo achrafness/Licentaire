@@ -70,4 +70,24 @@
     <string name="filtrer_famille">Filtrer par famille</string>
     <string name="aucun_resultat">Aucune dépendance ne correspond.</string>
     <string name="effacer_filtres">Effacer les filtres</string>
+
+    <!-- Détail -->
+    <string name="choix_le_plus_simple">Choix le plus simple : %s</string>
+    <string name="toutes_a_respecter">Toutes ces licences s’appliquent en même temps : %s</string>
+    <string name="titre_a_verifier">À vérifier</string>
+    <string name="titre_provenance">D’où vient l’information</string>
+    <string name="champ_registre">Registre</string>
+    <string name="champ_usage">Usage dans le projet</string>
+    <string name="champ_version_ecrite">Version écrite dans le projet</string>
+    <string name="champ_version_consultee">Version consultée</string>
+    <string name="version_derniere">la dernière publiée</string>
+    <string name="champ_texte_declare">Texte déclaré</string>
+    <string name="champ_certitude">Fiabilité</string>
+    <string name="ouvrir_page">Ouvrir sur %s</string>
+    <string name="titre_correction">Corriger à la main</string>
+    <string name="correction_aide">Vous avez trouvé la licence ailleurs ? Écrivez-la ici, avec l’endroit où vous l’avez lue.</string>
+    <string name="correction_active">Cette licence a été saisie par vous. Elle remplace la réponse du registre.</string>
+    <string name="correction_licence">Licence</string>
+    <string name="correction_note">Où l’avez-vous lue ?</string>
+    <string name="correction_retirer">Retirer la correction</string>
 </resources>
