@@ -34,15 +34,17 @@ class LicenceRepository(
 
     private suspend fun lireMemoire(dependance: Dependance): LicenceTrouvee? {
         val connue = memoire.lire(cle(dependance)) ?: return null
-        // Une version publiée ne change plus. Sans version précise, « la plus récente » vieillit.
-        val age = horloge.millis() - connue.dateMs
-        val valable = dependance.version.reference != null || age < DUREE_SANS_VERSION.toMillis()
-        return connue.reponse.versModele().takeIf { valable }
+        val reponse = connue.reponse.versModele()
+        // Une version publiée ne change plus. Si le registre a répondu pour « la plus récente », la réponse vieillit.
+        val versionExacte = reponse.versionConsultee != null &&
+            reponse.versionConsultee == dependance.version.reference
+        val recente = horloge.millis() - connue.dateMs < DUREE_VERSION_RECENTE.toMillis()
+        return reponse.takeIf { versionExacte || recente }
     }
 
     private fun cle(dependance: Dependance) = "${dependance.cle}@${dependance.version.reference ?: "derniere"}"
 
     private companion object {
-        val DUREE_SANS_VERSION: Duration = Duration.ofDays(1)
+        val DUREE_VERSION_RECENTE: Duration = Duration.ofDays(1)
     }
 }

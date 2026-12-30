@@ -6,6 +6,7 @@ import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import dz.estin.almany.licentaire.FausseSource
 import dz.estin.almany.licentaire.coeur.analyse.AnalyseurPackageJson
+import dz.estin.almany.licentaire.coeur.analyse.AnalyseurPubspec
 import dz.estin.almany.licentaire.coeur.inventaire.Correction
 import dz.estin.almany.licentaire.coeur.inventaire.EtatRecherche
 import dz.estin.almany.licentaire.coeur.inventaire.Inventaire
@@ -82,6 +83,22 @@ class InventaireRepositoryTest {
         maintenant += Duration.ofDays(2)
         repository.creer("Deux", "package.json", analyse)
         assertEquals(setOf("qs", "jszip"), source.demandes.toSet())
+    }
+
+    @Test
+    fun une_reponse_sur_la_plus_recente_n_est_pas_gardee_pour_une_version_precise() = runTest {
+        // pub.dev analyse seulement la dernière version : sa réponse ne dit pas laquelle.
+        val pubspec = AnalyseurPubspec().analyser("name: essai\ndependencies:\n  http: ^1.2.0\n")
+        source.licences["http"] = "BSD-3-Clause"
+        source.donnerVersion = false
+        repository.creer("Un", "pubspec.yaml", pubspec)
+        source.demandes.clear()
+        repository.creer("Le même jour", "pubspec.yaml", pubspec)
+        assertEquals(emptyList<String>(), source.demandes)
+
+        maintenant += Duration.ofDays(2)
+        repository.creer("Plus tard", "pubspec.yaml", pubspec)
+        assertEquals(listOf("http"), source.demandes)
     }
 
     @Test

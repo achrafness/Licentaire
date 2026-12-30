@@ -17,6 +17,9 @@ class FausseSource(vararg licences: Pair<String, String?>) : SourceLicences {
     val demandes = mutableListOf<String>()
     var reseauCoupe = false
 
+    /** Faux pour imiter pub.dev, qui répond toujours sur la dernière version sans la nommer. */
+    var donnerVersion = true
+
     override suspend fun chercher(dependance: Dependance): LicenceTrouvee {
         demandes += dependance.nom
         return when {
@@ -25,7 +28,7 @@ class FausseSource(vararg licences: Pair<String, String?>) : SourceLicences {
             dependance.nom !in licences -> LicenceTrouvee(EtatRecherche.INTROUVABLE)
             else -> LicenceTrouvee.depuis(
                 listOfNotNull(licences[dependance.nom]?.let { TexteLicence(it) }),
-                dependance.version.reference,
+                dependance.version.reference.takeIf { donnerVersion },
             )
         }
     }
