@@ -44,7 +44,7 @@ class InventaireRepository(
         analyse: ResultatAnalyse,
         progression: (Int) -> Unit = {},
     ): Long {
-        val lignes = chercherLicences(analyse.dependances, redemander = false, progression)
+        val lignes = reprendreCorrections(chercherLicences(analyse.dependances, redemander = false, progression))
         val entete = InventaireEntite(
             nomProjet = nomProjet,
             nomFichier = nomFichier,
@@ -79,6 +79,23 @@ class InventaireRepository(
             changements.map { (entite, c) -> ReponseDeLigne(id, entite.cle, c.apres.recherche.versEntite()) },
         )
         return changements.map { (_, changement) -> changement }
+    }
+
+    /**
+     * Une licence saisie à la main dans un autre inventaire est reprise, pour ne pas l'écrire deux fois.
+     *
+     * Elle ne l'est que si la version demandée et la réponse du registre sont les mêmes : sinon, il faut relire.
+     */
+    private suspend fun reprendreCorrections(lignes: List<Ligne>): List<Ligne> {
+        val corrigees = dao.lignesCorrigees().map { it.versModele() }
+        return lignes.map { ligne ->
+            val pareille = corrigees.firstOrNull {
+                it.dependance.cle == ligne.dependance.cle &&
+                    it.dependance.version == ligne.dependance.version &&
+                    it.recherche == ligne.recherche
+            }
+            ligne.copy(correction = pareille?.correction)
+        }
     }
 
     suspend fun corriger(id: Long, cle: String, correction: Correction?) =

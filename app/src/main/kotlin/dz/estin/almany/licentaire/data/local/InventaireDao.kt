@@ -26,6 +26,13 @@ interface InventaireDao {
     @Query("SELECT id FROM inventaire ORDER BY dateMs DESC, id DESC LIMIT 1")
     suspend fun idLePlusRecent(): Long?
 
+    /** Lignes dont la licence a été saisie à la main, celles de l'inventaire le plus récent d'abord. */
+    @Query(
+        "SELECT ligne.* FROM ligne JOIN inventaire ON inventaire.id = ligne.inventaireId " +
+            "WHERE correctionLicence IS NOT NULL ORDER BY dateMs DESC, inventaire.id DESC",
+    )
+    suspend fun lignesCorrigees(): List<LigneEntite>
+
     @Insert
     suspend fun insererInventaire(inventaire: InventaireEntite): Long
 

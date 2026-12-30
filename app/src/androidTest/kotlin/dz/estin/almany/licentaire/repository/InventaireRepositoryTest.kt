@@ -141,6 +141,20 @@ class InventaireRepositoryTest {
     }
 
     @Test
+    fun une_correction_est_reprise_dans_l_inventaire_suivant_si_rien_n_a_change() = runTest {
+        val correction = Correction("MIT", "Lu dans Readme.md")
+        val premier = repository.creer("Version 1", "package.json", analyse)
+        repository.corriger(premier, lire(premier).lignes[1].dependance.cle, correction)
+        val deuxieme = repository.creer("Version 2", "package.json", analyse)
+        assertEquals(listOf(null, correction, null), lire(deuxieme).lignes.map { it.correction })
+
+        val autreVersion = AnalyseurPackageJson().analyser("""{"dependencies":{"qs":"0.6.5"}}""")
+        assertNull(lire(repository.creer("Autre version", "package.json", autreVersion)).lignes.single().correction)
+        source.licences["qs"] = "BSD-3-Clause"
+        assertNull(lire(repository.creer("Autre réponse", "package.json", analyse)).lignes[1].correction)
+    }
+
+    @Test
     fun supprimer_un_inventaire_supprime_aussi_ses_lignes() = runTest {
         val id = repository.creer("Bientôt supprimé", "package.json", analyse)
         repository.supprimer(id)
