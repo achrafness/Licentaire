@@ -15,7 +15,7 @@ Thème : inventaire de dépendances et licences.
 5. **Signaler** les licences non renseignées et les autres points à vérifier, avec une recherche et des filtres.
 6. **Exporter** l'inventaire en JSON.
 
-En plus : comparaison de deux inventaires, correction manuelle d'une licence, politique de licences du projet et veille hebdomadaire avec notification (arrêtée par défaut).
+En plus : comparaison de deux inventaires, correction manuelle d'une licence (reprise dans l'inventaire suivant si rien n'a changé), politique de licences du projet et veille hebdomadaire avec notification (arrêtée par défaut).
 
 L'application ne fait pas d'analyse de l'arbre transitif, pas d'audit de sécurité et pas de mise à jour automatique des dépendances. Elle informe et ne remplace pas un conseil juridique.
 
@@ -73,7 +73,7 @@ app/     application Android
 | Retrofit et OkHttp (Square) | appels aux registres | Apache-2.0 |
 | SnakeYAML Engine | lecture de `pubspec.yaml` | Apache-2.0 |
 | JUnit 4 (tests seulement) | tests | EPL-1.0 |
-| MockWebServer, AndroidX Test, Compose UI Test (tests seulement) | faux serveur, tests sur téléphone | Apache-2.0 |
+| MockWebServer, AndroidX Test, WorkManager Testing, Compose UI Test (tests seulement) | faux serveur, tests sur téléphone | Apache-2.0 |
 
 Les versions exactes sont dans `gradle/libs.versions.toml`.
 
