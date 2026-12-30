@@ -1,0 +1,22 @@
+# Construction
+.gradle/
+build/
+.kotlin/
+captures/
+.externalNativeBuild/
+
+# Réglages propres à chaque poste
+local.properties
+.idea/
+*.iml
+.DS_Store
+
+# Clés de signature et mots de passe : jamais dans le dépôt
+*.jks
+*.keystore
+*.p12
+signature.properties
+
+# Fichiers générés
+*.apk
+*.aab
