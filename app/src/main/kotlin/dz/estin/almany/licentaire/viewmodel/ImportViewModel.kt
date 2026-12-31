@@ -26,8 +26,7 @@ sealed interface ErreurImport {
     data object AucuneDependance : ErreurImport
     data object DossierSansFichier : ErreurImport
 
-    /** @property explication phrase écrite par l'analyseur. */
-    data class ContenuInvalide(val explication: String) : ErreurImport
+    data class ContenuInvalide(val defaut: ManifesteIllisible.Defaut) : ErreurImport
 }
 
 /** Étapes de l'import, dans l'ordre. */
@@ -77,7 +76,7 @@ class ImportViewModel(
                 ImportEtat.Apercu(analyseur.nomFichier, analyse.nomProjet.orEmpty(), analyse)
             }
         } catch (e: ManifesteIllisible) {
-            ImportEtat.Choix(ErreurImport.ContenuInvalide(e.message.orEmpty()))
+            ImportEtat.Choix(ErreurImport.ContenuInvalide(e.defaut))
         }
     }
 

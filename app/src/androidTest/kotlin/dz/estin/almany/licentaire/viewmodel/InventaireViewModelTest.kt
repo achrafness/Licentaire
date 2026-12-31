@@ -5,6 +5,7 @@ import androidx.lifecycle.ViewModelStore
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import dz.estin.almany.licentaire.ConteneurDeTest
+import dz.estin.almany.licentaire.R
 import dz.estin.almany.licentaire.coeur.analyse.AnalyseurPackageJson
 import dz.estin.almany.licentaire.coeur.inventaire.Decision
 import dz.estin.almany.licentaire.coeur.inventaire.PointAVerifier
@@ -39,8 +40,9 @@ class InventaireViewModelTest {
     private suspend fun ouvrir(): InventaireViewModel {
         val analyse = AnalyseurPackageJson().analyser(ConteneurDeTest.PACKAGE)
         val id = conteneur.inventaires.creer("Boutique", "package.json", analyse)
-        return InventaireViewModel(id, conteneur.inventaires, conteneur.reglages, conteneur.documents)
-            .also { ecran.put("inventaire", it) }
+        return InventaireViewModel(
+            id, conteneur.inventaires, conteneur.reglages, conteneur.documents, conteneur.textes,
+        ).also { ecran.put("inventaire", it) }
     }
 
     private suspend fun InventaireViewModel.attendre(condition: (InventaireEtat.Pret) -> Boolean = { true }) =
@@ -69,6 +71,14 @@ class InventaireViewModelTest {
         assertEquals(listOf("qs", "ffmpeg-static"), modele.attendre { it.filtre.seulementAVerifier }.noms)
         modele.effacerFiltre()
         assertEquals(4, modele.attendre { !it.filtre.actif }.noms.size)
+    }
+
+    @Test
+    fun la_recherche_porte_sur_le_texte_affiche_dans_la_langue_de_l_utilisateur() = runBlocking {
+        val modele = ouvrir()
+        val texte = conteneur.textes.ressources.getString(R.string.licence_non_renseignee)
+        modele.chercher(texte.uppercase())
+        assertEquals(listOf("qs"), modele.attendre { it.filtre.texte.isNotEmpty() }.noms)
     }
 
     @Test

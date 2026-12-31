@@ -28,6 +28,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
@@ -45,6 +46,11 @@ import dz.estin.almany.licentaire.ui.composants.Chargement
 import dz.estin.almany.licentaire.ui.composants.EtiquetteFamille
 import dz.estin.almany.licentaire.ui.composants.MessageCentre
 import dz.estin.almany.licentaire.ui.composants.TitreDeSection
+import dz.estin.almany.licentaire.ui.textes.conseil
+import dz.estin.almany.licentaire.ui.textes.ecrire
+import dz.estin.almany.licentaire.ui.textes.explication
+import dz.estin.almany.licentaire.ui.textes.libelle
+import dz.estin.almany.licentaire.ui.textes.resumer
 import dz.estin.almany.licentaire.ui.theme.teinte
 import dz.estin.almany.licentaire.viewmodel.DetailEtat
 
@@ -95,8 +101,8 @@ private fun PanneauLicence(ligne: Ligne) {
         verticalArrangement = Arrangement.spacedBy(10.dp),
     ) {
         EtiquetteFamille(ligne.famille)
-        Text(ligne.resumeLicence, style = MaterialTheme.typography.headlineMedium)
-        Text(ligne.famille.explication, style = MaterialTheme.typography.bodyLarge)
+        Text(LocalResources.current.resumer(ligne), style = MaterialTheme.typography.headlineMedium)
+        Text(stringResource(ligne.famille.explication), style = MaterialTheme.typography.bodyLarge)
         ligne.licence?.expression?.let { ConseilDeChoix(it) }
     }
 }
@@ -105,9 +111,11 @@ private fun PanneauLicence(ligne: Ligne) {
 @Composable
 private fun ConseilDeChoix(expression: ExpressionLicence) {
     val aRespecter = expression.licencesARespecter()
-    val texte = aRespecter.joinToString(" et ") { it.ecriture }
+    val ressources = LocalResources.current
+    val texte = aRespecter.map(ressources::ecrire)
+        .reduce { debut, licence -> ressources.getString(R.string.licences_ensemble, debut, licence) }
     val conseil = when {
-        texte == expression.ecriture -> return
+        aRespecter.singleOrNull() == expression -> return
         expression is ExpressionLicence.Et && aRespecter.joinToString(" AND ") { it.ecriture } == expression.ecriture ->
             stringResource(R.string.toutes_a_respecter, texte)
         else -> stringResource(R.string.choix_le_plus_simple, texte)
@@ -132,8 +140,8 @@ private fun PointsAVerifier(points: List<PointAVerifier>) {
                 val encre = MaterialTheme.colorScheme.onErrorContainer
                 Icon(painterResource(R.drawable.ic_alerte), contentDescription = null, tint = encre)
                 Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                    Text(point.libelle, style = MaterialTheme.typography.titleMedium, color = encre)
-                    Text(point.conseil, style = MaterialTheme.typography.bodyMedium, color = encre)
+                    Text(stringResource(point.libelle), style = MaterialTheme.typography.titleMedium, color = encre)
+                    Text(stringResource(point.conseil), style = MaterialTheme.typography.bodyMedium, color = encre)
                 }
             }
         }
@@ -156,7 +164,10 @@ private fun Provenance(ligne: Ligne, ouvrirPage: (String) -> Unit) {
                 modifier = Modifier.padding(top = 16.dp),
             ) {
                 Icon(painterResource(R.drawable.ic_lien), contentDescription = null, Modifier.size(18.dp))
-                Text(stringResource(R.string.ouvrir_page, dependance.registre.libelle), Modifier.padding(start = 8.dp))
+                Text(
+                    stringResource(R.string.ouvrir_page, dependance.registre.nomPublic),
+                    Modifier.padding(start = 8.dp),
+                )
             }
         }
     }
@@ -168,14 +179,14 @@ private fun champs(ligne: Ligne): List<Pair<Int, String>> {
     val dependance = ligne.dependance
     val derniere = dependance.registre == Registre.PUB_DEV && dependance.publiee
     return listOf(
-        R.string.champ_registre to dependance.registre.libelle,
-        R.string.champ_usage to dependance.usage.libelle,
+        R.string.champ_registre to dependance.registre.nomPublic,
+        R.string.champ_usage to stringResource(dependance.usage.libelle),
         R.string.champ_version_ecrite to (dependance.version.texte ?: stringResource(R.string.version_absente)),
         R.string.champ_version_consultee to
             (ligne.recherche.versionConsultee ?: stringResource(R.string.version_derniere).takeIf { derniere }),
         R.string.champ_texte_declare to (ligne.recherche.texteDeclare ?: stringResource(R.string.texte_absent)),
         R.string.champ_certitude to if (ligne.correction == null) {
-            ligne.licence?.certitude?.libelle
+            ligne.licence?.certitude?.let { stringResource(it.libelle) }
         } else {
             stringResource(R.string.certitude_correction)
         },

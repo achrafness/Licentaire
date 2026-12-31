@@ -1,5 +1,6 @@
 package dz.estin.almany.licentaire.viewmodel
 
+import android.content.res.Resources
 import android.net.Uri
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
@@ -15,6 +16,8 @@ import dz.estin.almany.licentaire.data.fichiers.DocumentInaccessible
 import dz.estin.almany.licentaire.data.fichiers.Documents
 import dz.estin.almany.licentaire.data.reglages.ReglagesRepository
 import dz.estin.almany.licentaire.repository.InventaireRepository
+import dz.estin.almany.licentaire.ui.textes.Textes
+import dz.estin.almany.licentaire.ui.textes.resumer
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -62,6 +65,7 @@ class InventaireViewModel(
     private val inventaires: InventaireRepository,
     private val reglages: ReglagesRepository,
     private val documents: Documents,
+    private val textes: Textes,
 ) : ViewModel() {
 
     private val filtre = MutableStateFlow(Filtre())
@@ -82,19 +86,21 @@ class InventaireViewModel(
         enCours: Boolean,
     ): InventaireEtat.Pret {
         val toutes = inventaire.lignes.map { LigneAffichee(it, it.pointsAVerifier(politique)) }
+        val ressources by lazy { textes.ressources }
         return InventaireEtat.Pret(
             inventaire = inventaire,
             filtre = filtre,
-            lignes = toutes.filter { it.correspond(filtre) }.sortedWith(ORDRE),
+            lignes = toutes.filter { it.correspond(filtre) { ressources } }.sortedWith(ORDRE),
             nombreAVerifier = toutes.count { it.points.isNotEmpty() },
             nombreSansReponse = inventaire.lignes.count { it.recherche.etat == EtatRecherche.INDISPONIBLE },
             rechercheEnCours = enCours,
         )
     }
 
-    private fun LigneAffichee.correspond(filtre: Filtre): Boolean {
-        val texte = filtre.texte.trim()
-        return (texte.isEmpty() || texte.lowercase() in "${ligne.dependance.nom} ${ligne.resumeLicence}".lowercase()) &&
+    /** Le texte est cherché dans ce que l'utilisateur voit : « propriétaire » en français, « proprietary » en anglais. */
+    private fun LigneAffichee.correspond(filtre: Filtre, ressources: () -> Resources): Boolean {
+        val texte = filtre.texte.trim().lowercase()
+        return (texte.isEmpty() || texte in "${ligne.dependance.nom} ${ressources().resumer(ligne)}".lowercase()) &&
             (filtre.famille == null || ligne.famille == filtre.famille) &&
             (!filtre.seulementAVerifier || points.isNotEmpty())
     }

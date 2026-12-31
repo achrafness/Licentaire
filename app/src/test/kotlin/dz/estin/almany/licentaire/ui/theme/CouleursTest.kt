@@ -25,7 +25,7 @@ class CouleursTest {
         for (sombre in listOf(false, true)) {
             val couleurs = if (sombre) CouleursSombres else CouleursClaires
             for (famille in FamilleLicence.entries) {
-                val nom = "${famille.libelle}, thème ${if (sombre) "sombre" else "clair"}"
+                val nom = "$famille, thème ${if (sombre) "sombre" else "clair"}"
                 val texte = famille.couleur(sombre)
                 verifier("$nom, fond de l'écran", texte, couleurs.background)
                 verifier("$nom, carte", texte, couleurs.surfaceContainerLow)

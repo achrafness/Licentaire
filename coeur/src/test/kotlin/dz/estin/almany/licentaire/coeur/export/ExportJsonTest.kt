@@ -55,7 +55,9 @@ class ExportJsonTest {
 
     @Test
     fun `propose un nom de fichier sans caractère interdit`() {
-        assertEquals("inventaire-ma-boutique-été.json", ExportJson.nomDeFichier(inventaire(nom = "Ma boutique : été/")))
-        assertEquals("inventaire-projet.json", ExportJson.nomDeFichier(inventaire(nom = "???")))
+        val boutique = inventaire(nom = "Ma boutique : été/")
+        assertEquals("inventaire-ma-boutique-été.json", ExportJson.nomDeFichier(boutique, debut = "inventaire"))
+        assertEquals("inventory-ma-boutique-été.json", ExportJson.nomDeFichier(boutique, debut = "inventory"))
+        assertEquals("inventaire.json", ExportJson.nomDeFichier(inventaire(nom = "???"), debut = "inventaire"))
     }
 }

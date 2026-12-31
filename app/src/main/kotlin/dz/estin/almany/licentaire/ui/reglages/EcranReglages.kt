@@ -39,6 +39,7 @@ import dz.estin.almany.licentaire.ui.composants.Carte
 import dz.estin.almany.licentaire.ui.composants.EtiquetteFamille
 import dz.estin.almany.licentaire.ui.composants.NomEtLogo
 import dz.estin.almany.licentaire.ui.composants.TitreDeSection
+import dz.estin.almany.licentaire.ui.textes.libelle
 
 /** Actions possibles dans les réglages. */
 class ActionsReglages(
@@ -85,17 +86,20 @@ private fun SectionPolitique(politique: Politique, decider: (FamilleLicence, Dec
 
 @Composable
 private fun SectionTheme(theme: ChoixTheme, choisir: (ChoixTheme) -> Unit) {
-    val libelles = mapOf(
-        ChoixTheme.SYSTEME to stringResource(R.string.theme_systeme),
-        ChoixTheme.CLAIR to stringResource(R.string.theme_clair),
-        ChoixTheme.SOMBRE to stringResource(R.string.theme_sombre),
-    )
     TitreDeSection(stringResource(R.string.theme_titre))
-    Carte { ChoixUnique(ChoixTheme.entries, theme, libelles::getValue, choisir) }
+    Carte { ChoixUnique(ChoixTheme.entries, theme, ChoixTheme::libelle, choisir) }
 }
 
+private val ChoixTheme.libelle: Int
+    get() = when (this) {
+        ChoixTheme.SYSTEME -> R.string.theme_systeme
+        ChoixTheme.CLAIR -> R.string.theme_clair
+        ChoixTheme.SOMBRE -> R.string.theme_sombre
+    }
+
+/** @param libelle texte d'une option, dans les ressources. */
 @Composable
-private fun <T> ChoixUnique(options: List<T>, choisie: T, libelle: (T) -> String, surChoix: (T) -> Unit) {
+private fun <T> ChoixUnique(options: List<T>, choisie: T, libelle: (T) -> Int, surChoix: (T) -> Unit) {
     SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth()) {
         options.forEachIndexed { rang, option ->
             SegmentedButton(
@@ -108,7 +112,7 @@ private fun <T> ChoixUnique(options: List<T>, choisie: T, libelle: (T) -> String
                     inactiveContainerColor = Color.Transparent,
                     inactiveBorderColor = MaterialTheme.colorScheme.outline,
                 ),
-                label = { Text(libelle(option), maxLines = 1) },
+                label = { Text(stringResource(libelle(option)), maxLines = 1) },
                 icon = {},
             )
         }

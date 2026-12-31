@@ -13,7 +13,7 @@ data class InventaireEntite(
     val nomProjet: String,
     val nomFichier: String,
     val dateMs: Long,
-    val remarques: List<String>,
+    val remarques: List<RemarqueEntite>,
 )
 
 /** Une dépendance d'un inventaire, avec la réponse du registre et la correction de l'utilisateur. */

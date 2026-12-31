@@ -1,5 +1,6 @@
 package dz.estin.almany.licentaire.coeur.analyse
 
+import dz.estin.almany.licentaire.coeur.analyse.ManifesteIllisible.Defaut
 import dz.estin.almany.licentaire.coeur.modele.Dependance
 import dz.estin.almany.licentaire.coeur.modele.Registre
 import dz.estin.almany.licentaire.coeur.modele.Usage
@@ -16,7 +17,7 @@ class AnalyseurPubspec : AnalyseurManifeste {
     override fun analyser(contenu: String): ResultatAnalyse {
         val racine = lireTable(contenu)
         val remplacements = racine.table("dependency_overrides")
-        val remarques = mutableListOf<String>()
+        val remarques = mutableListOf<Remarque>()
         val dependances = SECTIONS.flatMap { (section, usage) ->
             racine.table(section).mapNotNull { (nom, valeur) ->
                 // Une version imposée par dependency_overrides remplace celle de la section.
@@ -35,26 +36,24 @@ class AnalyseurPubspec : AnalyseurManifeste {
         val document = try {
             Load(LoadSettings.builder().setLabel(nomFichier).build()).loadFromString(contenu)
         } catch (e: YamlEngineException) {
-            throw ManifesteIllisible("Ce fichier n'est pas un document YAML valide.", e)
+            throw ManifesteIllisible(Defaut.YAML_INVALIDE, e)
         }
-        if (document !is Map<*, *>) {
-            throw ManifesteIllisible("Un fichier pubspec.yaml doit contenir une liste de champs.")
-        }
+        if (document !is Map<*, *>) throw ManifesteIllisible(Defaut.CHAMPS_YAML_ATTENDUS)
         return document.enTexte()
     }
 
-    private fun creer(nom: String, source: Any?, usage: Usage, remarques: MutableList<String>): Dependance? {
+    private fun creer(nom: String, source: Any?, usage: Usage, remarques: MutableList<Remarque>): Dependance? {
         if (source !is Map<*, *>) {
             return Dependance(nom, lireVersion(source?.toString()), Registre.PUB_DEV, usage)
         }
         val details = source.enTexte()
         return when {
             "sdk" in details -> {
-                remarques += "$nom est fourni avec le SDK ${details["sdk"]} : il n'est pas compté."
+                remarques += Remarque.FournieAvecSdk(nom, sdk = details["sdk"].toString())
                 null
             }
             "path" in details -> {
-                remarques += "$nom est un module interne du projet : il n'est pas compté."
+                remarques += Remarque.ModuleInterne(nom)
                 null
             }
             "git" in details -> horsRegistre(nom, adresseGit(details["git"]), usage)
@@ -77,7 +76,7 @@ class AnalyseurPubspec : AnalyseurManifeste {
     }
 
     private fun adresseGit(git: Any?): String =
-        ((git as? Map<*, *>)?.get("url") ?: git)?.toString() ?: "dépôt Git"
+        ((git as? Map<*, *>)?.get("url") ?: git)?.toString() ?: "git"
 
     private fun horsRegistre(nom: String, adresse: String, usage: Usage): Dependance {
         val version = VersionDeclaree(adresse, reference = null, fixee = false)

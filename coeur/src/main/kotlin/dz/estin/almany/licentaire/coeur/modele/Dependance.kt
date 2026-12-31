@@ -1,16 +1,13 @@
 package dz.estin.almany.licentaire.coeur.modele
 
 /** Registre public dans lequel une bibliothèque est publiée. */
-enum class Registre(val libelle: String) {
+enum class Registre(val nomPublic: String) {
     NPM("npm"),
     PUB_DEV("pub.dev"),
 }
 
 /** À quoi sert la bibliothèque dans le projet analysé. */
-enum class Usage(val libelle: String) {
-    EXECUTION("Exécution"),
-    DEVELOPPEMENT("Développement"),
-}
+enum class Usage { EXECUTION, DEVELOPPEMENT }
 
 /**
  * Version écrite dans le fichier du projet.

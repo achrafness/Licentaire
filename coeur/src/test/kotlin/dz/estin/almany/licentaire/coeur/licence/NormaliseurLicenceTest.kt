@@ -61,6 +61,18 @@ class NormaliseurLicenceTest {
     }
 
     @Test
+    fun `une licence imprécise peut recevoir un nom traduit, à sa place dans l'expression`() {
+        val expression = checkNotNull(NormaliseurLicence.normaliser(TexteLicence("MIT or BSD license"))).expression
+        assertEquals("MIT OR BSD (variante non précisée)", expression.ecriture)
+        val traduite = expression.ecrire { if (it.imprecision == null) it.nom else "${it.identifiant} (any)" }
+        assertEquals("MIT OR BSD (any)", traduite)
+        val imprecisions = listOf("GPL", "BSD", "Public domain", "Proprietary", "Non commercial", "MIT").associateWith {
+            (NormaliseurLicence.normaliser(TexteLicence(it))?.expression as ExpressionLicence.Simple).imprecision
+        }
+        assertEquals(Imprecision.entries + null, imprecisions.values.toList())
+    }
+
+    @Test
     fun `les licences non libres sont repérées`() {
         listOf(
             "UNLICENSED", "Proprietary", "Licence propriétaire", "Commercial License", "SSPL-1.0",

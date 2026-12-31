@@ -63,8 +63,8 @@ internal object ReglesTexte {
         return LicenceNormalisee(ExpressionLicence.Simple(licence.id, licence.famille), Certitude.DEDUITE)
     }
 
-    private fun partielle(nom: String, famille: FamilleLicence) =
-        LicenceNormalisee(ExpressionLicence.Simple(nom, famille), Certitude.PARTIELLE)
+    private fun partielle(nom: String, famille: FamilleLicence, imprecision: Imprecision? = null) =
+        LicenceNormalisee(ExpressionLicence.Simple(nom, famille, imprecision = imprecision), Certitude.PARTIELLE)
 
     private fun numero(texte: String): String? = NUMERO.find(texte)?.groupValues?.get(1)
 
@@ -78,7 +78,7 @@ internal object ReglesTexte {
         val version = numero(texte)?.let { if ('.' in it) it else "$it.0" }
         val suite = if (NormaliseurLicence.OU_PLUS_RECENTE.containsMatchIn(texte)) "or-later" else "only"
         val licence = version?.let { CatalogueSpdx.parIdentifiant("$nom-$it-$suite") }
-            ?: return partielle("$nom (version non précisée)", famille)
+            ?: return partielle(nom, famille, Imprecision.VERSION)
         val exception = "Classpath-exception-2.0".takeIf { EXCEPTION_CLASSPATH.containsMatchIn(texte) }
         return LicenceNormalisee(ExpressionLicence.Simple(licence.id, licence.famille, exception), Certitude.DEDUITE)
     }
@@ -88,21 +88,22 @@ internal object ReglesTexte {
             val version = numero(texte)
             versions.firstOrNull { (numero, _) -> version == numero || version == numero.removeSuffix(".0") }
                 ?.let { (_, id) -> deduite(id) }
-                ?: partielle("$nom (version non précisée)", famille)
+                ?: partielle(nom, famille, Imprecision.VERSION)
         }
 
     private fun simple(motif: String, id: String) = Regle(Regex(motif)) { deduite(id) }
 
-    private fun nonLibre(motif: String, nom: String) =
-        Regle(Regex(motif)) { partielle(nom, FamilleLicence.NON_LIBRE) }
+    private fun nonLibre(motif: String, nom: String, imprecision: Imprecision? = null) =
+        Regle(Regex(motif)) { partielle(nom, FamilleLicence.NON_LIBRE, imprecision) }
 
     private val REGLES = listOf(
         nonLibre("""commons clause""", "Commons Clause"),
         nonLibre(
             """^unlicensed$|proprietary|proprietaire|commercial license|all rights reserved""",
             "Licence propriétaire",
+            Imprecision.PROPRIETAIRE,
         ),
-        nonLibre("""non ?commercial""", "Usage non commercial"),
+        nonLibre("""non ?commercial""", "Usage non commercial", Imprecision.NON_COMMERCIAL),
         simple("""business source|\bbusl\b""", "BUSL-1.1"),
         simple("""server side public|\bsspl\b""", "SSPL-1.0"),
         simple("""elastic license""", "Elastic-2.0"),
@@ -131,7 +132,7 @@ internal object ReglesTexte {
         simple("""(new|revised|modified) bsd|bsd (new|revised)""", "BSD-3-Clause"),
         simple("""bsd.*\b(2|two)\b|\b(2|two) clause|bsd2""", "BSD-2-Clause"),
         simple("""(simplified|freebsd) (bsd|license)|bsd simplified""", "BSD-2-Clause"),
-        Regle(Regex("""\bbsd\b""")) { partielle("BSD (variante non précisée)", FamilleLicence.PERMISSIVE) },
+        Regle(Regex("""\bbsd\b""")) { partielle("BSD", FamilleLicence.PERMISSIVE, Imprecision.VARIANTE) },
 
         simple("""\bmit 0\b|mit no attribution""", "MIT-0"),
         simple("""\bmit\b|\bexpat\b|bouncy castle""", "MIT"),
@@ -148,7 +149,9 @@ internal object ReglesTexte {
         simple("""zope public""", "ZPL-2.1"),
         simple("""universal permissive""", "UPL-1.0"),
         simple("""european union public|\beupl\b""", "EUPL-1.2"),
-        Regle(Regex("""public domain|domaine public""")) { partielle("Domaine public", FamilleLicence.PERMISSIVE) },
+        Regle(Regex("""public domain|domaine public""")) {
+            partielle("Domaine public", FamilleLicence.PERMISSIVE, Imprecision.DOMAINE_PUBLIC)
+        },
     )
 
     private val ADRESSES = listOf(

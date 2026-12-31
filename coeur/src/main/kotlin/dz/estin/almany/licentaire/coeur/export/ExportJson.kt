@@ -29,14 +29,17 @@ object ExportJson {
     fun ecrire(inventaire: Inventaire, politique: Politique): String =
         json.encodeToString(JsonObject.serializer(), document(inventaire, politique)) + "\n"
 
-    /** Nom proposé à l'utilisateur, sans caractère interdit dans un nom de fichier. */
-    fun nomDeFichier(inventaire: Inventaire): String {
+    /**
+     * Nom proposé à l'utilisateur, sans caractère interdit dans un nom de fichier.
+     *
+     * @param debut premier mot du nom, dans la langue de l'utilisateur.
+     */
+    fun nomDeFichier(inventaire: Inventaire, debut: String): String {
         val projet = inventaire.nomProjet.lowercase()
             .replace(Regex("""[^\p{L}\p{N}]+"""), "-")
             .trim('-')
             .take(LONGUEUR_NOM)
-            .ifEmpty { "projet" }
-        return "inventaire-$projet.json"
+        return listOf(debut, projet).filter(String::isNotEmpty).joinToString("-", postfix = ".json")
     }
 
     private fun document(inventaire: Inventaire, politique: Politique) = buildJsonObject {
@@ -60,7 +63,7 @@ object ExportJson {
     private fun JsonObjectBuilder.ecrireLigne(ligne: Ligne, politique: Politique) {
         val dependance = ligne.dependance
         put("nom", dependance.nom)
-        put("registre", dependance.registre.libelle)
+        put("registre", dependance.registre.nomPublic)
         put("usage", dependance.usage.name)
         put("versionEcrite", dependance.version.texte)
         put("versionConsultee", ligne.recherche.versionConsultee)

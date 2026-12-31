@@ -13,6 +13,7 @@ import androidx.core.content.ContextCompat
 import dz.estin.almany.licentaire.MainActivity
 import dz.estin.almany.licentaire.R
 import dz.estin.almany.licentaire.coeur.inventaire.Changement
+import dz.estin.almany.licentaire.ui.textes.resumer
 
 /** Prévient que la licence d'une ou de plusieurs bibliothèques a changé. */
 class NotificationVeille(private val contexte: Context) {
@@ -32,10 +33,13 @@ class NotificationVeille(private val contexte: Context) {
             return
         }
 
+        val ressources = contexte.resources
         val details = changements.joinToString("\n") {
-            contexte.getString(R.string.veille_changement, it.nom, it.avant.resumeLicence, it.apres.resumeLicence)
+            ressources.getString(
+                R.string.veille_changement, it.nom, ressources.resumer(it.avant), ressources.resumer(it.apres),
+            )
         }
-        val titre = contexte.resources.getQuantityString(R.plurals.veille_titre, changements.size, changements.size)
+        val titre = ressources.getQuantityString(R.plurals.veille_titre, changements.size, changements.size)
         val notification = NotificationCompat.Builder(contexte, CANAL)
             .setSmallIcon(R.drawable.ic_notification)
             .setContentTitle(titre)

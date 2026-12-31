@@ -32,6 +32,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
@@ -51,6 +52,8 @@ import dz.estin.almany.licentaire.ui.composants.LigneDeListe
 import dz.estin.almany.licentaire.ui.composants.Logo
 import dz.estin.almany.licentaire.ui.composants.Suite
 import dz.estin.almany.licentaire.ui.composants.TitreDeSection
+import dz.estin.almany.licentaire.ui.textes.ecrire
+import dz.estin.almany.licentaire.ui.textes.libelle
 import dz.estin.almany.licentaire.ui.theme.CouleursLogo
 import dz.estin.almany.licentaire.viewmodel.ErreurImport
 import dz.estin.almany.licentaire.viewmodel.ImportEtat
@@ -171,7 +174,7 @@ private fun texteErreur(erreur: ErreurImport): String = when (erreur) {
     ErreurImport.FichierIllisible -> stringResource(R.string.erreur_lecture)
     ErreurImport.AucuneDependance -> stringResource(R.string.erreur_vide)
     ErreurImport.DossierSansFichier -> stringResource(R.string.erreur_dossier)
-    is ErreurImport.ContenuInvalide -> stringResource(R.string.erreur_contenu, erreur.explication)
+    is ErreurImport.ContenuInvalide -> stringResource(R.string.erreur_contenu, stringResource(erreur.defaut.libelle))
 }
 
 @Composable
@@ -230,7 +233,7 @@ private fun Apercu(etat: ImportEtat.Apercu, actions: ActionsImport, modifier: Mo
             }
             items(etat.analyse.remarques) { remarque ->
                 Text(
-                    remarque,
+                    LocalResources.current.ecrire(remarque),
                     modifier = Modifier.padding(top = 12.dp),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,

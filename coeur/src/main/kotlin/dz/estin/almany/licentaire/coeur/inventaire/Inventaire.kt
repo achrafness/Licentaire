@@ -1,5 +1,6 @@
 package dz.estin.almany.licentaire.coeur.inventaire
 
+import dz.estin.almany.licentaire.coeur.analyse.Remarque
 import dz.estin.almany.licentaire.coeur.licence.LicenceNormalisee
 import dz.estin.almany.licentaire.coeur.licence.NormaliseurLicence
 import dz.estin.almany.licentaire.coeur.licence.TexteLicence
@@ -8,12 +9,18 @@ import dz.estin.almany.licentaire.coeur.modele.FamilleLicence
 import java.time.Instant
 
 /** Comment s'est terminée la recherche dans le registre. */
-enum class EtatRecherche(val libelle: String) {
-    DECLAREE("Licence déclarée"),
-    NON_RENSEIGNEE("Licence non renseignée"),
-    INTROUVABLE("Absente du registre"),
-    HORS_REGISTRE("Hors registre"),
-    INDISPONIBLE("Registre injoignable"),
+enum class EtatRecherche {
+    DECLAREE,
+    NON_RENSEIGNEE,
+
+    /** Le registre ne connaît pas ce nom. */
+    INTROUVABLE,
+
+    /** Dépôt Git ou serveur privé : le registre n'est pas interrogé. */
+    HORS_REGISTRE,
+
+    /** Le registre n'a pas répondu. */
+    INDISPONIBLE,
 }
 
 /**
@@ -62,8 +69,8 @@ data class Ligne(
 
     val famille: FamilleLicence get() = licence?.famille ?: FamilleLicence.INCONNUE
 
-    /** Texte court pour les listes : l'identifiant SPDX, ou la raison de son absence. */
-    val resumeLicence: String get() = licence?.expression?.ecriture ?: recherche.etat.libelle
+    /** Écriture de la licence, ou code de la raison de son absence. Deux lignes au même résumé ont la même licence. */
+    val resumeLicence: String get() = licence?.expression?.ecriture ?: recherche.etat.name
 }
 
 /** Nombre de bibliothèques par famille, dans l'ordre des niveaux et sans les familles vides. */
@@ -77,7 +84,7 @@ data class Inventaire(
     val nomFichier: String,
     val date: Instant,
     val lignes: List<Ligne>,
-    val remarques: List<String> = emptyList(),
+    val remarques: List<Remarque> = emptyList(),
 ) {
     val repartition: Map<FamilleLicence, Int> get() = lignes.repartition()
 

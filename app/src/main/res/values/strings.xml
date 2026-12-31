@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools" tools:locale="fr">
-    <string name="app_nom">Licentaire</string>
+    <string name="app_nom" translatable="false">Licentaire</string>
 
     <!-- Commun -->
     <string name="retour">Retour</string>
@@ -78,10 +78,18 @@
     <string name="erreur_vide">Ce projet ne déclare aucune dépendance publiée dans un registre.</string>
     <string name="erreur_dossier">Aucun fichier package.json ou pubspec.yaml dans ce dossier.</string>
     <string name="erreur_contenu">%s Corrigez le fichier, puis choisissez-le de nouveau.</string>
+    <string name="defaut_json_invalide">Ce fichier n’est pas un document JSON valide.</string>
+    <string name="defaut_objet_json_attendu">Un fichier package.json doit contenir un objet JSON.</string>
+    <string name="defaut_yaml_invalide">Ce fichier n’est pas un document YAML valide.</string>
+    <string name="defaut_champs_yaml_attendus">Un fichier pubspec.yaml doit contenir une liste de champs.</string>
+    <string name="remarque_module_interne">%s est un module interne du projet : il n’est pas compté.</string>
+    <string name="remarque_sdk">%1$s est fourni avec le SDK %2$s : il n’est pas compté.</string>
 
     <!-- Inventaire -->
     <string name="inventaire_absent_titre">Inventaire introuvable</string>
     <string name="inventaire_absent_texte">Il a été supprimé de ce téléphone.</string>
+    <!-- Premier mot du nom de fichier proposé : « inventaire-boutique.json » -->
+    <string name="export_debut_du_nom">inventaire</string>
     <string name="exporter_json">Exporter en JSON</string>
     <string name="export_reussi">Inventaire exporté</string>
     <string name="export_impossible">Impossible d’écrire à cet endroit. Choisissez un autre dossier.</string>
@@ -98,19 +106,71 @@
     <string name="aucun_resultat">Aucune dépendance ne correspond.</string>
     <string name="effacer_filtres">Effacer les filtres</string>
 
+    <!-- Familles de licences -->
+    <string name="famille_permissive">Permissive</string>
+    <string name="famille_permissive_explication">Vous pouvez utiliser, modifier et redistribuer la bibliothèque. Gardez le texte de la licence et le nom des auteurs.</string>
+    <string name="famille_copyleft_faible">Copyleft faible</string>
+    <string name="famille_copyleft_faible_explication">Votre code reste le vôtre. Si vous modifiez la bibliothèque elle-même, vous devez publier ces modifications sous la même licence.</string>
+    <string name="famille_copyleft_fort">Copyleft fort</string>
+    <string name="famille_copyleft_fort_explication">Si vous distribuez un programme qui contient cette bibliothèque, tout le programme doit être distribué sous la même licence, avec son code source.</string>
+    <string name="famille_copyleft_reseau">Copyleft réseau</string>
+    <string name="famille_copyleft_reseau_explication">Comme le copyleft fort, et l’obligation s’applique aussi quand le programme est seulement utilisé à travers un réseau.</string>
+    <string name="famille_non_libre">Non libre</string>
+    <string name="famille_non_libre_explication">La licence limite l’usage ou la redistribution. Lisez ses conditions avant d’utiliser la bibliothèque.</string>
+    <string name="famille_inconnue">Inconnue</string>
+    <string name="famille_inconnue_explication">Aucune licence reconnue. Sans licence, le droit d’auteur s’applique : rien n’autorise la réutilisation. Cherchez l’information sur le site du projet.</string>
+    <!-- Lu par TalkBack : « Permissive : 6, Inconnue : 2 » -->
+    <string name="famille_et_nombre">%1$s : %2$d</string>
+
+    <!-- Licences dont l’identifiant exact n’est pas connu. « GPL (version non précisée) » -->
+    <string name="licence_sans_version">%s (version non précisée)</string>
+    <string name="licence_sans_variante">%s (variante non précisée)</string>
+    <string name="licence_domaine_public">Domaine public</string>
+    <string name="licence_proprietaire">Licence propriétaire</string>
+    <string name="licence_non_commerciale">Usage non commercial</string>
+
+    <!-- Points à vérifier -->
+    <string name="licence_declaree">Licence déclarée</string>
+    <string name="registre_injoignable">Registre injoignable</string>
+    <string name="licence_non_renseignee">Licence non renseignée</string>
+    <string name="licence_non_renseignee_conseil">Le registre ne donne aucune licence. Cherchez un fichier LICENSE dans le dépôt du projet, ou écrivez à l’auteur.</string>
+    <string name="absente_du_registre">Absente du registre</string>
+    <string name="absente_du_registre_conseil">Vérifiez le nom de la bibliothèque. Elle a peut-être été retirée ou elle est privée.</string>
+    <string name="hors_registre">Hors registre</string>
+    <string name="hors_registre_conseil">Elle vient d’un dépôt Git ou d’un serveur privé. Lisez la licence directement à la source.</string>
+    <string name="recherche_incomplete">Recherche incomplète</string>
+    <string name="recherche_incomplete_conseil">Le registre n’a pas répondu. Relancez la recherche avec une connexion.</string>
+    <string name="licence_non_reconnue">Licence non reconnue</string>
+    <string name="licence_non_reconnue_conseil">Un texte est déclaré, mais ce n’est pas une licence connue de l’application. Lisez-le avant de décider.</string>
+    <string name="famille_refusee">Famille refusée</string>
+    <string name="famille_refusee_conseil">Votre politique refuse cette famille de licences. Cherchez une autre bibliothèque ou changez la politique.</string>
+    <string name="famille_a_discuter">Famille à discuter</string>
+    <string name="famille_a_discuter_conseil">Votre politique demande une discussion avant d’utiliser cette famille de licences.</string>
+    <string name="variante_non_precisee">Variante non précisée</string>
+    <string name="variante_non_precisee_conseil">La famille est connue, mais pas la version exacte de la licence. Lisez le fichier LICENSE du projet.</string>
+    <string name="version_non_indiquee">Version non indiquée</string>
+    <string name="version_non_indiquee_conseil">Le projet accepte n’importe quelle version. Écrivez une version : la licence peut changer de l’une à l’autre.</string>
+
     <!-- Détail -->
     <string name="choix_le_plus_simple">Choix le plus simple : %s</string>
+    <!-- « MIT et Apache-2.0 » -->
+    <string name="licences_ensemble">%1$s et %2$s</string>
     <string name="toutes_a_respecter">Toutes ces licences s’appliquent en même temps : %s</string>
     <string name="titre_a_verifier">À vérifier</string>
     <string name="titre_provenance">D’où vient l’information</string>
     <string name="champ_registre">Registre</string>
     <string name="champ_usage">Usage dans le projet</string>
+    <string name="usage_execution">Exécution</string>
+    <string name="usage_developpement">Développement</string>
     <string name="champ_version_ecrite">Version écrite dans le projet</string>
     <string name="champ_version_consultee">Version consultée</string>
     <string name="version_derniere">la dernière publiée</string>
     <string name="champ_texte_declare">Texte déclaré</string>
     <string name="champ_certitude">Fiabilité</string>
     <string name="texte_absent">aucun</string>
+    <string name="certitude_exacte">Identifiant déclaré</string>
+    <string name="certitude_deduite">Identifiant déduit du texte</string>
+    <string name="certitude_inconnue">Non reconnue</string>
     <string name="certitude_correction">Licence saisie par vous</string>
     <string name="ouvrir_page">Ouvrir sur %s</string>
     <string name="titre_correction">Corriger à la main</string>
@@ -142,6 +202,9 @@
     <!-- Réglages -->
     <string name="politique_titre">Politique du projet</string>
     <string name="politique_aide">Décidez ce que votre équipe accepte. Les bibliothèques refusées ou à discuter apparaissent dans « À vérifier ».</string>
+    <string name="decision_acceptee">Acceptée</string>
+    <string name="decision_a_discuter">À discuter</string>
+    <string name="decision_refusee">Refusée</string>
     <string name="theme_titre">Thème</string>
     <string name="theme_systeme">Système</string>
     <string name="theme_clair">Clair</string>

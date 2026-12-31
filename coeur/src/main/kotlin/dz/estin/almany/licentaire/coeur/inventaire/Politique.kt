@@ -3,11 +3,7 @@ package dz.estin.almany.licentaire.coeur.inventaire
 import dz.estin.almany.licentaire.coeur.modele.FamilleLicence
 
 /** Ce que l'équipe a décidé pour une famille de licences. */
-enum class Decision(val libelle: String) {
-    ACCEPTEE("Acceptée"),
-    A_DISCUTER("À discuter"),
-    REFUSEE("Refusée"),
-}
+enum class Decision { ACCEPTEE, A_DISCUTER, REFUSEE }
 
 /** Décision du projet pour chaque famille. La famille inconnue n'a pas de réglage : elle est toujours à vérifier. */
 data class Politique(private val decisions: Map<FamilleLicence, Decision> = emptyMap()) {

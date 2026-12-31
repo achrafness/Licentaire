@@ -4,6 +4,7 @@ import android.net.Uri
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import dz.estin.almany.licentaire.ConteneurDeTest
+import dz.estin.almany.licentaire.coeur.analyse.ManifesteIllisible.Defaut
 import dz.estin.almany.licentaire.data.fichiers.DocumentLu
 import dz.estin.almany.licentaire.data.fichiers.DocumentTrouve
 import kotlinx.coroutines.flow.first
@@ -57,8 +58,10 @@ class ImportViewModelTest {
     fun chaque_probleme_a_son_explication() {
         assertEquals(ImportEtat.Choix(ErreurImport.FormatNonPrisEnCharge), ouvrir("notes.txt", "texte"))
         assertEquals(ImportEtat.Choix(ErreurImport.AucuneDependance), ouvrir("package.json", "{}"))
-        val invalide = ouvrir("package.json", "{ pas du json") as ImportEtat.Choix
-        assertTrue(invalide.erreur is ErreurImport.ContenuInvalide)
+        assertEquals(
+            ImportEtat.Choix(ErreurImport.ContenuInvalide(Defaut.JSON_INVALIDE)),
+            ouvrir("package.json", "{ pas du json"),
+        )
 
         modele.ouvrirFichier(Uri.parse("content://essai/absent"))
         assertEquals(ImportEtat.Choix(ErreurImport.FichierIllisible), modele.etat.value)

@@ -1,5 +1,6 @@
 package dz.estin.almany.licentaire.coeur.analyse
 
+import dz.estin.almany.licentaire.coeur.analyse.ManifesteIllisible.Defaut
 import dz.estin.almany.licentaire.coeur.modele.Usage
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -41,7 +42,7 @@ class AnalyseurPackageJsonTest {
         )
         assertEquals("2.0.0", resultat.dependances.first().version.reference)
         assertEquals(listOf(true, true, false, false), resultat.dependances.map { it.publiee })
-        assertEquals(2, resultat.remarques.size)
+        assertEquals(listOf(Remarque.ModuleInterne("local"), Remarque.ModuleInterne("espace")), resultat.remarques)
     }
 
     @Test
@@ -59,8 +60,15 @@ class AnalyseurPackageJsonTest {
 
     @Test
     fun `refuse un texte qui n'est pas un objet JSON`() {
-        listOf("", "{ pas du json", "[1, 2]", "\"texte\"", "name: yaml").forEach {
-            assertThrows(it, ManifesteIllisible::class.java) { analyser(it) }
+        mapOf(
+            "" to Defaut.JSON_INVALIDE,
+            "{ pas du json" to Defaut.JSON_INVALIDE,
+            "[1, 2]" to Defaut.OBJET_JSON_ATTENDU,
+            "\"texte\"" to Defaut.OBJET_JSON_ATTENDU,
+            "name: yaml" to Defaut.JSON_INVALIDE,
+        ).forEach { (contenu, defaut) ->
+            val erreur = assertThrows(contenu, ManifesteIllisible::class.java) { analyser(contenu) }
+            assertEquals(contenu, defaut, erreur.defaut)
         }
     }
 }

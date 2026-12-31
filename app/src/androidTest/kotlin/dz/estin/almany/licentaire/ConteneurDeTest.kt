@@ -7,6 +7,7 @@ import dz.estin.almany.licentaire.data.local.BaseLicentaire
 import dz.estin.almany.licentaire.data.reglages.ReglagesRepository
 import dz.estin.almany.licentaire.repository.InventaireRepository
 import dz.estin.almany.licentaire.repository.LicenceRepository
+import dz.estin.almany.licentaire.ui.textes.Textes
 import dz.estin.almany.licentaire.veille.PlanificateurVeille
 import java.io.File
 
@@ -24,6 +25,7 @@ class ConteneurDeTest(contexte: Context) : Conteneur, AutoCloseable {
     )
     override val reglages = ReglagesRepository(PreferenceDataStoreFactory.create { fichierReglages })
     override val planificateur = FauxPlanificateur()
+    override val textes = Textes(contexte)
 
     /** Le registre sera interrogé de nouveau, même pour une version déjà connue. */
     suspend fun oublierLicences() = base.licencesConnues().vider()

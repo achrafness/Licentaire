@@ -6,17 +6,17 @@ import dz.estin.almany.licentaire.coeur.modele.FamilleLicence
 data class TexteLicence(val nom: String?, val adresse: String? = null)
 
 /** Degré de confiance dans l'identifiant trouvé. */
-enum class Certitude(val libelle: String) {
+enum class Certitude {
     /** Le texte est déjà un identifiant SPDX ou le nom officiel de la licence. */
-    EXACTE("Identifiant déclaré"),
+    EXACTE,
 
     /** L'identifiant est déduit d'un texte libre ou d'une adresse. */
-    DEDUITE("Identifiant déduit du texte"),
+    DEDUITE,
 
     /** On connaît la famille, mais pas la version ou la variante. */
-    PARTIELLE("Variante non précisée"),
+    PARTIELLE,
 
-    INCONNUE("Non reconnue"),
+    INCONNUE,
 }
 
 data class LicenceNormalisee(val expression: ExpressionLicence, val certitude: Certitude) {

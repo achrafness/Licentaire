@@ -157,7 +157,8 @@ private fun NavGraphBuilder.inventaire(navigateur: NavHostController, fabriques:
                 retour = { navigateur.popBackStack() },
                 exporter = {
                     (etat as? InventaireEtat.Pret)?.let {
-                        creationFichier.launch(ExportJson.nomDeFichier(it.inventaire))
+                        val debut = ressources.getString(R.string.export_debut_du_nom)
+                        creationFichier.launch(ExportJson.nomDeFichier(it.inventaire, debut))
                     }
                 },
                 completer = modele::completer,

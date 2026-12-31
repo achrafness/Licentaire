@@ -23,12 +23,14 @@ import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import dz.estin.almany.licentaire.R
 import dz.estin.almany.licentaire.coeur.modele.FamilleLicence
+import dz.estin.almany.licentaire.ui.textes.decrire
 import dz.estin.almany.licentaire.ui.theme.couleurVive
 
 private const val TOUR_COMPLET = 360f
@@ -61,7 +63,7 @@ internal fun calculerArcs(repartition: Map<FamilleLicence, Int>): List<Arc> {
 fun AnneauRepartition(repartition: Map<FamilleLicence, Int>, modifier: Modifier = Modifier) {
     val total = repartition.values.sum()
     val arcs = calculerArcs(repartition).map { it to it.famille.couleurVive }
-    val description = repartition.enTexte()
+    val description = LocalResources.current.decrire(repartition)
     val fond = MaterialTheme.colorScheme.surfaceVariant
     var dejaDessine by rememberSaveable { mutableStateOf(false) }
     val trace = remember { Animatable(if (dejaDessine) 1f else 0f) }

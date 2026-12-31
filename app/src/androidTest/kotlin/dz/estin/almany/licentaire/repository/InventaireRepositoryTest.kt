@@ -7,6 +7,7 @@ import androidx.test.ext.junit.runners.AndroidJUnit4
 import dz.estin.almany.licentaire.FausseSource
 import dz.estin.almany.licentaire.coeur.analyse.AnalyseurPackageJson
 import dz.estin.almany.licentaire.coeur.analyse.AnalyseurPubspec
+import dz.estin.almany.licentaire.coeur.analyse.Remarque
 import dz.estin.almany.licentaire.coeur.inventaire.Correction
 import dz.estin.almany.licentaire.coeur.inventaire.EtatRecherche
 import dz.estin.almany.licentaire.coeur.inventaire.Inventaire
@@ -61,10 +62,10 @@ class InventaireRepositoryTest {
         assertEquals(maintenant, inventaire.date)
         assertEquals(analyse.dependances, inventaire.lignes.map { it.dependance })
         assertEquals(
-            listOf("MIT", "Licence non renseignée", "MIT OR GPL-3.0-or-later"),
+            listOf("MIT", "NON_RENSEIGNEE", "MIT OR GPL-3.0-or-later"),
             inventaire.lignes.map { it.resumeLicence },
         )
-        assertEquals(1, inventaire.remarques.size)
+        assertEquals(listOf(Remarque.ModuleInterne("local")), inventaire.remarques)
         assertEquals(listOf(1, 2, 3), avancement)
     }
 

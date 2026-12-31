@@ -32,6 +32,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Shape
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
@@ -44,6 +45,8 @@ import androidx.compose.ui.unit.dp
 import dz.estin.almany.licentaire.R
 import dz.estin.almany.licentaire.coeur.inventaire.Ligne
 import dz.estin.almany.licentaire.coeur.modele.FamilleLicence
+import dz.estin.almany.licentaire.ui.textes.libelle
+import dz.estin.almany.licentaire.ui.textes.resumer
 import dz.estin.almany.licentaire.ui.theme.couleur
 import dz.estin.almany.licentaire.ui.theme.couleurVive
 import dz.estin.almany.licentaire.ui.theme.teinte
@@ -83,7 +86,7 @@ fun BoutonIcone(@DrawableRes icone: Int, description: String, surClic: () -> Uni
 fun EtiquetteFamille(famille: FamilleLicence, modifier: Modifier = Modifier) {
     Row(modifier, verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
         Pastille(famille)
-        Text(famille.libelle, style = MaterialTheme.typography.labelLarge, color = famille.couleur)
+        Text(stringResource(famille.libelle), style = MaterialTheme.typography.labelLarge, color = famille.couleur)
     }
 }
 
@@ -121,7 +124,7 @@ fun EtiquetteLicence(ligne: Ligne, modifier: Modifier = Modifier) {
     ) {
         if (manque) Icon(painterResource(R.drawable.ic_alerte), null, Modifier.size(16.dp), tint = encre)
         Text(
-            ligne.resumeLicence,
+            LocalResources.current.resumer(ligne),
             style = MaterialTheme.typography.labelLarge,
             color = encre,
             maxLines = 2,

@@ -1,5 +1,6 @@
 package dz.estin.almany.licentaire.coeur.analyse
 
+import dz.estin.almany.licentaire.coeur.analyse.ManifesteIllisible.Defaut
 import dz.estin.almany.licentaire.coeur.modele.Dependance
 import dz.estin.almany.licentaire.coeur.modele.Registre
 import dz.estin.almany.licentaire.coeur.modele.Usage
@@ -17,12 +18,12 @@ class AnalyseurPackageJson : AnalyseurManifeste {
 
     override fun analyser(contenu: String): ResultatAnalyse {
         val racine = lireObjet(contenu)
-        val remarques = mutableListOf<String>()
+        val remarques = mutableListOf<Remarque>()
         val dependances = SECTIONS.flatMap { (section, usage) ->
             (racine[section] as? JsonObject).orEmpty().mapNotNull { (nom, valeur) ->
                 val texte = (valeur as? JsonPrimitive)?.contentOrNull.orEmpty().trim()
                 if (PREFIXES_INTERNES.any(texte::startsWith)) {
-                    remarques += "$nom est un module interne du projet : il n'est pas compté."
+                    remarques += Remarque.ModuleInterne(nom)
                     null
                 } else {
                     creer(nom, texte, usage)
@@ -41,10 +42,9 @@ class AnalyseurPackageJson : AnalyseurManifeste {
         val element = try {
             Json.parseToJsonElement(contenu.removePrefix(MARQUE_UTF8))
         } catch (e: SerializationException) {
-            throw ManifesteIllisible("Ce fichier n'est pas un document JSON valide.", e)
+            throw ManifesteIllisible(Defaut.JSON_INVALIDE, e)
         }
-        return element as? JsonObject
-            ?: throw ManifesteIllisible("Un fichier package.json doit contenir un objet JSON.")
+        return element as? JsonObject ?: throw ManifesteIllisible(Defaut.OBJET_JSON_ATTENDU)
     }
 
     private fun creer(nom: String, texte: String, usage: Usage): Dependance {

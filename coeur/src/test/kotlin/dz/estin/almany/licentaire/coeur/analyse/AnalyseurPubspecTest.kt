@@ -1,5 +1,6 @@
 package dz.estin.almany.licentaire.coeur.analyse
 
+import dz.estin.almany.licentaire.coeur.analyse.ManifesteIllisible.Defaut
 import dz.estin.almany.licentaire.coeur.modele.Usage
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
@@ -46,7 +47,10 @@ class AnalyseurPubspecTest {
             """,
         )
         assertEquals(listOf("dio"), resultat.dependances.map { it.nom })
-        assertEquals(2, resultat.remarques.size)
+        assertEquals(
+            listOf(Remarque.FournieAvecSdk("flutter", sdk = "flutter"), Remarque.ModuleInterne("commun")),
+            resultat.remarques,
+        )
         assertNull(resultat.nomProjet)
     }
 
@@ -79,8 +83,15 @@ class AnalyseurPubspecTest {
 
     @Test
     fun `refuse un texte qui n'est pas un pubspec`() {
-        listOf("", "juste une phrase", "- a\n- b", "a: [1, 2", "a: b: c").forEach {
-            assertThrows(it, ManifesteIllisible::class.java) { AnalyseurPubspec().analyser(it) }
+        mapOf(
+            "" to Defaut.CHAMPS_YAML_ATTENDUS,
+            "juste une phrase" to Defaut.CHAMPS_YAML_ATTENDUS,
+            "- a\n- b" to Defaut.CHAMPS_YAML_ATTENDUS,
+            "a: [1, 2" to Defaut.YAML_INVALIDE,
+            "a: b: c" to Defaut.YAML_INVALIDE,
+        ).forEach { (contenu, defaut) ->
+            val erreur = assertThrows(contenu, ManifesteIllisible::class.java) { AnalyseurPubspec().analyser(contenu) }
+            assertEquals(contenu, defaut, erreur.defaut)
         }
     }
 

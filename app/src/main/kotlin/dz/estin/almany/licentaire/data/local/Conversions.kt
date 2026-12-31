@@ -1,5 +1,6 @@
 package dz.estin.almany.licentaire.data.local
 
+import dz.estin.almany.licentaire.coeur.analyse.Remarque
 import dz.estin.almany.licentaire.coeur.inventaire.Correction
 import dz.estin.almany.licentaire.coeur.inventaire.EtatRecherche
 import dz.estin.almany.licentaire.coeur.inventaire.Inventaire
@@ -20,7 +21,7 @@ fun InventaireAvecLignes.versModele() = Inventaire(
     nomFichier = inventaire.nomFichier,
     date = Instant.ofEpochMilli(inventaire.dateMs),
     lignes = lignes.sortedBy(LigneEntite::rang).map(LigneEntite::versModele),
-    remarques = inventaire.remarques,
+    remarques = inventaire.remarques.map(RemarqueEntite::versModele),
 )
 
 fun LigneEntite.versModele() = Ligne(
@@ -62,3 +63,8 @@ fun LicenceTrouvee.versEntite() = ReponseEntite(
     textes = textes.map { TexteEntite(it.nom, it.adresse) },
     versionConsultee = versionConsultee,
 )
+
+fun RemarqueEntite.versModele(): Remarque =
+    if (sdk == null) Remarque.ModuleInterne(nom) else Remarque.FournieAvecSdk(nom, sdk)
+
+fun Remarque.versEntite() = RemarqueEntite(nom, (this as? Remarque.FournieAvecSdk)?.sdk)

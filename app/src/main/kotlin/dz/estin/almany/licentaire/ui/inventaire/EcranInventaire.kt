@@ -50,6 +50,7 @@ import dz.estin.almany.licentaire.ui.composants.Pastille
 import dz.estin.almany.licentaire.ui.composants.Suite
 import dz.estin.almany.licentaire.ui.composants.enTexte
 import dz.estin.almany.licentaire.ui.composants.texteAVerifier
+import dz.estin.almany.licentaire.ui.textes.libelle
 import dz.estin.almany.licentaire.ui.theme.couleur
 import dz.estin.almany.licentaire.ui.theme.teinte
 import dz.estin.almany.licentaire.viewmodel.Filtre
@@ -160,7 +161,7 @@ private fun LigneLegende(famille: FamilleLicence, nombre: Int, choisie: Boolean,
         horizontalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         Pastille(famille)
-        Text(famille.libelle, Modifier.weight(1f), style = MaterialTheme.typography.bodyMedium)
+        Text(stringResource(famille.libelle), Modifier.weight(1f), style = MaterialTheme.typography.bodyMedium)
         Text("$nombre", style = MaterialTheme.typography.titleMedium)
     }
 }
@@ -231,7 +232,7 @@ private fun Filtres(etat: InventaireEtat.Pret, actions: ActionsInventaire) {
                 FilterChip(
                     selected = true,
                     onClick = { actions.choisirFamille(famille) },
-                    label = { Text(famille.libelle) },
+                    label = { Text(stringResource(famille.libelle)) },
                     leadingIcon = { Pastille(famille) },
                 )
             }
@@ -278,12 +279,13 @@ private fun Dependance(affichee: LigneAffichee, modifier: Modifier) {
         ) {
             EtiquetteLicence(ligne)
             Text(
-                ligne.famille.libelle,
+                stringResource(ligne.famille.libelle),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
         }
         // Sans licence, le point à vérifier dirait la même chose que la ligne du dessus.
-        affichee.points.firstOrNull { it.libelle != ligne.resumeLicence }?.let { LigneAlerte(it.libelle) }
+        affichee.points.firstOrNull { ligne.licence != null || it.libelle != ligne.recherche.etat.libelle }
+            ?.let { LigneAlerte(stringResource(it.libelle)) }
     }
 }

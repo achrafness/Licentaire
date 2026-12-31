@@ -12,6 +12,7 @@ import androidx.work.ListenableWorker.Result
 import androidx.work.testing.TestListenableWorkerBuilder
 import dz.estin.almany.licentaire.ApplicationDeTest
 import dz.estin.almany.licentaire.ConteneurDeTest
+import dz.estin.almany.licentaire.R
 import dz.estin.almany.licentaire.coeur.analyse.AnalyseurPackageJson
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
@@ -69,7 +70,8 @@ class VeilleWorkerTest {
     fun un_changement_de_licence_est_annonce_une_seule_fois() {
         conteneur.source.licences["react"] = "SSPL-1.0"
         verifier()
-        assertEquals(listOf("react : MIT → SSPL-1.0"), textesAffiches())
+        val attendu = conteneur.textes.ressources.getString(R.string.veille_changement, "react", "MIT", "SSPL-1.0")
+        assertEquals(listOf(attendu), textesAffiches())
 
         notifications.cancelAll()
         verifier()

@@ -10,6 +10,7 @@ import dz.estin.almany.licentaire.data.reglages.ReglagesRepository
 import dz.estin.almany.licentaire.data.remote.Reseau
 import dz.estin.almany.licentaire.repository.InventaireRepository
 import dz.estin.almany.licentaire.repository.LicenceRepository
+import dz.estin.almany.licentaire.ui.textes.Textes
 import dz.estin.almany.licentaire.veille.PlanificateurVeille
 import dz.estin.almany.licentaire.veille.PlanificateurWorkManager
 
@@ -25,6 +26,7 @@ interface Conteneur {
     val reglages: ReglagesRepository
     val documents: Documents
     val planificateur: PlanificateurVeille
+    val textes: Textes
 }
 
 class ConteneurAndroid(contexte: Context) : Conteneur {
@@ -39,6 +41,7 @@ class ConteneurAndroid(contexte: Context) : Conteneur {
     override val reglages by lazy { ReglagesRepository(contexte.stockageReglages) }
     override val documents by lazy { DocumentsAndroid(contexte.contentResolver) }
     override val planificateur by lazy { PlanificateurWorkManager(contexte) }
+    override val textes = Textes(contexte)
 }
 
 open class LicentaireApplication : Application() {

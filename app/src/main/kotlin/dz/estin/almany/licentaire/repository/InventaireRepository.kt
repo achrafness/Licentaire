@@ -1,5 +1,6 @@
 package dz.estin.almany.licentaire.repository
 
+import dz.estin.almany.licentaire.coeur.analyse.Remarque
 import dz.estin.almany.licentaire.coeur.analyse.ResultatAnalyse
 import dz.estin.almany.licentaire.coeur.inventaire.Changement
 import dz.estin.almany.licentaire.coeur.inventaire.Correction
@@ -49,7 +50,7 @@ class InventaireRepository(
             nomProjet = nomProjet,
             nomFichier = nomFichier,
             dateMs = horloge.millis(),
-            remarques = analyse.remarques,
+            remarques = analyse.remarques.map(Remarque::versEntite),
         )
         return dao.inserer(entete) { id -> lignes.mapIndexed { rang, ligne -> ligne.versEntite(id, rang) } }
     }
