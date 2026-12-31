@@ -1,16 +1,10 @@
-<!-- Trois bibliothèques empilées forment un L ; chaque couleur est une famille de licences. -->
+<!-- Le sceau ouvert : 48 sur 108, chaque bord sur un dp entier. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="108dp"
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
     <path
-        android:fillColor="#7FE3B8"
-        android:pathData="M35.2,27.4h6.2a4.7,4.7 0,0 1,4.7 4.7v6.2a4.7,4.7 0,0 1,-4.7 4.7h-6.2a4.7,4.7 0,0 1,-4.7 -4.7v-6.2a4.7,4.7 0,0 1,4.7 -4.7z" />
-    <path
-        android:fillColor="#F6C35C"
-        android:pathData="M35.2,46.2h6.2a4.7,4.7 0,0 1,4.7 4.7v6.2a4.7,4.7 0,0 1,-4.7 4.7h-6.2a4.7,4.7 0,0 1,-4.7 -4.7v-6.2a4.7,4.7 0,0 1,4.7 -4.7z" />
-    <path
-        android:fillColor="#FFFFFF"
-        android:pathData="M35.2,65h37.6a4.7,4.7 0,0 1,4.7 4.7v6.2a4.7,4.7 0,0 1,-4.7 4.7h-37.6a4.7,4.7 0,0 1,-4.7 -4.7v-6.2a4.7,4.7 0,0 1,4.7 -4.7z" />
+        android:fillColor="#06303A"
+        android:pathData="M77.664 58H50V38H42V66H74.785A24 24 0 1 1 77.664 58Z" />
 </vector>
