@@ -188,6 +188,8 @@
     <string name="decision_acceptee">Accepted</string>
     <string name="decision_a_discuter">To discuss</string>
     <string name="decision_refusee">Refused</string>
+    <string name="langue_titre">Language</string>
+    <string name="langue_systeme">System</string>
     <string name="theme_titre">Theme</string>
     <string name="theme_systeme">System</string>
     <string name="theme_clair">Light</string>

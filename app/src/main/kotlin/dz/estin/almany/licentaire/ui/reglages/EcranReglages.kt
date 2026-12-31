@@ -32,6 +32,7 @@ import dz.estin.almany.licentaire.R
 import dz.estin.almany.licentaire.coeur.inventaire.Decision
 import dz.estin.almany.licentaire.coeur.inventaire.Politique
 import dz.estin.almany.licentaire.coeur.modele.FamilleLicence
+import dz.estin.almany.licentaire.data.reglages.ChoixLangue
 import dz.estin.almany.licentaire.data.reglages.ChoixTheme
 import dz.estin.almany.licentaire.data.reglages.Reglages
 import dz.estin.almany.licentaire.ui.composants.BarreDuHaut
@@ -44,17 +45,19 @@ import dz.estin.almany.licentaire.ui.textes.libelle
 /** Actions possibles dans les réglages. */
 class ActionsReglages(
     val retour: () -> Unit,
+    val choisirLangue: (ChoixLangue) -> Unit,
     val choisirTheme: (ChoixTheme) -> Unit,
     val decider: (FamilleLicence, Decision) -> Unit,
     val activerVeille: (Boolean) -> Unit,
 )
 
 @Composable
-fun EcranReglages(reglages: Reglages, version: String, actions: ActionsReglages) {
+fun EcranReglages(reglages: Reglages, langue: ChoixLangue, version: String, actions: ActionsReglages) {
     Scaffold(topBar = { BarreDuHaut(stringResource(R.string.reglages), surRetour = actions.retour) }) { marges ->
         Column(
             Modifier.padding(marges).fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 16.dp),
         ) {
+            SectionLangue(langue, actions.choisirLangue)
             SectionPolitique(reglages.politique, actions.decider)
             SectionTheme(reglages.theme, actions.choisirTheme)
             SectionVeille(reglages.veilleActive, actions.activerVeille)
@@ -64,8 +67,14 @@ fun EcranReglages(reglages: Reglages, version: String, actions: ActionsReglages)
 }
 
 @Composable
+private fun SectionLangue(langue: ChoixLangue, choisir: (ChoixLangue) -> Unit) {
+    TitreDeSection(stringResource(R.string.langue_titre), espace = 8.dp)
+    Carte { ChoixUnique(ChoixLangue.entries, langue, ChoixLangue::libelle, choisir) }
+}
+
+@Composable
 private fun SectionPolitique(politique: Politique, decider: (FamilleLicence, Decision) -> Unit) {
-    TitreDeSection(stringResource(R.string.politique_titre), espace = 8.dp)
+    TitreDeSection(stringResource(R.string.politique_titre))
     Text(
         stringResource(R.string.politique_aide),
         style = MaterialTheme.typography.bodyMedium,
@@ -89,6 +98,13 @@ private fun SectionTheme(theme: ChoixTheme, choisir: (ChoixTheme) -> Unit) {
     TitreDeSection(stringResource(R.string.theme_titre))
     Carte { ChoixUnique(ChoixTheme.entries, theme, ChoixTheme::libelle, choisir) }
 }
+
+private val ChoixLangue.libelle: Int
+    get() = when (this) {
+        ChoixLangue.SYSTEME -> R.string.langue_systeme
+        ChoixLangue.FRANCAIS -> R.string.langue_francais
+        ChoixLangue.ANGLAIS -> R.string.langue_anglais
+    }
 
 private val ChoixTheme.libelle: Int
     get() = when (this) {

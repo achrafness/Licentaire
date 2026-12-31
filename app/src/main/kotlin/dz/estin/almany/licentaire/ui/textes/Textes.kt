@@ -2,6 +2,7 @@ package dz.estin.almany.licentaire.ui.textes
 
 import android.content.Context
 import android.content.res.Resources
+import androidx.core.content.ContextCompat
 import dz.estin.almany.licentaire.R
 import dz.estin.almany.licentaire.coeur.analyse.Remarque
 import dz.estin.almany.licentaire.coeur.inventaire.Ligne
@@ -9,9 +10,9 @@ import dz.estin.almany.licentaire.coeur.licence.ExpressionLicence
 import dz.estin.almany.licentaire.coeur.licence.Imprecision
 import dz.estin.almany.licentaire.coeur.modele.FamilleLicence
 
-/** Textes demandés hors des écrans. */
+/** Textes demandés hors des écrans, dans la langue choisie pour l'application. */
 class Textes(private val contexte: Context) {
-    val ressources: Resources get() = contexte.resources
+    val ressources: Resources get() = ContextCompat.getContextForLanguage(contexte).resources
 }
 
 /** Texte court d'une ligne : sa licence, ou la raison de son absence. */

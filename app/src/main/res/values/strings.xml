@@ -207,6 +207,11 @@
     <string name="decision_acceptee">Acceptée</string>
     <string name="decision_a_discuter">À discuter</string>
     <string name="decision_refusee">Refusée</string>
+    <string name="langue_titre">Langue</string>
+    <string name="langue_systeme">Système</string>
+    <!-- Chaque langue est écrite dans sa propre langue : on la retrouve même après une erreur. -->
+    <string name="langue_francais" translatable="false">Français</string>
+    <string name="langue_anglais" translatable="false">English</string>
     <string name="theme_titre">Thème</string>
     <string name="theme_systeme">Système</string>
     <string name="theme_clair">Clair</string>

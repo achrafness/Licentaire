@@ -3,6 +3,7 @@ package dz.estin.almany.licentaire.ui
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsOn
+import androidx.compose.ui.test.assertIsSelected
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.isToggleable
@@ -16,8 +17,10 @@ import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import dz.estin.almany.licentaire.ApplicationDeTest
 import dz.estin.almany.licentaire.MainActivity
+import dz.estin.almany.licentaire.data.reglages.ChoixLangue
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
+import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Before
@@ -35,10 +38,17 @@ class ParcoursTest {
 
     private val conteneur = ApplicationProvider.getApplicationContext<ApplicationDeTest>().conteneur
 
+    /** Les textes attendus sont en français, quelle que soit la langue du téléphone. */
     @Before
-    fun vider() = runBlocking {
+    fun preparer() = runBlocking {
         conteneur.inventaires.inventaires.first().forEach { conteneur.inventaires.supprimer(it.id) }
+        parler(ChoixLangue.FRANCAIS)
     }
+
+    @After
+    fun rendreLaLangue() = parler(ChoixLangue.SYSTEME)
+
+    private fun parler(langue: ChoixLangue) = ecran.runOnUiThread { langue.appliquer() }
 
     private fun attendre(texte: String) = ecran.waitUntilAtLeastOneExists(hasText(texte), ATTENTE)
 
@@ -93,6 +103,27 @@ class ParcoursTest {
         ecran.waitUntil(ATTENTE) { conteneur.planificateur.actif }
         assertTrue(runBlocking { conteneur.reglages.reglages.first() }.veilleActive)
         ecran.onNode(isToggleable()).assertIsOn()
+    }
+
+    @Test
+    fun la_langue_se_choisit_dans_les_reglages_et_change_tout_l_ecran() {
+        importerExemple()
+        ecran.onNodeWithContentDescription("Retour").performClick()
+        attendre("Nouvel inventaire")
+        ecran.onNodeWithContentDescription("Réglages").performClick()
+        attendre("Langue")
+        ecran.onNodeWithText("English").performScrollTo().performClick()
+        attendre("Settings")
+        ecran.onNodeWithText("English").performScrollTo().assertIsSelected()
+
+        ecran.onNodeWithContentDescription("Back").performClick()
+        // L'inventaire existait déjà : ses textes suivent aussi la nouvelle langue.
+        attendre("Your inventories")
+        ecran.onNodeWithText("10 dependencies in package.json").assertExists()
+        ecran.onNodeWithContentDescription("Settings").performClick()
+        attendre("Language")
+        ecran.onNodeWithText("Français").performScrollTo().performClick()
+        attendre("Réglages")
     }
 
     private companion object {

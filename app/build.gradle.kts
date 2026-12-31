@@ -55,6 +55,12 @@ android {
         targetCompatibility = JavaVersion.VERSION_17
     }
 
+    androidResources {
+        // La liste des langues est montrée dans les réglages du téléphone, depuis Android 13.
+        generateLocaleConfig = true
+        localeFilters += listOf("fr", "en")
+    }
+
     buildFeatures {
         compose = true
         buildConfig = true
@@ -71,6 +77,7 @@ dependencies {
     implementation(platform(libs.compose.bom))
     implementation(libs.compose.material3)
     implementation(libs.activity.compose)
+    implementation(libs.appcompat)
     implementation(libs.navigation.compose)
     implementation(libs.lifecycle.runtime.compose)
     implementation(libs.lifecycle.viewmodel.compose)

@@ -9,7 +9,9 @@ import androidx.compose.material3.SnackbarHostState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.platform.UriHandler
@@ -23,6 +25,7 @@ import androidx.navigation.toRoute
 import dz.estin.almany.licentaire.BuildConfig
 import dz.estin.almany.licentaire.R
 import dz.estin.almany.licentaire.coeur.export.ExportJson
+import dz.estin.almany.licentaire.data.reglages.ChoixLangue
 import dz.estin.almany.licentaire.ui.accueil.ActionsAccueil
 import dz.estin.almany.licentaire.ui.accueil.EcranAccueil
 import dz.estin.almany.licentaire.ui.comparaison.EcranComparaison
@@ -211,13 +214,19 @@ private fun NavGraphBuilder.reglages(navigateur: NavHostController, fabriques: F
     composable<Destination.Reglages> {
         val modele: ReglagesViewModel = viewModel(factory = fabriques.reglages)
         val reglages by modele.reglages.collectAsStateWithLifecycle()
+        var langue by remember { mutableStateOf(ChoixLangue.actuel()) }
         // La veille fonctionne même si l'utilisateur refuse : seules les notifications manquent alors.
         val demandeNotification = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) {}
         EcranReglages(
             reglages,
+            langue,
             BuildConfig.VERSION_NAME,
             ActionsReglages(
                 retour = { navigateur.popBackStack() },
+                choisirLangue = {
+                    langue = it
+                    it.appliquer()
+                },
                 choisirTheme = modele::choisirTheme,
                 decider = modele::decider,
                 activerVeille = { active ->

@@ -3,10 +3,10 @@ package dz.estin.almany.licentaire
 import android.content.Intent
 import android.graphics.Color
 import android.os.Bundle
-import androidx.activity.ComponentActivity
 import androidx.activity.SystemBarStyle
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.appcompat.app.AppCompatActivity
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -22,7 +22,7 @@ import dz.estin.almany.licentaire.ui.theme.estSombre
 import dz.estin.almany.licentaire.viewmodel.Fabriques
 
 /** Seule activité de l'application : les écrans sont des fonctions Compose. */
-class MainActivity : ComponentActivity() {
+class MainActivity : AppCompatActivity() {
 
     /** Inventaire demandé par une notification, ou `null`. */
     private var inventaireDemande by mutableStateOf<Long?>(null)
