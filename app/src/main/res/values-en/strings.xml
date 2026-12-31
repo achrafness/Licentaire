@@ -1,0 +1,213 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools" tools:locale="en">
+    <string name="langue_des_textes">en-GB</string>
+
+    <!-- Commun -->
+    <string name="retour">Back</string>
+    <string name="annuler">Cancel</string>
+    <string name="supprimer">Delete</string>
+    <string name="enregistrer">Save</string>
+    <string name="reglages">Settings</string>
+    <string name="comparer">Compare two inventories</string>
+    <string name="nouvel_inventaire">New inventory</string>
+    <string name="essayer_exemple">Try an example</string>
+    <string name="version_absente">not given</string>
+    <plurals name="anneau_dependances" tools:ignore="ImpliedQuantity">
+        <item quantity="one">dependency</item>
+        <item quantity="other">dependencies</item>
+    </plurals>
+
+    <!-- Accueil -->
+    <string name="accueil_vide_titre">Which licences does your project use?</string>
+    <string name="accueil_vide_texte">Choose a package.json or pubspec.yaml file. Licentaire looks up the licence of each library and points out the missing ones.</string>
+    <string name="accueil_votre_projet">your project</string>
+    <string name="accueil_inventaires">Your inventories</string>
+    <string name="bilan_a_verifier">to check</string>
+    <string name="bilan_total">%1$s, %2$s</string>
+    <plurals name="projets">
+        <item quantity="one">%d project</item>
+        <item quantity="other">%d projects</item>
+    </plurals>
+    <plurals name="bibliotheques">
+        <item quantity="one">%d library</item>
+        <item quantity="other">%d libraries</item>
+    </plurals>
+    <string name="rien_a_verifier">Nothing to check</string>
+    <plurals name="a_verifier">
+        <item quantity="one">%d to check</item>
+        <item quantity="other">%d to check</item>
+    </plurals>
+    <plurals name="dependances_du_fichier">
+        <item quantity="one">%1$d dependency in %2$s</item>
+        <item quantity="other">%1$d dependencies in %2$s</item>
+    </plurals>
+    <string name="supprimer_inventaire">Delete the inventory %s</string>
+    <string name="supprimer_titre">Delete this inventory?</string>
+    <string name="supprimer_texte">“%s” and its corrections will be erased from the phone. Your project’s file does not change.</string>
+
+    <!-- Import -->
+    <string name="import_consigne">Licentaire reads the direct dependencies of a JavaScript project (package.json) or a Dart and Flutter project (pubspec.yaml).</string>
+    <string name="import_fichier">Choose a file</string>
+    <string name="import_fichier_aide">package.json or pubspec.yaml</string>
+    <string name="import_dossier">Choose the project’s folder</string>
+    <string name="import_dossier_aide">Licentaire finds the right file in it</string>
+    <string name="import_exemple_aide">A small JavaScript project that comes with the app</string>
+    <string name="import_plusieurs">This folder holds several projects. Which one do you want to read?</string>
+    <string name="nom_projet">Project name</string>
+    <plurals name="dependances_lues">
+        <item quantity="one">%1$d direct dependency in %2$s</item>
+        <item quantity="other">%1$d direct dependencies in %2$s</item>
+    </plurals>
+    <string name="changer_fichier">Choose another file</string>
+    <string name="chercher_licences">Look up the licences</string>
+    <string name="recherche_titre">Looking up the licences</string>
+    <string name="recherche_progression" tools:ignore="PluralsCandidate">%1$d of %2$d</string>
+    <string name="erreur_format">This file is not supported. Choose a file named package.json or pubspec.yaml.</string>
+    <string name="erreur_taille">This file is larger than 1 MB. A dependency file is much smaller: check your choice.</string>
+    <string name="erreur_lecture">This file cannot be opened. Copy it to the phone’s storage, then try again.</string>
+    <string name="erreur_vide">This project declares no dependency published in a registry.</string>
+    <string name="erreur_dossier">There is no package.json or pubspec.yaml file in this folder.</string>
+    <string name="erreur_contenu">%s Correct the file, then choose it again.</string>
+    <string name="defaut_json_invalide">This file is not a valid JSON document.</string>
+    <string name="defaut_objet_json_attendu">A package.json file must contain a JSON object.</string>
+    <string name="defaut_yaml_invalide">This file is not a valid YAML document.</string>
+    <string name="defaut_champs_yaml_attendus">A pubspec.yaml file must contain a list of fields.</string>
+    <string name="remarque_module_interne">%s is an internal module of the project: it is not counted.</string>
+    <string name="remarque_sdk">%1$s comes with the %2$s SDK: it is not counted.</string>
+
+    <!-- Inventaire -->
+    <string name="inventaire_absent_titre">Inventory not found</string>
+    <string name="inventaire_absent_texte">It was deleted from this phone.</string>
+    <string name="export_debut_du_nom">inventory</string>
+    <string name="exporter_json">Export as JSON</string>
+    <string name="export_reussi">Inventory exported</string>
+    <string name="export_impossible">Nothing can be written there. Choose another folder.</string>
+    <string name="toujours_sans_reseau">Still no answer. Check your connection.</string>
+    <plurals name="sans_reponse">
+        <item quantity="one">%d library without an answer from the registry.</item>
+        <item quantity="other">%d libraries without an answer from the registry.</item>
+    </plurals>
+    <string name="relancer">Try again</string>
+    <string name="chercher">Search for a name or a licence</string>
+    <string name="effacer_recherche">Clear the search</string>
+    <string name="filtrer_famille">Filter by family</string>
+    <string name="aucun_resultat">No dependency matches.</string>
+    <string name="effacer_filtres">Clear the filters</string>
+
+    <!-- Familles de licences -->
+    <string name="famille_permissive">Permissive</string>
+    <string name="famille_permissive_explication">You can use, change and redistribute the library. Keep the licence text and the authors’ names.</string>
+    <string name="famille_copyleft_faible">Weak copyleft</string>
+    <string name="famille_copyleft_faible_explication">Your code stays yours. If you change the library itself, you must publish those changes under the same licence.</string>
+    <string name="famille_copyleft_fort">Strong copyleft</string>
+    <string name="famille_copyleft_fort_explication">If you distribute a program that contains this library, the whole program must be distributed under the same licence, with its source code.</string>
+    <string name="famille_copyleft_reseau">Network copyleft</string>
+    <string name="famille_copyleft_reseau_explication">Like strong copyleft, and the obligation also applies when the program is only used over a network.</string>
+    <string name="famille_non_libre">Non-free</string>
+    <string name="famille_non_libre_explication">The licence limits use or redistribution. Read its terms before you use the library.</string>
+    <string name="famille_inconnue">Unknown</string>
+    <string name="famille_inconnue_explication">No licence was recognised. Without a licence, copyright applies: nothing allows reuse. Look for the information on the project’s website.</string>
+    <string name="famille_et_nombre">%1$s: %2$d</string>
+
+    <string name="licence_sans_version">%s (version not specified)</string>
+    <string name="licence_sans_variante">%s (variant not specified)</string>
+    <string name="licence_domaine_public">Public domain</string>
+    <string name="licence_proprietaire">Proprietary licence</string>
+    <string name="licence_non_commerciale">Non-commercial use</string>
+
+    <!-- Points à vérifier -->
+    <string name="licence_declaree">Licence declared</string>
+    <string name="registre_injoignable">Registry unreachable</string>
+    <string name="licence_non_renseignee">No licence declared</string>
+    <string name="licence_non_renseignee_conseil">The registry gives no licence. Look for a LICENSE file in the project’s repository, or write to the author.</string>
+    <string name="absente_du_registre">Not in the registry</string>
+    <string name="absente_du_registre_conseil">Check the name of the library. It may have been removed, or it is private.</string>
+    <string name="hors_registre">Outside the registry</string>
+    <string name="hors_registre_conseil">It comes from a Git repository or a private server. Read the licence directly at the source.</string>
+    <string name="recherche_incomplete">Search incomplete</string>
+    <string name="recherche_incomplete_conseil">The registry did not answer. Search again with a connection.</string>
+    <string name="licence_non_reconnue">Licence not recognised</string>
+    <string name="licence_non_reconnue_conseil">A text is declared, but it is not a licence that the app knows. Read it before you decide.</string>
+    <string name="famille_refusee">Family refused</string>
+    <string name="famille_refusee_conseil">Your policy refuses this family of licences. Look for another library or change the policy.</string>
+    <string name="famille_a_discuter">Family to discuss</string>
+    <string name="famille_a_discuter_conseil">Your policy asks for a discussion before this family of licences is used.</string>
+    <string name="variante_non_precisee">Variant not specified</string>
+    <string name="variante_non_precisee_conseil">The family is known, but not the exact version of the licence. Read the project’s LICENSE file.</string>
+    <string name="version_non_indiquee">Version not given</string>
+    <string name="version_non_indiquee_conseil">The project accepts any version. Write a version: the licence can change from one to another.</string>
+
+    <!-- Détail -->
+    <string name="choix_le_plus_simple">Simplest choice: %s</string>
+    <string name="licences_ensemble">%1$s and %2$s</string>
+    <string name="toutes_a_respecter">All these licences apply at the same time: %s</string>
+    <string name="titre_a_verifier">To check</string>
+    <string name="titre_provenance">Where this comes from</string>
+    <string name="champ_registre">Registry</string>
+    <string name="champ_usage">Use in the project</string>
+    <string name="usage_execution">Runtime</string>
+    <string name="usage_developpement">Development</string>
+    <string name="champ_version_ecrite">Version written in the project</string>
+    <string name="champ_version_consultee">Version looked up</string>
+    <string name="version_derniere">the latest published</string>
+    <string name="champ_texte_declare">Declared text</string>
+    <string name="champ_certitude">Reliability</string>
+    <string name="texte_absent">none</string>
+    <string name="certitude_exacte">Declared identifier</string>
+    <string name="certitude_deduite">Identifier deduced from the text</string>
+    <string name="certitude_inconnue">Not recognised</string>
+    <string name="certitude_correction">Licence entered by you</string>
+    <string name="ouvrir_page">Open on %s</string>
+    <string name="titre_correction">Correct by hand</string>
+    <string name="correction_aide">Did you find the licence somewhere else? Write it here, with the place where you read it.</string>
+    <string name="correction_active">You entered this licence. It replaces the registry’s answer.</string>
+    <string name="correction_licence">Licence</string>
+    <string name="correction_note">Where did you read it?</string>
+    <string name="correction_retirer">Remove the correction</string>
+
+    <!-- Comparaison -->
+    <string name="comparaison_avant">Before</string>
+    <string name="comparaison_apres">After</string>
+    <string name="comparaison_choisir">Choose another inventory</string>
+    <string name="comparaison_devient">becomes</string>
+    <string name="comparaison_licences">Licences changed</string>
+    <string name="comparaison_ajoutees">Libraries added</string>
+    <string name="comparaison_retirees">Libraries removed</string>
+    <string name="comparaison_versions">Versions changed</string>
+    <string name="comparaison_identique">No difference between these two inventories.</string>
+    <plurals name="comparaison_sans_changement">
+        <item quantity="one">%d library unchanged</item>
+        <item quantity="other">%d libraries unchanged</item>
+    </plurals>
+    <string name="comparaison_pas_assez_titre">Two inventories are needed</string>
+    <string name="comparaison_pas_assez_texte">Import the same project a second time, after an update, to see what has changed.</string>
+
+    <!-- Réglages -->
+    <string name="politique_titre">Project policy</string>
+    <string name="politique_aide">Decide what your team accepts. Libraries that are refused or to discuss appear under “To check”.</string>
+    <string name="decision_acceptee">Accepted</string>
+    <string name="decision_a_discuter">To discuss</string>
+    <string name="decision_refusee">Refused</string>
+    <string name="theme_titre">Theme</string>
+    <string name="theme_systeme">System</string>
+    <string name="theme_clair">Light</string>
+    <string name="theme_sombre">Dark</string>
+    <string name="veille_section">Weekly check</string>
+    <string name="veille_aide">Once a week, look up the licences of the latest inventory again and tell you if one of them has changed. Your project is never modified.</string>
+    <string name="veille_canal">Licence changes</string>
+    <string name="veille_changement">%1$s: %2$s → %3$s</string>
+    <plurals name="veille_titre">
+        <item quantity="one">%d licence has changed</item>
+        <item quantity="other">%d licences have changed</item>
+    </plurals>
+    <string name="a_propos">About</string>
+    <string name="a_propos_texte">Licentaire %s, a mini-project by team Al-many, ESTIN 2026–2027. The licences come from the public npm and pub.dev registries. The app gives information and does not replace legal advice.</string>
+    <string name="a_propos_bibliotheques">Libraries used by Licentaire</string>
+    <string-array name="bibliotheques">
+        <item>Kotlin, kotlinx.coroutines and kotlinx.serialization (JetBrains): Apache-2.0</item>
+        <item>AndroidX, Jetpack Compose, Material 3, Room, DataStore, WorkManager (Google): Apache-2.0</item>
+        <item>Retrofit and OkHttp (Square): Apache-2.0</item>
+        <item>SnakeYAML Engine: Apache-2.0</item>
+        <item>Bricolage Grotesque and Figtree fonts: OFL-1.1</item>
+    </string-array>
+</resources>

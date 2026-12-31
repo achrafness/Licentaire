@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools" tools:locale="fr">
     <string name="app_nom" translatable="false">Licentaire</string>
+    <!-- Langue des textes de ce fichier : les dates sont écrites dans la même. -->
+    <string name="langue_des_textes">fr</string>
 
     <!-- Commun -->
     <string name="retour">Retour</string>
