@@ -24,8 +24,6 @@
     <!-- Accueil -->
     <string name="accueil_vide_titre">Quelles licences utilise votre projet ?</string>
     <string name="accueil_vide_texte">Choisissez un fichier package.json ou pubspec.yaml. Licentaire cherche la licence de chaque bibliothèque et signale celles qui manquent.</string>
-    <!-- Écrit dans un dessin de 236 dp de large. -->
-    <string name="accueil_votre_projet">votre projet</string>
     <string name="accueil_inventaires">Vos inventaires</string>
     <!-- Le nombre est écrit devant, en plus grand. -->
     <string name="bilan_a_verifier">à vérifier</string>
@@ -233,6 +231,6 @@
         <item>AndroidX, Jetpack Compose, Material 3, Room, DataStore, WorkManager (Google) : Apache-2.0</item>
         <item>Retrofit et OkHttp (Square) : Apache-2.0</item>
         <item>SnakeYAML Engine : Apache-2.0</item>
-        <item>Polices Bricolage Grotesque et Figtree : OFL-1.1</item>
+        <item>Police Figtree : OFL-1.1</item>
     </string-array>
 </resources>

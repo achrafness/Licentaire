@@ -31,7 +31,6 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.pluralStringResource
@@ -54,7 +53,6 @@ import dz.estin.almany.licentaire.ui.composants.Suite
 import dz.estin.almany.licentaire.ui.composants.TitreDeSection
 import dz.estin.almany.licentaire.ui.textes.ecrire
 import dz.estin.almany.licentaire.ui.textes.libelle
-import dz.estin.almany.licentaire.ui.theme.CouleursLogo
 import dz.estin.almany.licentaire.viewmodel.ErreurImport
 import dz.estin.almany.licentaire.viewmodel.ImportEtat
 
@@ -88,7 +86,6 @@ fun EcranImport(etat: ImportEtat, actions: ActionsImport) {
 
 @Composable
 private fun ChoixSource(erreur: ErreurImport?, actions: ActionsImport, modifier: Modifier) {
-    val vives = CouleursLogo.SurSombre
     Column(
         modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 16.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
@@ -101,17 +98,16 @@ private fun ChoixSource(erreur: ErreurImport?, actions: ActionsImport, modifier:
         )
         if (erreur != null) CarteErreur(erreur)
         CarteChoix(
-            R.drawable.ic_fichier, vives.haut, stringResource(R.string.import_fichier),
+            R.drawable.ic_fichier, stringResource(R.string.import_fichier),
             stringResource(R.string.import_fichier_aide), actions.choisirFichier,
         )
         CarteChoix(
-            R.drawable.ic_dossier, vives.milieu, stringResource(R.string.import_dossier),
+            R.drawable.ic_dossier, stringResource(R.string.import_dossier),
             stringResource(R.string.import_dossier_aide), actions.choisirDossier,
         )
         CarteChoix(
-            R.drawable.ic_exemple, MaterialTheme.colorScheme.primaryContainer, stringResource(R.string.essayer_exemple),
+            R.drawable.ic_exemple, stringResource(R.string.essayer_exemple),
             stringResource(R.string.import_exemple_aide), actions.essayerExemple,
-            encre = MaterialTheme.colorScheme.onPrimaryContainer,
         )
     }
 }
@@ -119,11 +115,9 @@ private fun ChoixSource(erreur: ErreurImport?, actions: ActionsImport, modifier:
 @Composable
 private fun CarteChoix(
     @DrawableRes icone: Int,
-    fond: Color,
     titre: String,
     aide: String,
     surClic: () -> Unit,
-    encre: Color = CouleursLogo.SurClair.projet,
 ) {
     Card(
         onClick = surClic,
@@ -136,8 +130,16 @@ private fun CarteChoix(
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(16.dp),
         ) {
-            Box(Modifier.size(56.dp).background(fond, MaterialTheme.shapes.medium), Alignment.Center) {
-                Icon(painterResource(icone), contentDescription = null, tint = encre)
+            Box(
+                Modifier.size(56.dp)
+                    .background(MaterialTheme.colorScheme.primaryContainer, MaterialTheme.shapes.medium),
+                Alignment.Center,
+            ) {
+                Icon(
+                    painterResource(icone),
+                    contentDescription = null,
+                    tint = MaterialTheme.colorScheme.onPrimaryContainer,
+                )
             }
             Column(Modifier.weight(1f)) {
                 Text(titre, style = MaterialTheme.typography.titleMedium)
@@ -261,7 +263,7 @@ private fun RowScope.Dependance(dependance: Dependance) {
     )
 }
 
-/** Le logo se construit bloc par bloc : il montre l'avancement, comme la barre et le nombre en dessous. */
+/** Le sceau s'ouvre peu à peu : il montre l'avancement, comme la barre et le nombre en dessous. */
 @Composable
 private fun RechercheEnCours(etat: ImportEtat.Recherche, actions: ActionsImport, modifier: Modifier) {
     val avancement = etat.traitees.toFloat() / etat.total.coerceAtLeast(1)

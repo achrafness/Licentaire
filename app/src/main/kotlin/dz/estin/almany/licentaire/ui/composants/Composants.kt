@@ -101,7 +101,7 @@ fun BoutonPrincipal(texte: String, surClic: () -> Unit, modifier: Modifier = Mod
     ) { Text(texte, style = MaterialTheme.typography.titleMedium) }
 }
 
-/** Petit bloc de couleur, comme ceux du logo. */
+/** Petit carré arrondi à la couleur de la famille. */
 @Composable
 fun Pastille(famille: FamilleLicence, modifier: Modifier = Modifier) {
     Box(modifier.size(12.dp).clip(FormePastille).background(famille.couleurVive))
@@ -148,7 +148,7 @@ fun LigneAlerte(texte: String, modifier: Modifier = Modifier) {
 }
 
 /**
- * Forme d'une ligne dans une liste. Les lignes sont des blocs empilés, comme dans le logo :
+ * Forme d'une ligne dans une liste. Les lignes sont des blocs empilés :
  * seuls les coins extérieurs de la liste sont bien arrondis.
  */
 fun formeDeLigne(rang: Int, total: Int): Shape {

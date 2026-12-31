@@ -6,28 +6,32 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.compositeOver
 import dz.estin.almany.licentaire.coeur.modele.FamilleLicence
 
+/** Les deux couleurs de la marque : l'encre du sceau et le lilas, qu'aucune famille de licences n'utilise. */
+internal val Encre = Color(0xFF06303A)
+internal val Lilas = Color(0xFFC9BBFF)
+
 internal val CouleursClaires = lightColorScheme(
-    primary = Color(0xFF0B4F5C),
+    primary = Color(0xFF06303A),
     onPrimary = Color(0xFFFFFFFF),
-    primaryContainer = Color(0xFFCFE9EA),
+    primaryContainer = Color(0xFFDAD0FF),
     onPrimaryContainer = Color(0xFF06303A),
-    secondary = Color(0xFF3F6268),
+    secondary = Color(0xFF3F5F67),
     onSecondary = Color(0xFFFFFFFF),
-    secondaryContainer = Color(0xFFDCEBEA),
-    onSecondaryContainer = Color(0xFF14302F),
-    background = Color(0xFFF2F6F5),
-    onBackground = Color(0xFF10201F),
-    surface = Color(0xFFF2F6F5),
-    onSurface = Color(0xFF10201F),
-    surfaceVariant = Color(0xFFE0E9E8),
-    onSurfaceVariant = Color(0xFF435655),
+    secondaryContainer = Color(0xFFE8E2FF),
+    onSecondaryContainer = Color(0xFF06303A),
+    background = Color(0xFFF4F5FA),
+    onBackground = Color(0xFF0B2128),
+    surface = Color(0xFFF4F5FA),
+    onSurface = Color(0xFF0B2128),
+    surfaceVariant = Color(0xFFE3E6ED),
+    onSurfaceVariant = Color(0xFF46595F),
     surfaceContainerLowest = Color(0xFFFFFFFF),
     surfaceContainerLow = Color(0xFFFFFFFF),
-    surfaceContainer = Color(0xFFEAF0EF),
-    surfaceContainerHigh = Color(0xFFE4ECEA),
-    surfaceContainerHighest = Color(0xFFDCE6E4),
-    outline = Color(0xFF758886),
-    outlineVariant = Color(0xFFCBD7D5),
+    surfaceContainer = Color(0xFFECEEF4),
+    surfaceContainerHigh = Color(0xFFE6E8F0),
+    surfaceContainerHighest = Color(0xFFDFE2EB),
+    outline = Color(0xFF74868C),
+    outlineVariant = Color(0xFFCBD2D9),
     error = Color(0xFFB3321E),
     onError = Color(0xFFFFFFFF),
     errorContainer = Color(0xFFFFE3DC),
@@ -35,40 +39,32 @@ internal val CouleursClaires = lightColorScheme(
 )
 
 internal val CouleursSombres = darkColorScheme(
-    primary = Color(0xFF7FD6D3),
-    onPrimary = Color(0xFF00363B),
-    primaryContainer = Color(0xFF0F4854),
-    onPrimaryContainer = Color(0xFFD6F1F0),
-    secondary = Color(0xFFAFCBC9),
-    onSecondary = Color(0xFF17312F),
-    secondaryContainer = Color(0xFF243B3D),
-    onSecondaryContainer = Color(0xFFD3E8E6),
-    background = Color(0xFF0B1416),
-    onBackground = Color(0xFFDEE8E7),
-    surface = Color(0xFF0B1416),
-    onSurface = Color(0xFFDEE8E7),
-    surfaceVariant = Color(0xFF253437),
-    onSurfaceVariant = Color(0xFFB0C0BF),
-    surfaceContainerLowest = Color(0xFF070E10),
-    surfaceContainerLow = Color(0xFF132124),
-    surfaceContainer = Color(0xFF17272A),
-    surfaceContainerHigh = Color(0xFF1F3134),
-    surfaceContainerHighest = Color(0xFF293C3F),
-    outline = Color(0xFF839694),
-    outlineVariant = Color(0xFF2F4245),
+    primary = Color(0xFFC9BBFF),
+    onPrimary = Color(0xFF06303A),
+    primaryContainer = Color(0xFF0F4552),
+    onPrimaryContainer = Color(0xFFE8E2FF),
+    secondary = Color(0xFFB3C7CC),
+    onSecondary = Color(0xFF0A2A32),
+    secondaryContainer = Color(0xFF363F66),
+    onSecondaryContainer = Color(0xFFE8E2FF),
+    background = Color(0xFF04191F),
+    onBackground = Color(0xFFDCE7EA),
+    surface = Color(0xFF04191F),
+    onSurface = Color(0xFFDCE7EA),
+    surfaceVariant = Color(0xFF213A41),
+    onSurfaceVariant = Color(0xFFAFC1C6),
+    surfaceContainerLowest = Color(0xFF021216),
+    surfaceContainerLow = Color(0xFF0A252C),
+    surfaceContainer = Color(0xFF0E2B33),
+    surfaceContainerHigh = Color(0xFF15343C),
+    surfaceContainerHighest = Color(0xFF1D3E47),
+    outline = Color(0xFF7F959B),
+    outlineVariant = Color(0xFF274048),
     error = Color(0xFFFFB4A3),
     onError = Color(0xFF5C1808),
     errorContainer = Color(0xFF54241A),
     onErrorContainer = Color(0xFFFFDAD1),
 )
-
-/** Couleurs du logo : le projet en bas, puis deux bibliothèques. Elles changent avec le fond, pas avec l'écran. */
-internal class CouleursLogo(val projet: Color, val milieu: Color, val haut: Color) {
-    companion object {
-        val SurClair = CouleursLogo(projet = Color(0xFF0B4F5C), milieu = Color(0xFFF0A92E), haut = Color(0xFF1F9D6B))
-        val SurSombre = CouleursLogo(projet = Color(0xFFEEF4F3), milieu = Color(0xFFF6C35C), haut = Color(0xFF7FE3B8))
-    }
-}
 
 /**
  * Couleur d'une famille pour les textes. Chaque ton garde un contraste d'au moins 4,5 avec le fond de son thème,
@@ -76,7 +72,7 @@ internal class CouleursLogo(val projet: Color, val milieu: Color, val haut: Colo
  */
 internal fun FamilleLicence.couleur(sombre: Boolean): Color = when (this) {
     FamilleLicence.PERMISSIVE -> if (sombre) Color(0xFF7FD1AC) else Color(0xFF13704A)
-    FamilleLicence.COPYLEFT_FAIBLE -> if (sombre) Color(0xFF8FBDF0) else Color(0xFF1F5AA3)
+    FamilleLicence.COPYLEFT_FAIBLE -> if (sombre) Color(0xFF74C6F4) else Color(0xFF1F5AA3)
     FamilleLicence.COPYLEFT_FORT -> if (sombre) Color(0xFFF0C36A) else Color(0xFF805200)
     FamilleLicence.COPYLEFT_RESEAU -> if (sombre) Color(0xFFFDA77A) else Color(0xFFA83E07)
     FamilleLicence.NON_LIBRE -> if (sombre) Color(0xFFF29AA5) else Color(0xFFA8183A)

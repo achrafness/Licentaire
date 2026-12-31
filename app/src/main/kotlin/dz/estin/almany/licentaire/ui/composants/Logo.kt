@@ -10,57 +10,61 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.graphics.PathOperation
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import dz.estin.almany.licentaire.R
-import dz.estin.almany.licentaire.ui.theme.CouleursLogo
-import dz.estin.almany.licentaire.ui.theme.couleursLogo
 
-// Mêmes proportions que l'icône : un bloc fait 20, l'écart 4 et le bloc du bas 60, sur une hauteur de 68.
-private const val HAUTEUR = 68f
-private const val LARGEUR = 60f
-private const val BLOC = 20f
-private const val PAS = 24f
-private const val ARRONDI = 6f
-private const val NOMBRE_DE_BLOCS = 3
+// Le sceau tient dans une grille de 12 sur 12. Le passage en forme de L est large de 2.
+private const val GRILLE = 12f
+private const val GAUCHE = 3f
+private const val LARGEUR = 2f
+private const val HAUT = 2f
+private const val BAS = 9f
+private const val LONGUEUR = 7f
+
+/** Le sceau dans un carré de côté [cote]. À 0 il est fermé ; à 1 le L est ouvert et sort par la droite. */
+internal fun cheminDuSceau(cote: Float, avancement: Float = 1f): Path {
+    val u = cote / GRILLE
+    val parcours = avancement.coerceIn(0f, 1f) * 2 * LONGUEUR
+    val descente = parcours.coerceAtMost(LONGUEUR)
+    val sortie = parcours - descente
+    val disque = Path().apply { addOval(Rect(Offset.Zero, Size(cote, cote))) }
+    val passage = Path().apply {
+        addRect(Rect(GAUCHE * u, HAUT * u, (GAUCHE + LARGEUR) * u, (HAUT + descente) * u))
+        if (sortie > 0f) {
+            val debut = GAUCHE + LARGEUR
+            addRect(Rect(GAUCHE * u, (BAS - LARGEUR) * u, (debut + sortie) * u, BAS * u))
+        }
+    }
+    return Path.combine(PathOperation.Difference, disque, passage)
+}
 
 /**
- * Le logo : deux bibliothèques posées sur un projet, qui forment un L.
+ * Le logo : un sceau ouvert. Le L, coupé dans le disque, sort par la droite.
  *
- * @param avancement de 0 à 1. Les blocs s'allument l'un après l'autre, du bas vers le haut : le logo sert aussi
- * d'indicateur pendant la recherche des licences.
+ * @param avancement de 0 à 1. Le sceau s'ouvre peu à peu : le logo sert aussi d'indicateur pendant la recherche
+ * des licences.
  */
 @Composable
 internal fun Logo(
     modifier: Modifier = Modifier,
-    couleurs: CouleursLogo = couleursLogo,
+    couleur: Color = MaterialTheme.colorScheme.primary,
     avancement: Float = 1f,
 ) {
-    val blocs = listOf(couleurs.projet to LARGEUR, couleurs.milieu to BLOC, couleurs.haut to BLOC)
-    Canvas(modifier.aspectRatio(LARGEUR / HAUTEUR)) {
-        val unite = size.height / HAUTEUR
-        blocs.forEachIndexed { rang, (couleur, largeur) ->
-            val allume = (avancement * NOMBRE_DE_BLOCS - rang).coerceIn(ETEINT, 1f)
-            drawRoundRect(
-                color = couleur.copy(alpha = allume),
-                topLeft = Offset(0f, (NOMBRE_DE_BLOCS - 1 - rang) * PAS * unite),
-                size = Size(largeur * unite, BLOC * unite),
-                cornerRadius = CornerRadius(ARRONDI * unite),
-            )
-        }
-    }
+    Canvas(modifier.aspectRatio(1f)) { drawPath(cheminDuSceau(size.minDimension, avancement), couleur) }
 }
-
-private const val ETEINT = 0.18f
 
 /** Le logo et le nom de l'application. */
 @Composable
 fun NomEtLogo(modifier: Modifier = Modifier) {
-    Row(modifier, verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-        Logo(Modifier.height(28.dp))
+    Row(modifier, verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+        Logo(Modifier.height(32.dp))
         Text(stringResource(R.string.app_nom), style = MaterialTheme.typography.headlineSmall)
     }
 }

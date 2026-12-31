@@ -26,18 +26,16 @@ import dz.estin.almany.licentaire.data.reglages.ChoixTheme
 
 private val LocalThemeSombre = staticCompositionLocalOf { false }
 
-/** Titres : une police de caractère, serrée. */
-private val Titres = FontFamily(Font(R.font.bricolage_grotesque_gras, FontWeight.Bold))
-
-/** Tout le reste : une police simple, lisible en petit. */
+/** Une seule police : Figtree, très grasse et serrée pour les titres, comme le nom à côté du sceau. */
 private val Texte = FontFamily(
     Font(R.font.figtree_normal, FontWeight.Normal),
     Font(R.font.figtree_demi_gras, FontWeight.SemiBold),
     Font(R.font.figtree_gras, FontWeight.Bold),
+    Font(R.font.figtree_extra_gras, FontWeight.ExtraBold),
 )
 
 private val Typographie = Typography().run {
-    fun TextStyle.titre() = copy(fontFamily = Titres, fontWeight = FontWeight.Bold, letterSpacing = (-0.02).em)
+    fun TextStyle.titre() = copy(fontFamily = Texte, fontWeight = FontWeight.ExtraBold, letterSpacing = (-0.02).em)
     fun TextStyle.fort() = copy(fontFamily = Texte, fontWeight = FontWeight.SemiBold, letterSpacing = 0.em)
     fun TextStyle.simple() = copy(fontFamily = Texte, letterSpacing = 0.em)
     copy(
@@ -89,8 +87,8 @@ fun ThemeLicentaire(sombre: Boolean = isSystemInDarkTheme(), contenu: @Composabl
 }
 
 /**
- * Panneau bleu pétrole, presque le même dans les deux thèmes. Son contenu prend les couleurs claires du thème sombre :
- * les familles et les textes restent lisibles sur ce fond.
+ * Panneau à la couleur de l'encre, presque le même dans les deux thèmes. Son contenu prend les couleurs claires
+ * du thème sombre : les familles et les textes restent lisibles sur ce fond.
  */
 @Composable
 fun Panneau(modifier: Modifier = Modifier, forme: Shape = MaterialTheme.shapes.large, contenu: @Composable () -> Unit) {
@@ -116,8 +114,3 @@ val FamilleLicence.couleur: Color
 val FamilleLicence.teinte: Color
     @Composable @ReadOnlyComposable
     get() = teinte(LocalThemeSombre.current)
-
-/** Couleurs du logo sur le fond de l'écran. */
-internal val couleursLogo: CouleursLogo
-    @Composable @ReadOnlyComposable
-    get() = if (LocalThemeSombre.current) CouleursLogo.SurSombre else CouleursLogo.SurClair
