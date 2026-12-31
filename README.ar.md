@@ -68,7 +68,7 @@
 
 يلزم هاتف بنظام Android 8.0 أو أحدث.
 
-1. انسخ ملف `Licentaire.apk` المسلَّم مع المشروع إلى الهاتف.
+1. نزّل ملف [`Licentaire.apk`](https://github.com/achrafness/Licentaire/releases/latest/download/Licentaire.apk) وانسخه إلى الهاتف.
 2. افتحه واقبل التثبيت من هذا المصدر.
 3. اضغط على « Essayer avec un exemple » (جرّب مثالًا)، أو اختر ملفًا من مجلد `exemples`.
 

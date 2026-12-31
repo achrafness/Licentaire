@@ -62,7 +62,7 @@ L'application ne fait pas d'analyse de l'arbre transitif, pas d'audit de sécuri
 
 Il faut un téléphone avec Android 8.0 ou une version plus récente.
 
-1. Copier le fichier `Licentaire.apk`, remis avec le projet, sur le téléphone. On peut aussi le [construire](#construire).
+1. Télécharger [`Licentaire.apk`](https://github.com/achrafness/Licentaire/releases/latest/download/Licentaire.apk) et le copier sur le téléphone. On peut aussi le [construire](#construire).
 2. L'ouvrir et accepter l'installation depuis cette source.
 3. Toucher « Essayer avec un exemple », ou choisir un des fichiers du dossier `exemples`.
 

@@ -1,0 +1,33 @@
+﻿Texte;Fond;Contraste
+clair : onSurface #0B2128;background #F4F5FA;15,3
+clair : onSurfaceVariant #46595F;background #F4F5FA;6,8
+clair : onSurface #0B2128;surfaceContainerLow #FFFFFF;16,6
+clair : onSurfaceVariant #46595F;surfaceContainerLow #FFFFFF;7,4
+clair : primary #06303A;background #F4F5FA;12,9
+clair : onPrimary #FFFFFF;primary #06303A;14,1
+clair : onPrimaryContainer #06303A;primaryContainer #DAD0FF;9,7
+clair : onSecondaryContainer #06303A;secondaryContainer #E8E2FF;11,2
+clair : error #B3321E;background #F4F5FA;5,7
+clair : onErrorContainer #651A0B;errorContainer #FFE3DC;10,1
+clair : Permissive #13704A;background #F4F5FA;5,6
+clair : Copyleft faible #1F5AA3;background #F4F5FA;6,3
+clair : Copyleft fort #805200;background #F4F5FA;6,2
+clair : Copyleft réseau #A83E07;background #F4F5FA;5,7
+clair : Non libre #A8183A;background #F4F5FA;6,8
+clair : Inconnue #55626A;background #F4F5FA;5,8
+sombre : onSurface #DCE7EA;background #04191F;14,3
+sombre : onSurfaceVariant #AFC1C6;background #04191F;9,7
+sombre : onSurface #DCE7EA;surfaceContainerLow #0A252C;12,7
+sombre : onSurfaceVariant #AFC1C6;surfaceContainerLow #0A252C;8,6
+sombre : primary #C9BBFF;background #04191F;10,3
+sombre : onPrimary #06303A;primary #C9BBFF;8,1
+sombre : onPrimaryContainer #E8E2FF;primaryContainer #0F4552;8,4
+sombre : onSecondaryContainer #E8E2FF;secondaryContainer #363F66;8,1
+sombre : error #FFB4A3;background #04191F;10,6
+sombre : onErrorContainer #FFDAD1;errorContainer #54241A;9,9
+sombre : Permissive #7FD1AC;background #04191F;10,0
+sombre : Copyleft faible #74C6F4;background #04191F;9,6
+sombre : Copyleft fort #F0C36A;background #04191F;10,9
+sombre : Copyleft réseau #FDA77A;background #04191F;9,4
+sombre : Non libre #F29AA5;background #04191F;8,5
+sombre : Inconnue #B4BEC6;background #04191F;9,6

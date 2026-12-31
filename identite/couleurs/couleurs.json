@@ -1,0 +1,98 @@
+{
+  "marque": {
+    "encre": "#06303A",
+    "lilas": "#C9BBFF",
+    "lilas-pale": "#E8E2FF",
+    "papier": "#F4F5FA",
+    "blanc": "#FFFFFF",
+    "petrole": "#0F4552",
+    "nuit": "#04191F",
+    "brume": "#46595F"
+  },
+  "theme_clair": {
+    "primary": "#06303A",
+    "onPrimary": "#FFFFFF",
+    "primaryContainer": "#DAD0FF",
+    "onPrimaryContainer": "#06303A",
+    "secondary": "#3F5F67",
+    "onSecondary": "#FFFFFF",
+    "secondaryContainer": "#E8E2FF",
+    "onSecondaryContainer": "#06303A",
+    "background": "#F4F5FA",
+    "onBackground": "#0B2128",
+    "surface": "#F4F5FA",
+    "onSurface": "#0B2128",
+    "surfaceVariant": "#E3E6ED",
+    "onSurfaceVariant": "#46595F",
+    "surfaceContainerLowest": "#FFFFFF",
+    "surfaceContainerLow": "#FFFFFF",
+    "surfaceContainer": "#ECEEF4",
+    "surfaceContainerHigh": "#E6E8F0",
+    "surfaceContainerHighest": "#DFE2EB",
+    "outline": "#74868C",
+    "outlineVariant": "#CBD2D9",
+    "error": "#B3321E",
+    "onError": "#FFFFFF",
+    "errorContainer": "#FFE3DC",
+    "onErrorContainer": "#651A0B"
+  },
+  "theme_sombre": {
+    "primary": "#C9BBFF",
+    "onPrimary": "#06303A",
+    "primaryContainer": "#0F4552",
+    "onPrimaryContainer": "#E8E2FF",
+    "secondary": "#B3C7CC",
+    "onSecondary": "#0A2A32",
+    "secondaryContainer": "#363F66",
+    "onSecondaryContainer": "#E8E2FF",
+    "background": "#04191F",
+    "onBackground": "#DCE7EA",
+    "surface": "#04191F",
+    "onSurface": "#DCE7EA",
+    "surfaceVariant": "#213A41",
+    "onSurfaceVariant": "#AFC1C6",
+    "surfaceContainerLowest": "#021216",
+    "surfaceContainerLow": "#0A252C",
+    "surfaceContainer": "#0E2B33",
+    "surfaceContainerHigh": "#15343C",
+    "surfaceContainerHighest": "#1D3E47",
+    "outline": "#7F959B",
+    "outlineVariant": "#274048",
+    "error": "#FFB4A3",
+    "onError": "#5C1808",
+    "errorContainer": "#54241A",
+    "onErrorContainer": "#FFDAD1"
+  },
+  "familles": {
+    "Permissive": {
+      "texte_clair": "#13704A",
+      "vive_clair": "#1C9A68",
+      "sombre": "#7FD1AC"
+    },
+    "Copyleft faible": {
+      "texte_clair": "#1F5AA3",
+      "vive_clair": "#2F7DD1",
+      "sombre": "#74C6F4"
+    },
+    "Copyleft fort": {
+      "texte_clair": "#805200",
+      "vive_clair": "#BD7F06",
+      "sombre": "#F0C36A"
+    },
+    "Copyleft réseau": {
+      "texte_clair": "#A83E07",
+      "vive_clair": "#DD5F1E",
+      "sombre": "#FDA77A"
+    },
+    "Non libre": {
+      "texte_clair": "#A8183A",
+      "vive_clair": "#D23457",
+      "sombre": "#F29AA5"
+    },
+    "Inconnue": {
+      "texte_clair": "#55626A",
+      "vive_clair": "#75858D",
+      "sombre": "#B4BEC6"
+    }
+  }
+}

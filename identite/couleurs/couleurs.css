@@ -1,0 +1,40 @@
+:root {
+  --encre: #06303A;
+  --lilas: #C9BBFF;
+  --lilas-pale: #E8E2FF;
+  --papier: #F4F5FA;
+  --blanc: #FFFFFF;
+  --petrole: #0F4552;
+  --nuit: #04191F;
+  --brume: #46595F;
+
+  --famille-permissive: #13704A;
+  --famille-permissive-vive: #1C9A68;
+  --famille-copyleft-faible: #1F5AA3;
+  --famille-copyleft-faible-vive: #2F7DD1;
+  --famille-copyleft-fort: #805200;
+  --famille-copyleft-fort-vive: #BD7F06;
+  --famille-copyleft-reseau: #A83E07;
+  --famille-copyleft-reseau-vive: #DD5F1E;
+  --famille-non-libre: #A8183A;
+  --famille-non-libre-vive: #D23457;
+  --famille-inconnue: #55626A;
+  --famille-inconnue-vive: #75858D;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --famille-permissive: #7FD1AC;
+    --famille-permissive-vive: #7FD1AC;
+    --famille-copyleft-faible: #74C6F4;
+    --famille-copyleft-faible-vive: #74C6F4;
+    --famille-copyleft-fort: #F0C36A;
+    --famille-copyleft-fort-vive: #F0C36A;
+    --famille-copyleft-reseau: #FDA77A;
+    --famille-copyleft-reseau-vive: #FDA77A;
+    --famille-non-libre: #F29AA5;
+    --famille-non-libre-vive: #F29AA5;
+    --famille-inconnue: #B4BEC6;
+    --famille-inconnue-vive: #B4BEC6;
+  }
+}

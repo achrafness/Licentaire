@@ -1,0 +1,35 @@
+Voici Licentaire, une application Android de l’équipe Al-many, pour le mini-projet Kotlin de l’ESTIN.
+
+Un projet logiciel utilise presque toujours des bibliothèques écrites par d’autres. Chacune devrait avoir une licence, qui dit ce qu’on a le droit d’en faire. Parfois elle est claire, parfois elle impose des conditions, et parfois il n’y en a pas. Les vérifier une par une prend du temps.
+
+On commence par choisir un fichier. Si ce n’est pas le bon, l’application le dit et explique quoi choisir. Elle accepte package.json pour JavaScript, et pubspec.yaml pour Dart et Flutter. Avant de chercher, elle montre les dépendances directes qu’elle a trouvées. Ici, il y en a vingt-quatre.
+
+Elle interroge ensuite le registre public npm, ou pub.dev pour Flutter. Quand toutes les réponses sont là, l’inventaire est enregistré sur le téléphone. On peut le relire sans connexion.
+
+L’anneau montre la répartition des licences par famille. En tête de liste vient ce qui demande une vérification, en commençant par les licences non renseignées. Un bouton ne garde que ces lignes. Et la recherche trouve une bibliothèque par son nom ou par sa licence.
+
+Voici DOMPurify. Son auteur laisse le choix entre deux licences, et l’application indique la plus simple à respecter. Elle signale aussi que notre projet accepte n’importe quelle version, et elle montre d’où vient chaque information.
+
+Pour qs, dans cette ancienne version, le registre ne donne aucune licence. Mais le fichier Readme du paquet contient le texte de la licence MIT. On l’écrit donc à la main, avec l’endroit où on l’a lue. L’inventaire se met à jour, et la ligne reste signalée comme saisie par nous.
+
+L’inventaire s’exporte en JSON, à l’endroit que l’on choisit. Chaque bibliothèque y garde sa version, sa licence, sa famille, et la correction faite à la main.
+
+Le projet évolue. On importe sa deuxième version de la même façon. La licence écrite à la main est reprise, donc rien n’est à refaire.
+
+La comparaison montre alors ce qui a changé. Le plus important vient en premier : ua-parser-js est passé de la licence MIT à la licence AGPL, bien plus exigeante. Viennent ensuite les bibliothèques ajoutées, retirées ou mises à jour.
+
+Dans les réglages, l’équipe décide ce qu’elle accepte. Chaque famille de licences est acceptée, à discuter ou refusée. On choisit aussi le thème, clair ou sombre, et on peut activer une vérification chaque semaine.
+
+L’application parle aussi anglais. Elle suit la langue du téléphone, ou celle que l’on choisit dans les réglages. Tout l’écran change aussitôt, et les inventaires déjà enregistrés aussi.
+
+Si une licence change, une notification le dit. Pour cette démonstration, nous avons remis l’ancienne licence à la main et avancé la date du téléphone.
+
+Le cœur du projet est la lecture des licences composées. L’application transforme le texte en arbre. OR laisse le choix : on garde le niveau le moins contraignant. AND impose les deux : on garde le plus contraignant. Ici, le résultat est une licence permissive.
+
+L’application est écrite en Kotlin, avec Jetpack Compose. Les règles sur les licences sont dans un module à part, sans Android. On peut donc les tester en quelques secondes, sans téléphone.
+
+Cent tests automatiques vérifient les règles, le réseau, la base et les écrans. L’analyse du code ne signale aucune erreur.
+
+Licentaire a des limites. Elle lit ce que le registre déclare. Elle n’analyse pas les dépendances des dépendances, elle ne remplace pas un audit de sécurité, et elle ne modifie jamais le projet.
+
+Licentaire, par l’équipe Al-many. Merci de votre attention.
